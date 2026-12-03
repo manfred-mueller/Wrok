@@ -899,6 +899,15 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die New profile ähnelt.
+        /// </summary>
+        public static string MacroProfileNew {
+            get {
+                return ResourceManager.GetString("MacroProfileNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Reset active profile… ähnelt.
         /// </summary>
         public static string MacroProfileReset {

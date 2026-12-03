@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.9.0] - 2026-12-03
+
+### Features
+- **Zehn statt drei Makro-Profile, leere werden ausgeblendet.** Es gibt jetzt zehn Makro-Profile; jedes lässt sich per Strg+Umschalt+F1 bis F10 direkt aktivieren. Im Tray-Menü erscheinen nur Profile, die einen Namen oder mindestens ein Makro mit Text haben. Der neue Eintrag „Neues Profil" wechselt zum ersten leeren Profil, das danach wie gewohnt befüllt wird. Bestehende Profile und Makros bleiben beim Update unverändert erhalten.
+
 ## [1.8.1] - 2026-11-20
 
 ### Änderungen

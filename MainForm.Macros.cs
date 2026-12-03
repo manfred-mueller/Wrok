@@ -54,12 +54,30 @@ namespace Wrok
             for (int i = 0; i < count; i++)
             {
                 if (i == active) continue;   // steht bereits im Titel des Eintrags
+                if (!_macroManager.IsProfileUsed(i)) continue;   // leere Profile ausblenden
 
                 int idx = i;   // fuer die Closure festhalten
                 root.DropDownItems.Add(ProfileLabel(i), null, (s, e) =>
                 {
                     _macroManager.SwitchProfile(idx);
                     RefreshMacrosMenu();   // Beschriftung und Makros ziehen mit
+                });
+            }
+
+            // Leere Profile stehen nicht in der Liste; "Neues Profil" wechselt zum
+            // ersten davon. Sobald es einen Namen oder ein Makro bekommt, taucht es
+            // regulaer auf. Strg+Umschalt+F-Taste erreicht leere Profile ebenfalls.
+            // Ist das aktive Profil selbst noch leer, braucht es den Eintrag nicht.
+            int unused = _macroManager.IsProfileUsed(active)
+                ? _macroManager.FirstUnusedProfile(active) : -1;
+            if (unused >= 0)
+            {
+                if (root.DropDownItems.Count > 0)
+                    root.DropDownItems.Add(new ToolStripSeparator());
+                root.DropDownItems.Add(Properties.Resources.MacroProfileNew, null, (s, e) =>
+                {
+                    _macroManager.SwitchProfile(unused);
+                    RefreshMacrosMenu();
                 });
             }
 

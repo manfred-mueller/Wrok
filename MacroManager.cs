@@ -63,8 +63,12 @@ namespace Wrok
         // Öffnen des jeweiligen Profil-Menüs per Strg+F-Taste (siehe MainForm).
         public const int MacroCount = 10;
 
-        /// <summary>Anzahl der Makro-Profile (z. B. je Figur oder Szenario).</summary>
-        public const int ProfileCount = 3;
+        /// <summary>
+        /// Anzahl der Makro-Profile (z. B. je Figur oder Szenario). 10 passt genau
+        /// zu Strg+Umschalt+F1..F10, so hat jedes Profil einen eigenen Hotkey.
+        /// Unbenutzte Profile blendet das Tray-Menü aus (siehe IsProfileUsed).
+        /// </summary>
+        public const int ProfileCount = 10;
 
         /// <summary>Version des Exportformats für alle Profile.</summary>
         private const int ExportFormatVersion = 2;
@@ -99,7 +103,7 @@ namespace Wrok
 
         /// <summary>
         /// Wechselt das im Tray-Menü angezeigte/bearbeitete Profil. Betrifft nur
-        /// die Anzeige – die Hotkeys aller drei Profile bleiben unverändert aktiv.
+        /// die Anzeige – die Hotkeys aller Profile bleiben unverändert aktiv.
         /// </summary>
         public void SwitchProfile(int index)
         {
@@ -127,6 +131,39 @@ namespace Wrok
 
                 _profiles[index] = new MacroProfile(string.Empty, EmptyMacros());
                 Persist();
+            }
+        }
+
+        /// <summary>
+        /// Gilt ein Profil als benutzt? Ja, wenn es einen Namen hat oder
+        /// mindestens ein Makro mit Text enthält. Unbenutzte Profile zeigt das
+        /// Tray-Menü nicht an.
+        /// </summary>
+        public bool IsProfileUsed(int index)
+        {
+            lock (_lock)
+            {
+                EnsureLoaded();
+                if (index < 0 || index >= _profiles!.Count) return false;
+
+                var p = _profiles[index];
+                return !string.IsNullOrWhiteSpace(p.Name)
+                    || p.Macros.Any(m => !string.IsNullOrWhiteSpace(m.Text));
+            }
+        }
+
+        /// <summary>
+        /// Index des ersten unbenutzten Profils außer <paramref name="exclude"/>,
+        /// oder -1 wenn alle belegt sind. Ziel von „Neues Profil" im Tray-Menü.
+        /// </summary>
+        public int FirstUnusedProfile(int exclude)
+        {
+            lock (_lock)
+            {
+                EnsureLoaded();
+                for (int i = 0; i < _profiles!.Count; i++)
+                    if (i != exclude && !IsProfileUsed(i)) return i;
+                return -1;
             }
         }
 

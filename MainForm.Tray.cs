@@ -61,7 +61,7 @@ namespace Wrok
             appMenu.DropDownItems.Add(inactivityMenu);
 
 
-            // F1-F10 direkt als Makro-Hotkeys, Strg+F5 = Reload, Strg+Umschalt+F1-3
+            // F1-F10 direkt als Makro-Hotkeys, Strg+F5 = Reload, Strg+Umschalt+F1-F10
             // wechselt das Profil - siehe MainForm.HandleFKeyOverride. Default aus.
             // Schaltet zusaetzlich live AreBrowserAcceleratorKeysEnabled um (siehe
             // WebViewManager.ConfigureCore) und synchronisiert den JS-Helper

@@ -229,6 +229,9 @@ Continue?</value>
   <data name="MacroProfileRename" xml:space="preserve">
     <value>Rename active profile…</value>
   </data>
+  <data name="MacroProfileNew" xml:space="preserve">
+    <value>New profile</value>
+  </data>
   <data name="MacroProfileReset" xml:space="preserve">
     <value>Reset active profile…</value>
   </data>
@@ -256,7 +259,7 @@ Continue?</value>
     <value>F-keys for macros (F1-F10)</value>
   </data>
   <data name="FKeyOverrideHint" xml:space="preserve">
-    <value>F1-F10 fire the active profile's macros, Ctrl+F5 reloads, Ctrl+Shift+F1-F3 switches the profile. F11/F12 stay unchanged (fullscreen/DevTools). Only active while Wrok has keyboard focus.</value>
+    <value>F1-F10 fire the active profile's macros, Ctrl+F5 reloads, Ctrl+Shift+F1-F10 switches the profile. F11/F12 stay unchanged (fullscreen/DevTools). Only active while Wrok has keyboard focus.</value>
   </data>
   <data name="FKeyMacroHotkeyLabel" xml:space="preserve">
     <value>F{0}</value>
@@ -534,19 +537,21 @@ Shift+Click sends without Enter.</value>
 - Send without Enter: left-click + Shift (or Alt) sends the text WITHOUT a trailing Enter.
 - Hotkeys: enable the "F-keys for macros (F1-F10)" checkbox under Settings -&gt; App (off by
   default). F1 through F10 then instantly fire the ten macros of the active profile, with no extra
-  step. Ctrl+F5 reloads the page. Ctrl+Shift+F1/F2/F3 switches the active profile, confirmed by a
+  step. Ctrl+F5 reloads the page. Ctrl+Shift+F1 to F10 switches the active profile, confirmed by a
   short tray notice. F11 (fullscreen) and F12 (developer tools) are unaffected. Only active while
   Wrok has keyboard focus; with the checkbox off, all F-keys behave as usual.
 
 Macro profiles
-- Three named sets of ten macros each, for different characters or scenarios.
+- Ten named sets of ten macros each, for different characters or scenarios.
+  The menu only lists used profiles (named or with at least one macro);
+  "New profile" switches to the first empty one.
 - The first entry of the macro menu names the active profile and expands to the others. This
   "active" profile decides both what the tray menu displays/edits and which macros F1-F10 fire -
-  switch it via the tray menu or via Ctrl+Shift+F1-F3.
+  switch it via the tray menu or via Ctrl+Shift+F1-F10.
 - Switch (tray view): Macros -&gt; [active profile] -&gt; left-click another profile.
 - Rename: Macros -&gt; [active profile] -&gt; "Rename active profile".
 - Reset: "Reset active profile" clears the name and all ten macros of the active profile.
-  Profiles cannot be removed - there are always exactly three.
+  A cleared profile disappears from the menu once another one is active.
 - Import and export refer to the active profile unless "Export all profiles" is chosen.
 
 Macro variables

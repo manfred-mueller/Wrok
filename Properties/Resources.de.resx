@@ -229,6 +229,9 @@ Fortfahren?</value>
   <data name="MacroProfileRename" xml:space="preserve">
     <value>Aktives Profil umbenennen…</value>
   </data>
+  <data name="MacroProfileNew" xml:space="preserve">
+    <value>Neues Profil</value>
+  </data>
   <data name="MacroProfileReset" xml:space="preserve">
     <value>Aktives Profil zurücksetzen…</value>
   </data>
@@ -256,7 +259,7 @@ Fortfahren?</value>
     <value>F-Tasten fuer Makros (F1-F10)</value>
   </data>
   <data name="FKeyOverrideHint" xml:space="preserve">
-    <value>F1-F10 feuern die Makros des aktiven Profils, Strg+F5 laedt neu, Strg+Umschalt+F1-F3 wechselt das Profil. F11/F12 bleiben unveraendert (Vollbild/DevTools). Nur wirksam, wenn Wrok den Tastaturfokus hat.</value>
+    <value>F1-F10 feuern die Makros des aktiven Profils, Strg+F5 laedt neu, Strg+Umschalt+F1-F10 wechselt das Profil. F11/F12 bleiben unveraendert (Vollbild/DevTools). Nur wirksam, wenn Wrok den Tastaturfokus hat.</value>
   </data>
   <data name="FKeyMacroHotkeyLabel" xml:space="preserve">
     <value>F{0}</value>
@@ -534,20 +537,22 @@ Umschalt+Klick trägt ein ohne zu senden.</value>
 - Senden ohne Enter: Linksklick + Umschalt (oder Alt) sendet den Text OHNE abschließendes Enter.
 - Hotkeys: In Einstellungen -&gt; App die Checkbox "F-Tasten für Makros (F1-F10)" aktivieren
   (standardmäßig aus). Dann feuern F1 bis F10 sofort die zehn Makros des aktiven Profils, ohne
-  Zwischenschritt. Strg+F5 lädt die Seite neu. Strg+Umschalt+F1/F2/F3 wechselt das aktive Profil,
+  Zwischenschritt. Strg+F5 lädt die Seite neu. Strg+Umschalt+F1 bis F10 wechselt das aktive Profil,
   eine kurze Meldung im Infobereich bestätigt den Wechsel. F11 (Vollbild) und F12
   (Entwicklerwerkzeuge) bleiben davon unberührt. Wirksam nur, solange Wrok den Tastaturfokus hat;
   ist die Checkbox aus, verhalten sich alle F-Tasten wie gewohnt.
 
 Makro-Profile
-- Drei benennbare Sätze zu je zehn Makros, etwa für verschiedene Figuren oder Szenarien.
+- Zehn benennbare Sätze zu je zehn Makros, etwa für verschiedene Figuren oder Szenarien.
+  Im Menü erscheinen nur benutzte Profile (mit Namen oder mindestens einem Makro);
+  "Neues Profil" wechselt zum ersten leeren.
 - Der erste Eintrag im Makro-Menü nennt das aktive Profil und klappt zu den übrigen auf. Dieses
   "aktive" Profil bestimmt sowohl, was im Tray-Menü angezeigt/bearbeitet wird, als auch, welche
-  Makros F1-F10 feuern - wechseln lässt es sich per Tray-Klick oder per Strg+Umschalt+F1-F3.
+  Makros F1-F10 feuern - wechseln lässt es sich per Tray-Klick oder per Strg+Umschalt+F1-F10.
 - Wechseln (Tray-Ansicht): Makros -&gt; [aktives Profil] -&gt; Linksklick auf ein anderes Profil.
 - Umbenennen: Makros -&gt; [aktives Profil] -&gt; "Aktives Profil umbenennen".
 - Zurücksetzen: "Aktives Profil zurücksetzen" leert Name und alle zehn Makros des aktiven
-  Profils. Profile lassen sich nicht entfernen - es sind immer genau drei.
+  Profils. Ein geleertes Profil verschwindet aus dem Menü, sobald ein anderes aktiv ist.
 - Import und Export beziehen sich auf das aktive Profil, sofern nicht "Alle Profile exportieren" gewählt wird.
 
 Makro-Variablen
