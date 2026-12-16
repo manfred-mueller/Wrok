@@ -102,13 +102,6 @@ Write-Host "Tag:     $tag"     -ForegroundColor Cyan
 # wuerden dazu fuehren, dass das Release auf veralteten Quellcode zeigt,
 # waehrend das Setup den neuen Stand enthaelt.
 if (-not $DryRun) {
-    $dirty = git status --porcelain
-    if ($dirty) {
-        Write-Host "`nNicht committete Aenderungen:" -ForegroundColor Yellow
-        $dirty | ForEach-Object { Write-Host "  $_" }
-        throw 'Bitte erst committen und pushen - sonst zeigt das Release auf veralteten Quellcode.'
-    }
-
     # Nur vom Standard-Branch aus veroeffentlichen. Grund: Bei 2.0.0 lief das
     # Skript auf einem gepushten Feature-Branch - die Push-Pruefung unten war
     # damit zufrieden, der Tag landete aber auf dem (veralteten) Standard-Branch.
@@ -129,6 +122,38 @@ if (-not $DryRun) {
               "Bitte erst zusammenfuehren:`n" +
               "  git switch $defaultBranch`n" +
               "  git merge $branch"
+    }
+
+    # Neue, noch nicht versionierte Dateien nimmt das Skript bewusst NICHT
+    # stillschweigend mit - es koennten Reste oder Geheimnisse sein. Fehlte aber
+    # eine neue Quelldatei im Commit, enthielte das Setup sie, das Repository
+    # nicht. Deshalb hier anhalten und bewusst entscheiden lassen.
+    $untracked = git ls-files --others --exclude-standard
+    if ($untracked) {
+        Write-Host "`nNeue, noch nicht versionierte Dateien:" -ForegroundColor Yellow
+        $untracked | ForEach-Object { Write-Host "  $_" }
+        throw "Bitte erst entscheiden: 'git add <Datei>' oder in .gitignore eintragen."
+    }
+
+    # Nicht committete Aenderungen: anzeigen und gleich hier committen. Eine leere
+    # Eingabe bricht ab - ein reflexhaftes Enter committet also nichts.
+    $dirty = git status --porcelain
+    if ($dirty) {
+        Write-Host "`nNicht committete Aenderungen:" -ForegroundColor Yellow
+        $dirty | ForEach-Object { Write-Host "  $_" }
+        $message = Read-Host "Commit-Message (z. B. 'Version ${version}: ...', leer = abbrechen)"
+        if ([string]::IsNullOrWhiteSpace($message)) {
+            throw 'Abgebrochen - nichts committet.'
+        }
+
+        $ErrorActionPreference = 'SilentlyContinue'
+        git commit -a -m $message.Trim() 2>&1 | ForEach-Object { Write-Host "  $_" }
+        $commitExit = $LASTEXITCODE
+        $ErrorActionPreference = $prevEap
+        if ($commitExit -ne 0) {
+            throw "git commit ist mit Code $commitExit fehlgeschlagen. Meldungen stehen oben."
+        }
+        Write-Host "Committet." -ForegroundColor Green
     }
 
     git fetch --quiet origin $branch 2>$null
