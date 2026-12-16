@@ -549,6 +549,7 @@ namespace Wrok
                     type = rootEl.TryGetProperty("t", out var t) ? t.GetString() : null;
                     if (string.IsNullOrEmpty(type) ||
                         !(type.StartsWith("video/", StringComparison.OrdinalIgnoreCase) ||
+                          type.StartsWith("audio/", StringComparison.OrdinalIgnoreCase) ||
                           type.StartsWith("image/", StringComparison.OrdinalIgnoreCase) ||
                           type.StartsWith("application/octet-stream", StringComparison.OrdinalIgnoreCase)))
                         return null;   // z. B. eine HTML-Seite statt der Datei

@@ -584,15 +584,19 @@ Makro-Variablen
   wird selbst nicht mitgesendet. Besteht das Makro nur aus {slot:N}, wird nur der Slot gezeigt.
 
 Medienansicht
-- Bilder und Videos öffnen sich in einem eigenen Fenster, links auf voller Bildschirmhöhe;
+- Bilder, Videos und Audio öffnen sich in einem eigenen Fenster, links auf voller Bildschirmhöhe;
   Wrok nimmt den Rest ein. Es gibt immer höchstens ein Medienfenster.
 - Öffnen: über die Medien-Slots (siehe Mediengruppen), oder Rechtsklick auf das Medium in
   Grok -&gt; "Bildadresse kopieren", dann Strg+Ö.
-- Lokale Dateien: Bild oder Video im Explorer kopieren (Strg+C oder "Als Pfad kopieren"),
-  dann Strg+Ö. Unterstützt: JPG, PNG, BMP, GIF, TIFF, ICO sowie MP4, M4V, WebM, MOV, OGV.
+- Lokale Dateien: Bild, Video oder Audio im Explorer kopieren (Strg+C oder "Als Pfad kopieren"),
+  dann Strg+Ö. Unterstützt: JPG, PNG, BMP, GIF, TIFF, ICO, MP4, M4V, WebM, MOV, OGV sowie
+  MP3, M4A, AAC, WAV, OGG, OPUS, FLAC.
 - Strg+Ö ohne passende Zwischenablage öffnet das zuletzt angezeigte Medium. Bilder liegen
   dafür lokal zwischengespeichert und brauchen weder Netzwerk noch Anmeldung.
 - Videos laufen mit Ton im Endlos-Loop.
+- Audio läuft ebenso im Endlos-Loop; statt eines Bildes zeigt das Fenster das Wrok-Logo, das
+  während der Wiedergabe pulsiert, darunter Gruppe und Slot. F11, Haltepunkte und
+  Geschwindigkeit wirken wie bei Videos.
 
 Tasten im Medienfenster
 - Esc: schließen. Strg+P: anheften (immer im Vordergrund).
@@ -817,7 +821,7 @@ Fortfahren?</value>
   <data name="UnsupportedMediaFormat" xml:space="preserve">
     <value>Dieses Dateiformat kann Wrok nicht anzeigen ({0}).
 
-Unterstützt: Bilder (JPG, PNG, BMP, GIF, TIFF, ICO) und Videos (MP4, M4V, WebM, MOV, OGV).</value>
+Unterstützt: Bilder (JPG, PNG, BMP, GIF, TIFF, ICO), Videos (MP4, M4V, WebM, MOV, OGV) und Audio (MP3, M4A, AAC, WAV, OGG, OPUS, FLAC).</value>
   </data>
   <data name="VideosMenu" xml:space="preserve">
     <value>Medien</value>
@@ -1018,7 +1022,7 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
     <value>Abgebrochen. Bis dahin wurden {0} Links gesichert.</value>
   </data>
   <data name="MediaLinksSaveFailedList" xml:space="preserve">
-    <value>Nicht gesichert – kein direkter Bild- oder Videolink, oder nicht erreichbar:
+    <value>Nicht gesichert – kein direkter Bild-, Video- oder Audiolink, oder nicht erreichbar:
 {0}</value>
   </data>
   <data name="AboutSubtitle" xml:space="preserve">

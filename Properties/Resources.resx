@@ -581,15 +581,18 @@ Macro variables
   not sent itself. If the macro consists only of {slot:N}, only the slot is shown.
 
 Media viewer
-- Images and videos open in their own window, on the left at full screen height; Wrok fills
+- Images, videos and audio open in their own window, on the left at full screen height; Wrok fills
   the rest. There is never more than one media window.
 - Opening: via the media slots (see Media groups), or right-click the media in Grok -&gt;
   "Copy image address", then press Ctrl+Ö.
-- Local files: copy an image or video in Explorer (Ctrl+C or "Copy as path"), then Ctrl+Ö.
-  Supported: JPG, PNG, BMP, GIF, TIFF, ICO as well as MP4, M4V, WebM, MOV, OGV.
+- Local files: copy an image, video or audio file in Explorer (Ctrl+C or "Copy as path"), then
+  Ctrl+Ö. Supported: JPG, PNG, BMP, GIF, TIFF, ICO, MP4, M4V, WebM, MOV, OGV as well as
+  MP3, M4A, AAC, WAV, OGG, OPUS, FLAC.
 - Ctrl+Ö without a usable clipboard reopens the last media item. Images are cached locally
   for this and need neither network nor an active session.
 - Videos play with sound in an endless loop.
+- Audio loops as well; instead of a picture the window shows the Wrok logo, which pulses
+  during playback, with group and slot below it. F11, stop points and speed work as for videos.
 
 Keys in the media window
 - Esc: close. Ctrl+P: pin (always on top).
@@ -811,7 +814,7 @@ Continue?</value>
   <data name="UnsupportedMediaFormat" xml:space="preserve">
     <value>Wrok cannot display this file format ({0}).
 
-Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO) and videos (MP4, M4V, WebM, MOV, OGV).</value>
+Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO), videos (MP4, M4V, WebM, MOV, OGV) and audio (MP3, M4A, AAC, WAV, OGG, OPUS, FLAC).</value>
   </data>
   <data name="VideosMenu" xml:space="preserve">
     <value>Media</value>
@@ -1012,7 +1015,7 @@ Media slots only accept files from the media folder. Place a copy there now?</va
     <value>Cancelled. {0} links were saved up to that point.</value>
   </data>
   <data name="MediaLinksSaveFailedList" xml:space="preserve">
-    <value>Not saved – not a direct image or video link, or not reachable:
+    <value>Not saved – not a direct image, video or audio link, or not reachable:
 {0}</value>
   </data>
   <data name="AboutSubtitle" xml:space="preserve">

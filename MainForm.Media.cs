@@ -64,7 +64,8 @@ namespace Wrok
                 Trace.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [MainForm] OpenImageFromClipboardAsync: Content-Type='{contentType}'");
 
                 if (contentType != null &&
-                    contentType.Contains("video", StringComparison.OrdinalIgnoreCase))
+                    (contentType.Contains("video", StringComparison.OrdinalIgnoreCase) ||
+                     contentType.Contains("audio", StringComparison.OrdinalIgnoreCase)))
                 {
                     ShowVideoViewer(url);
                     return;
@@ -380,9 +381,14 @@ namespace Wrok
         private static readonly HashSet<string> LocalImageExtensions =
             new(StringComparer.OrdinalIgnoreCase) { ".jpg", ".jpeg", ".jpe", ".png", ".bmp", ".gif", ".tif", ".tiff", ".ico" };
 
-        // Videos: was der WebView2-Player (<video>) abspielen kann.
+        // Videos und Audio: was der WebView2-Player (<video>) abspielen kann. Audio läuft
+        // im selben Player; die Seite erkennt die fehlende Bildspur und zeigt das Wrok-Logo.
         private static readonly HashSet<string> LocalVideoExtensions =
-            new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".m4v", ".webm", ".mov", ".ogv" };
+            new(StringComparer.OrdinalIgnoreCase)
+            {
+                ".mp4", ".m4v", ".webm", ".mov", ".ogv",
+                ".mp3", ".m4a", ".aac", ".wav", ".ogg", ".oga", ".opus", ".flac"
+            };
 
         private static bool IsLocalVideoFile(string? path) =>
             !string.IsNullOrWhiteSpace(path) && LocalVideoExtensions.Contains(Path.GetExtension(path));

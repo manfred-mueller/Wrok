@@ -24,7 +24,7 @@ Er arbeitet komplett ohne API-Zugriff und bietet folgende Funktionen:
 * Boss-Taste **Strg + Leertaste** (sofortiges Minimieren/Wiederherstellen)
 * Panikschalter **Strg + Umschalt + Leertaste** beendet Wrok sofort, ohne Nachfrage
 * Medien-Menü mit fünf Mediengruppen zu je zehn Slots, abrufbar per **Strg+1** bis **Strg+9** und **Strg+0**, **F12** / **Umschalt+F12** schalten zum nächsten / vorherigen Slot
-* Medienansicht für Bilder und Videos, links auf voller Bildschirmhöhe – Videos im Endlos-Loop
+* Medienansicht für Bilder, Videos und Audio, links auf voller Bildschirmhöhe – Videos im Endlos-Loop
 * Automatische Fensterminimierung nach einstellbarem Inaktivitäts-Zeitraum
 * Speichern von Fenstergröße, -position und Maximierungsstatus
 * Vollautomatische Anpassung an Windows Dark/Light-Mode (inkl. Tray-Icon und Titelleiste)
@@ -94,8 +94,9 @@ Bilder und Videos aus Grok lassen sich in einem eigenen Fenster öffnen, das lin
 
 * **Über die Medien-Slots:** siehe *Medien-Menü*.
 * **Per Tastenkombination:** Rechtsklick auf das Medium in Grok → *Bildadresse kopieren*, dann `Strg+Ö`.
-* **Lokale Dateien:** Bild oder Video im Explorer kopieren (`Strg+C` oder *Als Pfad kopieren*), dann `Strg+Ö`. Unterstützt werden JPG, PNG, BMP, GIF, TIFF und ICO sowie MP4, M4V, WebM, MOV und OGV. Auch lokal geöffnete Medien gelten danach als „zuletzt geöffnet“.
+* **Lokale Dateien:** Bild, Video oder Audio im Explorer kopieren (`Strg+C` oder *Als Pfad kopieren*), dann `Strg+Ö`. Unterstützt werden JPG, PNG, BMP, GIF, TIFF und ICO, MP4, M4V, WebM, MOV und OGV sowie MP3, M4A, AAC, WAV, OGG, OPUS und FLAC. Auch lokal geöffnete Medien gelten danach als „zuletzt geöffnet“.
 * **Zuletzt geöffnetes erneut anzeigen:** `Strg+Ö` drücken, wenn nichts Brauchbares in der Zwischenablage steht. Bilder werden lokal unter `%LOCALAPPDATA%\\Wrok\\media\\view` zwischengespeichert und öffnen daher ohne Netzwerk und ohne gültige Sitzung.
+* **Audio** (z. B. Musik oder Geräuschkulisse in einem Slot) läuft ebenfalls im Endlos-Loop. Statt eines Bildes zeigt das Medienfenster das Wrok-Logo, das während der Wiedergabe pulsiert, darunter Gruppe und Slot. `F11`, Haltepunkte und Geschwindigkeit wirken wie bei Videos.
 * **Videos** laufen im Endlos-Loop mit Ton. `F11` wechselt zwischen Pause und Wiedergabe, auch wenn das Hauptfenster den Fokus hat. Haltepunkte in eckigen Klammern hinter der Adresse (siehe Medien-Menü) halten das Video an den angegebenen Zeiten an. Solange das Medienfenster offen ist, sind im Hauptfenster die Browser-Tastenkürzel deaktiviert (z. B. Zoom mit Strg+Plus).
 
 Tastenkürzel im Medienfenster:
@@ -190,7 +191,7 @@ It works entirely without API access and offers the following features:
 * Macro variables: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`
 * Boss key **Ctrl + Spacebar** (instant minimize/restore)
 * Panic switch **Ctrl + Shift + Spacebar** quits Wrok immediately, without a prompt
-* Media viewer for images and videos, left-aligned at full screen height – videos loop endlessly
+* Media viewer for images, videos and audio, left-aligned at full screen height – videos loop endlessly
 * Automatic window minimization after configurable inactivity period
 * Saving of window size, position and maximized state
 * Full automatic adaptation to Windows Dark/Light mode (including tray icon and title bar)
@@ -264,6 +265,7 @@ Images and videos from Grok can be opened in a separate window that is placed on
 * **Via the media slots:** see *Media menu*.
 * **Open by hotkey:** Right-click the media in Grok → *Copy image/video address*, then press `Ctrl+Ö`.
 * **Reopen the last item:** Press `Ctrl+Ö` with nothing usable in the clipboard. Images are cached locally under `%LOCALAPPDATA%\\Wrok\\media\\view`, so they reopen without network or session.
+* **Audio** (e.g. music or ambience in a slot) loops as well. Instead of a picture the media window shows the Wrok logo, which pulses during playback, with group and slot below it. `F11`, stop points and speed work as for videos.
 * **Videos** play with sound in an endless loop. `F11` toggles pause and play, even while the main window has focus. Stop points in square brackets after the address (see the media menu) pause the video at the given times. While the media window is open, the browser shortcuts in the main window (e.g. Ctrl+Plus zoom) are disabled.
 
 Keyboard shortcuts inside the viewer:

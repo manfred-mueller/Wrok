@@ -57,9 +57,23 @@ namespace Wrok
          border-radius:10px; background:rgba(0,0,0,.6); color:#fff; font:600 34px 'Segoe UI', sans-serif;
          opacity:0; transition:opacity .25s; pointer-events:none; user-select:none; }
   #osd.show { opacity:1; transition:none; }
+  /* Audio: Wrok-Logo statt schwarzer Fläche, pulsiert während der Wiedergabe. */
+  #logo { position:fixed; left:50%; top:42%; width:42vmin; height:42vmin; transform:translate(-50%,-50%);
+          display:none; opacity:.9; pointer-events:none; user-select:none; -webkit-user-drag:none; }
+  #cap { position:fixed; left:0; right:0; top:calc(42% + 25vmin); text-align:center; color:#ddd;
+         font:500 16px 'Segoe UI', sans-serif; padding:0 16px; display:none; pointer-events:none; user-select:none; }
+  body.audio #logo, body.audio #cap { display:block; }
+  body.audio video { position:fixed; left:0; right:0; bottom:0; height:64px; background:transparent; }
+  body.audio.playing #logo { animation:wrokPulse 1.8s ease-in-out infinite; }
+  @keyframes wrokPulse {
+    0%, 100% { transform:translate(-50%,-50%) scale(1);    filter:drop-shadow(0 0 0 rgba(255,255,255,0)); }
+    50%      { transform:translate(-50%,-50%) scale(1.07); filter:drop-shadow(0 0 22px rgba(255,255,255,.45)); }
+  }
 </style></head>
 <body>
 <video id='v' loop autoplay playsinline controls></video>
+<img id='logo' alt='' src='__LOGO__'>
+<div id='cap'></div>
 <div id='osd'></div>
 <script>
 (function () {
@@ -120,7 +134,15 @@ namespace Wrok
   rearm();
   v.addEventListener('loadedmetadata', function () {
     post('videoSize:' + v.videoWidth + 'x' + v.videoHeight);
+    // Ohne Bildspur ist es Audio (auch bei Links ohne Dateiendung): Logo zeigen.
+    document.body.classList.toggle('audio', !v.videoWidth && !v.videoHeight);
   });
+  // Das Logo pulsiert nur, solange wirklich abgespielt wird (Pause, F11, Haltepunkt: still).
+  function syncPlaying() { document.body.classList.toggle('playing', !v.paused && !v.ended); }
+  ['play', 'playing', 'pause', 'ended', 'waiting'].forEach(function (ev) { v.addEventListener(ev, syncPlaying); });
+  var cap = document.getElementById('cap');
+  window.wrokSetCaption = function (text) { cap.textContent = text || ''; };
+  window.wrokSetCaption(__CAPTION__);
   // Start mit Ton. Verweigert der Browser das, startet das Video stumm.
   var p = v.play();
   if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(noop); });
@@ -265,6 +287,30 @@ namespace Wrok
         {
             _sourceLabel = string.IsNullOrWhiteSpace(label) ? null : label;
             UpdateTitle();
+            // Bei Audio steht die Herkunft auch unter dem Logo. Die Seite kann schon geladen
+            // sein oder erst noch kommen – BuildPageHtml setzt den Startwert, dies den Rest.
+            if (IsVideo) RunScript("if (window.wrokSetCaption) { window.wrokSetCaption(" + JsonSerializer.Serialize(_sourceLabel ?? string.Empty) + "); }");
+        }
+
+        // Wrok-Logo (hell, für den dunklen Hintergrund) als data:-URL für die Audio-Ansicht.
+        private static string? _logoDataUrl;
+        private static string LogoDataUrl()
+        {
+            if (_logoDataUrl != null) return _logoDataUrl;
+            try
+            {
+                using var icon = new Icon(Properties.Resources.wrok_white, 256, 256);
+                using var bmp  = icon.ToBitmap();
+                using var ms   = new MemoryStream();
+                bmp.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                _logoDataUrl = "data:image/png;base64," + Convert.ToBase64String(ms.ToArray());
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [VideoViewerForm] Logo nicht verfügbar: {ex}");
+                _logoDataUrl = string.Empty;
+            }
+            return _logoDataUrl;
         }
 
         public bool IsVideo => _kind == MediaKind.Video;
@@ -474,8 +520,11 @@ namespace Wrok
             string speed    = _speed.ToString(CultureInfo.InvariantCulture);
             string decSep   = JsonSerializer.Serialize(CultureInfo.CurrentUICulture.NumberFormat.NumberDecimalSeparator);
             string template = IsImage ? ImagePageTemplate : VideoPageTemplate;
+            string caption  = JsonSerializer.Serialize(_sourceLabel ?? string.Empty);
             return template.Replace("__SRC__", src).Replace("__STOPS__", stops)
-                           .Replace("__SPEED__", speed).Replace("__DECSEP__", decSep);
+                           .Replace("__SPEED__", speed).Replace("__DECSEP__", decSep)
+                           .Replace("__CAPTION__", caption)
+                           .Replace("__LOGO__", IsImage ? string.Empty : LogoDataUrl());
         }
 
         /// <summary>

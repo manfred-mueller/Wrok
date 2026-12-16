@@ -557,6 +557,19 @@ namespace Wrok
                 case "image/gif":       return ".gif";
                 case "image/webp":      return ".webp";
                 case "image/bmp":       return ".bmp";
+                case "audio/mpeg":
+                case "audio/mp3":       return ".mp3";
+                case "audio/mp4":
+                case "audio/x-m4a":     return ".m4a";
+                case "audio/aac":       return ".aac";
+                case "audio/wav":
+                case "audio/x-wav":
+                case "audio/wave":      return ".wav";
+                case "audio/ogg":       return ".ogg";
+                case "audio/opus":      return ".opus";
+                case "audio/flac":
+                case "audio/x-flac":    return ".flac";
+                case "audio/webm":      return ".webm";
             }
             try
             {

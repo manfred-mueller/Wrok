@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [2.2.0] - 2026-12-16
+
+### Features
+- **Audio im Medienfenster.** MP3, M4A, AAC, WAV, OGG, OPUS und FLAC lassen sich in Slots, per Strg+Ö und als „zuletzt geöffnet" abspielen. Statt des schwarzen Fensters zeigt Wrok sein Logo, das während der Wiedergabe pulsiert und bei Pause stillsteht; darunter stehen Gruppe und Slot. Endlos-Loop, F11, Haltepunkte und Geschwindigkeit funktionieren wie bei Videos. Auch Audio-Links ohne Dateiendung werden erkannt.
+- **Links als Dateien sichern** nimmt jetzt auch Audio-Links an.
 
 ### Intern
 - **publish-release.ps1 veröffentlicht nur noch vom Standard-Branch aus.** Läuft es auf einem anderen Branch, bricht es mit Anleitung zum Zusammenführen ab. Bei 2.0.0 war das Release von einem Feature-Branch aus angelegt worden, der Tag landete deshalb auf dem alten Stand von master.
