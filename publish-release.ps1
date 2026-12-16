@@ -109,12 +109,55 @@ if (-not $DryRun) {
         throw 'Bitte erst committen und pushen - sonst zeigt das Release auf veralteten Quellcode.'
     }
 
-    $branch = (git rev-parse --abbrev-ref HEAD).Trim()
-    git fetch --quiet origin $branch 2>$null
-    $ahead = (git rev-list --count "origin/$branch..HEAD" 2>$null)
+    # Nur vom Standard-Branch aus veroeffentlichen. Grund: Bei 2.0.0 lief das
+    # Skript auf einem gepushten Feature-Branch - die Push-Pruefung unten war
+    # damit zufrieden, der Tag landete aber auf dem (veralteten) Standard-Branch.
+    # Den Namen liefert GitHub selbst; sonst origin/HEAD, notfalls 'master'.
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'SilentlyContinue'
+    $defaultBranch = (gh repo view --json defaultBranchRef --jq .defaultBranchRef.name 2>$null)
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($defaultBranch)) {
+        $defaultBranch = (git symbolic-ref --short refs/remotes/origin/HEAD 2>$null) -replace '^origin/', ''
+    }
+    $ErrorActionPreference = $prevEap
+    if ([string]::IsNullOrWhiteSpace($defaultBranch)) { $defaultBranch = 'master' }
+    $defaultBranch = "$defaultBranch".Trim()
 
+    $branch = (git rev-parse --abbrev-ref HEAD).Trim()
+    if ($branch -ne $defaultBranch) {
+        throw "Veroeffentlicht wird nur vom Standard-Branch '$defaultBranch' aus, aktuell ist '$branch'.`n" +
+              "Bitte erst zusammenfuehren:`n" +
+              "  git switch $defaultBranch`n" +
+              "  git merge $branch"
+    }
+
+    git fetch --quiet origin $branch 2>$null
+    $ahead  = (git rev-list --count "origin/$branch..HEAD" 2>$null)
+    $behind = (git rev-list --count "HEAD..origin/$branch" 2>$null)
+
+    if ($behind -and [int]$behind -gt 0) {
+        throw "Auf GitHub liegen $behind Commit(s), die lokal fehlen. Bitte erst 'git pull' ausfuehren."
+    }
+
+    # Nicht gepushte Commits: zeigen und nachfragen statt nur abzubrechen.
     if ($ahead -and [int]$ahead -gt 0) {
-        throw "$ahead Commit(s) noch nicht gepusht. Bitte erst 'git push' ausfuehren."
+        Write-Host "`n$ahead Commit(s) noch nicht gepusht:" -ForegroundColor Yellow
+        git log --oneline "origin/$branch..HEAD" | ForEach-Object { Write-Host "  $_" }
+        $answer = Read-Host "Jetzt 'git push origin $branch' ausfuehren? [J/n]"
+        if ($answer -and $answer -notmatch '^\s*[jJyY]') {
+            throw "Abgebrochen. Bitte erst 'git push origin $branch' ausfuehren."
+        }
+
+        # git meldet Fortschritt auf stderr - wie bei gh die Praeferenz kurz
+        # herabsetzen und allein den Exit-Code werten.
+        $ErrorActionPreference = 'SilentlyContinue'
+        git push origin $branch 2>&1 | ForEach-Object { Write-Host "  $_" }
+        $pushExit = $LASTEXITCODE
+        $ErrorActionPreference = $prevEap
+        if ($pushExit -ne 0) {
+            throw "git push ist mit Code $pushExit fehlgeschlagen. Meldungen stehen oben."
+        }
+        Write-Host "Gepusht." -ForegroundColor Green
     }
 }
 

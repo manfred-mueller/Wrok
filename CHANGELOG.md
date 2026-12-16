@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Intern
+- **publish-release.ps1 veröffentlicht nur noch vom Standard-Branch aus.** Läuft es auf einem anderen Branch, bricht es mit Anleitung zum Zusammenführen ab. Bei 2.0.0 war das Release von einem Feature-Branch aus angelegt worden, der Tag landete deshalb auf dem alten Stand von master.
+- **Nicht gepushte Commits: Rückfrage statt Abbruch.** Das Skript zeigt die Commits und bietet an, sie gleich zu pushen. Fehlen lokal Commits von GitHub, bricht es mit dem Hinweis auf `git pull` ab.
+
 ## [2.1.0] - 2026-12-16
 
 ### Features
