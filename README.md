@@ -41,23 +41,23 @@ Alle in dieser Software verwendeten Markennamen und Bezeichnungen sind eingetrag
 
 ### Tray-Menü
 
-Das Menü ist in zwei Untermenüs gegliedert:
-
-* **Einstellungen → App** — Inaktivität, Mit Windows starten, Passwort speichern, Proxy, Nach Updates suchen
-* **Makros → Makros Import/Export** — Makro-Profile exportieren und importieren
-* **Medien** — Mediengruppe wählen, Slots bearbeiten und abspielen, Links als Dateien sichern, Gruppe exportieren oder importieren
+* **Makros** — aktives Profil wählen, Makros senden und bearbeiten, *Makros Import/Export*
+* **Medien** — Mediengruppe wählen, Slots abspielen und bearbeiten, Links als Dateien sichern, Gruppe importieren/exportieren
+* **Einstellungen → App** — Inaktivität, F-Tasten für Makros, Mit Windows starten, Passwörter im Browser merken, Proxy, Nach Updates suchen
+* **Einstellungen → Medienschutz** — Ordnersperre, Verschlüsselung (EFS), Schlüsselsicherung
 * **Einstellungen → Grok** — öffnet Groks eigene Einstellungsseite
-* **Werkzeuge** — Rate Limits, Gelöschte Chats wiederherstellen, Daten löschen
+* **Werkzeuge** — Rate Limits, Gelöschte Chats wiederherstellen, Dateien verwalten, Medienordner öffnen, Medien exportieren, Medien aufräumen, Daten löschen
+* **Über Wrok / Handbuch** — Version, Update-Prüfung, dieses Handbuch
 
 ### Makro-Profile
 
-Drei benennbare Sätze zu je zehn Makros, etwa für verschiedene Figuren oder Szenarien. `Strg+Umschalt+F1` bis `Strg+Umschalt+F3` wechseln direkt zu Profil 1 bis 3. Das „aktive“ Profil ist das, das im Tray-Menü gerade ausgewählt ist.
+Zehn benennbare Sätze zu je zehn Makros, etwa für verschiedene Figuren oder Szenarien. Bei eingeschalteten F-Tasten für Makros wechseln `Strg+Umschalt+F1` bis `Strg+Umschalt+F10` direkt zu Profil 1 bis 10. Das „aktive“ Profil ist das, das im Tray-Menü gerade ausgewählt ist. Im Menü erscheinen nur benutzte Profile; *Neues Profil* wechselt zum ersten leeren, fragt gleich nach dem Namen und öffnet danach das Makro-Menü.
 
 Der erste Eintrag im Makro-Menü trägt den Namen des aktiven Profils und klappt zu den übrigen auf.
 
 * **Wechseln:** *Makros → \[aktives Profil]* → Linksklick auf ein anderes Profil
 * **Umbenennen:** *Makros → \[aktives Profil] → Aktives Profil umbenennen*
-* **Zurücksetzen:** *Aktives Profil zurücksetzen* leert Name und alle zehn Makros des gerade aktiven Profils. Profile lassen sich nicht entfernen — es sind immer genau drei.
+* **Zurücksetzen:** *Aktives Profil zurücksetzen* leert Name und alle zehn Makros des gerade aktiven Profils. Ein geleertes Profil verschwindet aus dem Menü, sobald ein anderes aktiv ist.
 * Import und Export beziehen sich auf das aktive Profil, sofern du nicht *Alle Profile exportieren* wählst.
 
 ### Makros
@@ -89,8 +89,8 @@ Beispiel: `Hallo Schlingeline, es ist jetzt {time} und {input: Text}`
 
 Bilder und Videos aus Grok lassen sich in einem eigenen Fenster öffnen, das links auf voller Bildschirmhöhe erscheint, während Wrok den Rest einnimmt. Es ist immer höchstens ein Medienfenster offen — ein neues ersetzt das bisherige.
 
-* **Per Klick öffnen:** Bild oder Video in Grok anklicken.
-* **Per Tastenkombination:** Rechtsklick auf das Medium → *Bildadresse kopieren*, dann `Strg+Ö`.
+* **Über die Medien-Slots:** siehe *Medien-Menü*.
+* **Per Tastenkombination:** Rechtsklick auf das Medium in Grok → *Bildadresse kopieren*, dann `Strg+Ö`.
 * **Lokale Dateien:** Bild oder Video im Explorer kopieren (`Strg+C` oder *Als Pfad kopieren*), dann `Strg+Ö`. Unterstützt werden JPG, PNG, BMP, GIF, TIFF und ICO sowie MP4, M4V, WebM, MOV und OGV. Auch lokal geöffnete Medien gelten danach als „zuletzt geöffnet“.
 * **Zuletzt geöffnetes erneut anzeigen:** `Strg+Ö` drücken, wenn nichts Brauchbares in der Zwischenablage steht. Bilder werden lokal unter `%LOCALAPPDATA%\\Wrok\\media\\view` zwischengespeichert und öffnen daher ohne Netzwerk und ohne gültige Sitzung.
 * **Videos** laufen im Endlos-Loop mit Ton. `F11` wechselt zwischen Pause und Wiedergabe, auch wenn das Hauptfenster den Fokus hat. Haltepunkte in eckigen Klammern hinter der Adresse (siehe Medien-Menü) halten das Video an den angegebenen Zeiten an. Solange das Medienfenster offen ist, sind im Hauptfenster die Browser-Tastenkürzel deaktiviert (z. B. Zoom mit Strg+Plus).
@@ -115,14 +115,14 @@ Ziehen mit der linken Maustaste verschiebt ein Bild.
 
 Es gibt fünf Mediengruppen, etwa für verschiedene Geschichten oder Figuren. Jede Gruppe hat zehn Slots mit Namen und Adresse. Die Adresse kann ein Link oder eine lokale Datei sein, Video oder Bild. Lokale Dateien liegen im Ordner der Gruppe innerhalb des geschützten Medienordners (siehe *Medienschutz*); der Ordner trägt den Namen der Gruppe. Liegt eine Datei woanders, bietet Wrok an, sie dorthin zu kopieren. Liegt dieselbe Datei dort schon, wird sie wiederverwendet. Dateien, die kein Slot mehr verwendet, entfernt *Werkzeuge → Medien aufräumen…* (siehe *Medienschutz*).
 
-Der erste Eintrag im Medien-Menü trägt den Namen der aktiven Gruppe und klappt zu den übrigen auf – wie bei den Makro-Profilen. Leere Gruppen sind ausgeblendet; *Neue Gruppe* wechselt zur ersten freien. Umgeschaltet wird nur über das Tray-Menü.
+Der erste Eintrag im Medien-Menü trägt den Namen der aktiven Gruppe und klappt zu den übrigen auf – wie bei den Makro-Profilen. Leere Gruppen sind ausgeblendet; *Neue Gruppe* wechselt zur ersten freien, fragt gleich nach dem Namen und öffnet danach das Medien-Menü mit der neuen Gruppe. Umgeschaltet wird nur über das Tray-Menü.
 
 * **Abspielen:** Linksklick auf einen Slot im Menü *Medien* oder `Strg+1` bis `Strg+9` (Slot 1–9) bzw. `Strg+0` (Slot 10) der aktiven Gruppe. Das gilt auch aus dem Medienfenster heraus.
 * **Weiterschalten:** `F12` zeigt den nächsten belegten Slot – in der Gruppe, aus der das gerade gezeigte Medium stammt, nach Slot 10 wieder ab Slot 1, Bilder eingeschlossen. Ist etwas anderes offen (z. B. über `Strg+Ö`), beginnt `F12` beim ersten belegten Slot der aktiven Gruppe. Ohne Medienfenster passiert nichts.
 * **Bearbeiten:** Rechtsklick auf einen Slot. Eine leere Adresse leert den Slot.
 * **Umbenennen:** *Medien → \[aktive Gruppe] → Aktive Gruppe umbenennen*. Der Gruppenordner zieht mit um.
 * **Links als Dateien sichern:** *Medien → Links als Dateien sichern…* listet die Slots der aktiven Gruppe, die auf Links zeigen. Die ausgewählten werden über die Grok-Anmeldung heruntergeladen und im Gruppenordner abgelegt; der Slot zeigt danach auf die Datei, Haltepunkte bleiben erhalten. Das klappt nur bei direkten Bild- oder Videolinks.
-* **Import/Export:** *Medien → Gruppe Import/Export*. Der Export schreibt die aktive Gruppe als ZIP (höchste Kompression) mit Namen, Slots und allen lokalen Dateien – eine Gruppe lässt sich so als eine Datei sichern und wiederherstellen. Der Import ersetzt die Slots der aktiven Gruppe und legt die Dateien in ihrem Ordner ab. Exportdateien bis Wrok 1.9 (`.json`, ohne Dateien) lassen sich weiterhin importieren.
+* **Import/Export:** *Medien → Gruppe importieren/exportieren*. Der Export schreibt die aktive Gruppe als ZIP (höchste Kompression) mit Namen, Slots und allen lokalen Dateien – eine Gruppe lässt sich so als eine Datei sichern und wiederherstellen. Der Import ersetzt die Slots der aktiven Gruppe und legt die Dateien in ihrem Ordner ab. Exportdateien bis Wrok 1.9 (`.json`, ohne Dateien) lassen sich weiterhin importieren.
 
 ### Medienschutz
 
@@ -164,14 +164,13 @@ Wrok sieht beim Start (höchstens einmal täglich) nach, ob auf GitHub eine neue
 * Wird Text nicht abgeschickt: sicherstellen, dass die Seite vollständig geladen und das Eingabefeld sichtbar ist.
 * **DevTools öffnen:** `Strg+F12` öffnet die WebView2-Entwicklerwerkzeuge zur Prüfung von DOM und Konsole.
 * **Vollbild:** `Strg+F11` schaltet das Vollbild um.
-* **Medien-Menü:** Zehn Medien-Slots (Menü *Medien*) lassen sich per `Strg+1` bis `Strg+9` und `Strg+0` abspielen. Linksklick spielt, Rechtsklick bearbeitet.
 * **Haltepunkte:** Hinter einer Video-Adresse steht eine Liste in eckigen Klammern, z. B. `https://… [5, 35, 1:41]`. Das Video hält bei jeder Zeit an, `F11` setzt bis zum nächsten Punkt fort. Zeiten in Sekunden oder als `m:ss`. Ein Eintrag mit `x` legt die Startgeschwindigkeit fest, z. B. `[0.5x, 5, 35]` (0,25 bis 1,75 in 0,25er-Stufen, Dezimalpunkt statt Komma).
-* **Seite zoomen:** `Strg` + `+`/`-`/`0` oder `Strg` + Mausrad. Die Zoomstufe wird gemerkt.
+* **Seite zoomen:** `Strg` + Mausrad, oder `Strg` + `+`/`-`, solange kein Medienfenster offen ist. Die Zoomstufe wird gemerkt.
 * **Protokoll:** Meldungen und Fehler stehen in `%LOCALAPPDATA%\\Wrok\\logs\\app.log`.
 
 \---
 
-**Wrok** is a roleplay client for Grok™ – modern, portable and WebView2-based.
+**Wrok** is a roleplay web client for Grok™ – modern, portable and WebView2-based.
 
 ### Requirements
 
@@ -207,21 +206,23 @@ All brand names and designations used in this software are registered trademarks
 
 ### Tray menu
 
-The tray menu is grouped into two submenus:
-
-* **Einstellungen → App** — inactivity timeout, macro import/export, start with Windows, password saving, proxy, check for updates
+* **Makros** — choose the active profile, send and edit macros, *Makros Import/Export*
+* **Medien** — choose a media group, play and edit slots, save links as files, import/export group
+* **Einstellungen → App** — inactivity, F-keys for macros, start with Windows, remember passwords in the browser, proxy, check for updates
+* **Einstellungen → Medienschutz** — folder lock, encryption (EFS), key backup
 * **Einstellungen → Grok** — opens Grok's own settings page
-* **Werkzeuge** — rate limits, restore deleted chats, delete data
+* **Werkzeuge** — rate limits, restore deleted chats, manage files, open media folder, export media, clean up media, delete data
+* **Über Wrok / Handbuch** — version, update check, this manual
 
 ### Macro profiles
 
-Three named sets of ten macros each, for different characters or scenarios. `Ctrl+Shift+F1` to `Ctrl+Shift+F3` switch directly to profile 1 to 3. The "active" profile is the one currently selected in the tray menu.
+Ten named sets of ten macros each, for different characters or scenarios. With F-keys for macros switched on, `Ctrl+Shift+F1` to `Ctrl+Shift+F10` switch directly to profile 1 to 10. The "active" profile is the one currently selected in the tray menu. The menu only lists used profiles; *Neues Profil* switches to the first empty one, asks for its name right away and then opens the macro menu.
 
 The first entry of the macro menu carries the active profile's name and expands to the others.
 
 * **Switch:** *Makros → \[active profile]* → left-click another profile.
 * **Rename:** *Makros → \[active profile] → Aktives Profil umbenennen*.
-* **Reset:** *Aktives Profil zurücksetzen* clears the name and all ten macros of the currently active profile. Profiles cannot be removed — there are always exactly three.
+* **Reset:** *Aktives Profil zurücksetzen* clears the name and all ten macros of the currently active profile. A cleared profile disappears from the menu once another one is active.
 * Import/export always refer to the active profile unless you choose *Alle Profile exportieren*.
 
 ### Macros
@@ -254,7 +255,7 @@ Example: `Hallo Schlingeline, es ist jetzt {time} und {input: Text}`
 
 Images and videos from Grok can be opened in a separate window that is placed on the left at full screen height, while Wrok fills the remaining space. There is always at most one media window — a new image or video replaces the content of the existing window.
 
-* **Open by click:** Click an image or video in Grok.
+* **Via the media slots:** see *Media menu*.
 * **Open by hotkey:** Right-click the media in Grok → *Copy image/video address*, then press `Ctrl+Ö`.
 * **Reopen the last item:** Press `Ctrl+Ö` with nothing usable in the clipboard. Images are cached locally under `%LOCALAPPDATA%\\Wrok\\media\\view`, so they reopen without network or session.
 * **Videos** play with sound in an endless loop. `F11` toggles pause and play, even while the main window has focus. Stop points in square brackets after the address (see the media menu) pause the video at the given times. While the media window is open, the browser shortcuts in the main window (e.g. Ctrl+Plus zoom) are disabled.
@@ -279,14 +280,14 @@ Drag with the left mouse button to pan an image.
 
 There are five media groups, e.g. for different stories or characters. Each group has ten slots with a name and an address. The address can be a link or a local file, video or image. Local files are kept in the group's folder inside the protected media folder (see *Media protection*); the folder is named after the group. If a file is elsewhere, Wrok offers to copy it there. If the same file is already there, it is reused. Files no slot uses any more are removed with *Werkzeuge → Medien aufräumen…* (see *Media protection*).
 
-The first entry of the media menu shows the name of the active group and expands to the others – just like the macro profiles. Empty groups are hidden; *Neue Gruppe* switches to the first free one. Groups are switched in the tray menu only.
+The first entry of the media menu shows the name of the active group and expands to the others – just like the macro profiles. Empty groups are hidden; *Neue Gruppe* switches to the first free one, asks for its name right away and then opens the media menu with the new group. Groups are switched in the tray menu only.
 
 * **Play:** Left-click a slot in the *Media* menu or press `Ctrl+1` to `Ctrl+9` (slots 1–9) or `Ctrl+0` (slot 10) of the active group. This also works from the media window.
 * **Next:** `F12` shows the next filled slot – in the group the current medium comes from, starting over at slot 1 after slot 10, images included. If something else is open (e.g. via `Ctrl+Ö`), `F12` starts with the first filled slot of the active group. Without a media window nothing happens.
 * **Edit:** Right-click a slot. An empty address clears the slot.
 * **Rename:** *Medien → \[active group] → Aktive Gruppe umbenennen*. The group folder is renamed along with it.
 * **Save links as files:** *Medien → Links als Dateien sichern…* lists the slots of the active group that point to links. The selected ones are downloaded through your Grok sign-in and stored in the group folder; the slot then points to the file, stop points are kept. This only works for direct image or video links.
-* **Import/Export:** *Medien → Gruppe Import/Export*. Export writes the active group as a ZIP (maximum compression) with its name, slots and all local files – a group can be backed up and restored as a single file. Import replaces the slots of the active group and puts the files into its folder. Export files up to Wrok 1.9 (`.json`, without files) can still be imported.
+* **Import/Export:** *Medien → Gruppe importieren/exportieren*. Export writes the active group as a ZIP (maximum compression) with its name, slots and all local files – a group can be backed up and restored as a single file. Import replaces the slots of the active group and puts the files into its folder. Export files up to Wrok 1.9 (`.json`, without files) can still be imported.
 
 ### Media protection
 
@@ -325,9 +326,8 @@ At startup (at most once a day) Wrok checks GitHub for a newer version and then 
 * If text is not sent: ensure the page is fully loaded and the editor is visible.
 * **Open DevTools:** `Ctrl+F12` opens the WebView2 developer tools to inspect the DOM and console.
 * **Fullscreen:** `Ctrl+F11` toggles fullscreen.
-* **Media menu:** Ten media slots (menu *Media*) play with `Ctrl+1` to `Ctrl+9` and `Ctrl+0`. Left-click plays, right-click edits.
 * **Stop points:** Add a list in square brackets after a video address, e.g. `https://… [5, 35, 1:41]`. Playback pauses at each time; `F11` continues to the next one. Times in seconds or as `m:ss`. An entry ending in `x` sets the starting speed, e.g. `[0.5x, 5, 35]` (0.25 to 1.75 in steps of 0.25).
-* **Zoom the page:** `Ctrl` + `+`/`-`/`0` or `Ctrl` + mouse wheel. The zoom level is remembered.
+* **Zoom the page:** `Ctrl` + mouse wheel, or `Ctrl` + `+`/`-` while no media window is open. The zoom level is remembered.
 * **Logs:** Runtime messages and logs are written to `%LOCALAPPDATA%\\Wrok\\logs\\app.log`.
 
 ### Quick operation overview

@@ -14,7 +14,8 @@ Wrok ist mittlerweile ein Rollenspielclient für Grok – und heißt ab dieser V
 - **Zehn statt neun Medien-Slots.** Der neue zehnte Slot liegt auf Strg+0, im Hauptfenster wie im Video-Fenster. Bestehende Slots bleiben erhalten; beim Import einer älteren Exportdatei mit neun Slots bleibt Slot 10 leer.
 
 ### Änderungen
-- **Neue Bezeichnung: Rollenspielclient für Grok.** In README und Dateibeschreibung.
+- **„Neue Gruppe" und „Neues Profil" fragen gleich nach dem Namen.** Danach klappt das Tray-Menü mit der neuen Gruppe bzw. dem neuen Profil wieder auf, damit es sofort befüllt werden kann.
+- **Neue Bezeichnung: Rollenspielclient für Grok.** In README, Über-Dialog, Handbuch und Dateibeschreibung. Das Handbuch ist neu aufgebaut, entspricht der Kurzanleitung in der README und beschreibt auch Mediengruppen, Medienschutz, Haltepunkte und den Panikschalter.
 - **Strg+1 bis Strg+0 und F12 auch bei Bildern im Medienfenster.** Bisher wirkten die Slot-Tasten dort nur, wenn ein Video offen war.
 - **Browser-Kürzel im Hauptfenster aus, solange das Medienfenster offen ist** – auch bei Bildern, damit F12 dort nicht die DevTools öffnet.
 - **Werkzeuge → Medien exportieren** übernimmt die Gruppenordner.

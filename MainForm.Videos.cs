@@ -53,6 +53,14 @@ namespace Wrok
                 {
                     VideoSlotStore.SetActiveGroup(unused);
                     RefreshVideosMenu();
+
+                    // Neue Gruppe gleich benennen und danach zum Befüllen zeigen. Erst wenn
+                    // das Menü zu ist, deshalb BeginInvoke.
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        RenameActiveMediaGroup();
+                        ReopenTrayMenu(videosMenu);
+                    }));
                 });
             }
 

@@ -11,6 +11,31 @@ namespace Wrok
         // Tray-Icon
         // ------------------------------------------------------------------
 
+        /// <summary>
+        /// Öffnet das Tray-Menü erneut an der Mausposition und klappt ein Untermenü auf,
+        /// z. B. nach „Neue Gruppe", damit die neue Gruppe gleich befüllt werden kann.
+        /// NotifyIcon bietet dafür nichts Öffentliches; ShowContextMenu ist dieselbe
+        /// interne Methode, die ein Rechtsklick aufs Symbol auslöst (setzt u. a. den
+        /// Vordergrund, damit das Menü beim Wegklicken wieder zugeht).
+        /// </summary>
+        private void ReopenTrayMenu(ToolStripMenuItem? submenu)
+        {
+            if (trayIcon == null || trayMenu == null) return;
+            BeginInvoke((MethodInvoker)(() =>
+            {
+                try
+                {
+                    var show = typeof(NotifyIcon).GetMethod("ShowContextMenu",
+                        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                    if (show != null) show.Invoke(trayIcon, null);
+                    else trayMenu.Show(Cursor.Position);
+
+                    submenu?.ShowDropDown();
+                }
+                catch (Exception ex) { Log(ex, "Tray-Menü erneut öffnen fehlgeschlagen"); }
+            }));
+        }
+
         private void InitializeTrayIcon()
         {
             trayMenu = new ContextMenuStrip { ShowItemToolTips = true };

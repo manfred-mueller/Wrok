@@ -531,85 +531,133 @@ Shift+Click sends without Enter.</value>
     <value>Manual</value>
   </data>
   <data name="MacroHelp" xml:space="preserve">
-    <value>Macros
-- Edit: right-click a macro in the tray menu.
-- Send via menu: left-click inserts the text and sends it (text + Enter).
-- Send without Enter: left-click + Shift (or Alt) sends the text WITHOUT a trailing Enter.
-- Hotkeys: enable the "F-keys for macros (F1-F10)" checkbox under Settings -&gt; App (off by
-  default). F1 through F10 then instantly fire the ten macros of the active profile, with no extra
-  step. Ctrl+F5 reloads the page. Ctrl+Shift+F1 to F10 switches the active profile, confirmed by a
-  short tray notice. F11 (fullscreen) and F12 (developer tools) are unaffected. Only active while
-  Wrok has keyboard focus; with the checkbox off, all F-keys behave as usual.
+    <value>Wrok – Roleplay web client for Grok
+
+Tray menu
+- Show window, refresh window.
+- Macros: choose the active profile, send and edit macros, macro import/export.
+- Media: choose a media group, play and edit slots, save links as files, import/export group.
+- Settings -&gt; App: inactivity, F-keys for macros (F1-F10), start with Windows,
+  remember passwords in the browser, proxy, check for updates.
+- Settings -&gt; Media protection: folder lock, encryption (EFS), key backup.
+- Settings -&gt; Grok: opens Grok's own settings page.
+- Tools: rate limits, restore deleted chats, manage files, open media folder,
+  export media, clean up media, delete data.
+- About Wrok / Manual, Exit.
 
 Macro profiles
 - Ten named sets of ten macros each, for different characters or scenarios.
-  The menu only lists used profiles (named or with at least one macro);
-  "New profile" switches to the first empty one.
-- The first entry of the macro menu names the active profile and expands to the others. This
-  "active" profile decides both what the tray menu displays/edits and which macros F1-F10 fire -
-  switch it via the tray menu or via Ctrl+Shift+F1-F10.
-- Switch (tray view): Macros -&gt; [active profile] -&gt; left-click another profile.
+  The menu only lists used profiles (named or with at least one macro).
+- The first entry of the macro menu names the active profile and expands to the others.
+  The active profile decides what the menu shows and which macros F1-F10 send.
+- Switch: Macros -&gt; [active profile] -&gt; left-click another profile,
+  or Ctrl+Shift+F1 to F10 (with F-keys for macros switched on).
+- New profile: switches to the first empty profile, asks for its name right away and then
+  opens the macro menu so you can fill it.
 - Rename: Macros -&gt; [active profile] -&gt; "Rename active profile".
-- Reset: "Reset active profile" clears the name and all ten macros of the active profile.
-  A cleared profile disappears from the menu once another one is active.
+- Reset: "Reset active profile" clears the name and all ten macros. A cleared profile
+  disappears from the menu once another one is active.
 - Import and export refer to the active profile unless "Export all profiles" is chosen.
 
+Macros
+- Edit: right-click a macro in the tray menu.
+- Send via menu: left-click inserts the text and sends it (text + Enter).
+- Send without Enter: left-click + Shift (or Alt).
+- Hotkeys: with "F-keys for macros (F1-F10)" under Settings -&gt; App (off by default), F1 to F10
+  send the ten macros of the active profile directly. The browser shortcuts in the main window
+  are then off. Ctrl+F5 reloads the page. Only active while Wrok has keyboard focus.
+
 Macro variables
-- Macro text may contain {date}, {time}, {day}, {username}, {clipboard} and {input}.
-- {day} is the full weekday name in German (e.g. "Montag"), regardless of UI language.
-- {input} or {input:Your question} asks for a value right before sending.
-- The input dialog is multi-line: Enter inserts a line break, Ctrl+Enter sends, Esc aborts.
-- Cancelling discards the whole send.
+- {input} or {input:Your question}: asks for a value right before sending.
+  The dialog is multi-line: Enter = line break, Ctrl+Enter = send, Esc = cancel.
+  Cancelling discards the whole send.
+- {date}: date (DD.MM.YYYY), {time}: time (HH:MM),
+  {day}: full weekday name in German (e.g. "Montag"),
+  {username}: Windows user name, {clipboard}: text from the clipboard.
 
 Media viewer
-- Clicking an image or video in Grok opens it in its own window, placed on the left at full
-  screen height while Wrok fills the rest. Videos play muted in an endless loop.
-- Alternatively: right-click the media -&gt; "Copy image address", then press Ctrl+Ö.
-- Local files too: copy an image or video in Explorer (Ctrl+C or "Copy as path"),
-  then press Ctrl+Ö.
-- Ctrl+Ö without a usable clipboard reopens the last media item. Images are cached
-  locally for this and need neither network nor an active session.
-- Inside the window: Esc closes, + / - and the mouse wheel zoom, Ctrl+F fits,
-  Ctrl+S saves, Ctrl+P pins. Drag with the left button to pan.
+- Images and videos open in their own window, on the left at full screen height; Wrok fills
+  the rest. There is never more than one media window.
+- Opening: via the media slots (see Media groups), or right-click the media in Grok -&gt;
+  "Copy image address", then press Ctrl+Ö.
+- Local files: copy an image or video in Explorer (Ctrl+C or "Copy as path"), then Ctrl+Ö.
+  Supported: JPG, PNG, BMP, GIF, TIFF, ICO as well as MP4, M4V, WebM, MOV, OGV.
+- Ctrl+Ö without a usable clipboard reopens the last media item. Images are cached locally
+  for this and need neither network nor an active session.
+- Videos play with sound in an endless loop.
 
-Boss key
-- Ctrl+Space minimizes the window instantly; press again to restore it.
-- An open media window is hidden along with it, even when pinned, and returns pinned as before.
-- The inactivity timer and closing via the window's X behave the same way.
-- Logging off, shutting down or an update, however, really close Wrok instead of parking it.
+Keys in the media window
+- Esc: close. Ctrl+P: pin (always on top).
+- Images: + / - zoom, 0 = 100 %, Ctrl+F fits, drag with the left button to pan.
+- Videos: F11 pause/play. Ctrl+Plus/Minus changes the speed in steps of 0.25
+  (0.25x to 1.75x), Ctrl+Backspace resets it to 1x.
+- F12: next filled slot of the group. Ctrl+1 to Ctrl+9, Ctrl+0: play a slot.
+- F11, F12 and the speed keys also work in the main window while the media window is open.
+  During that time the browser shortcuts there are off.
 
-Tray menu
-- Settings -&gt; App: inactivity, macro import/export, start with Windows,
-  password saving, proxy, check for updates.
-- Settings -&gt; Grok: opens Grok's own settings page.
-- Tools: rate limits, open image, delete data.
+Stop points and speed
+- Add a list in square brackets after a video address, e.g. https://... [5, 35, 1:41].
+  Playback pauses at each time; F11 continues to the next one. Times in seconds or as m:ss.
+- An entry ending in x sets the starting speed, e.g. [0.5x, 5, 35]
+  (0.25 to 1.75 in steps of 0.25).
+
+Media groups
+- Five groups of ten slots each, e.g. for different stories or characters. A slot has a name
+  and an address: a link or a local file, video or image.
+- The first entry of the media menu names the active group and expands to the others; groups
+  are switched there only. Empty groups are hidden.
+- New group: switches to the first empty group, asks for its name right away and then opens
+  the media menu so you can fill it.
+- Play: left-click a slot or press Ctrl+1 to Ctrl+9, Ctrl+0 for slot 10.
+  Edit: right-click a slot; an empty address clears the slot.
+- F12 shows the next filled slot of the group the current medium comes from, starting over at
+  slot 1 after slot 10, images included. If the medium is not from a slot, F12 starts with the
+  first filled slot of the active group.
+- Local files are kept in the group's folder inside the media folder (%LOCALAPPDATA%\Wrok\media).
+  If a file is elsewhere, Wrok offers to copy it there. Renaming the group renames the folder.
+- "Save links as files" downloads selected image and video links of the active group through
+  your Grok sign-in and stores them in the group folder. Stop points are kept.
+- "Import/export group" backs up the active group including its files as a ZIP and restores
+  it. Export files up to Wrok 1.9 (.json) can still be imported.
+
+Media protection
+- Tools -&gt; open media folder / export media (unencrypted copy, e.g. for a backup) /
+  clean up media (deletes files no slot uses any more and empty subfolders, after you choose,
+  permanently).
+- Settings -&gt; Media protection:
+  Lock media folder while Wrok is minimized (default: on): protection against curious eyes,
+  not encryption.
+  Encrypt media folder (EFS): tied to your Windows account, not available on Windows Home.
+  Encrypt browser data (EFS): takes effect on the next start.
+  Back up EFS key: without a backup, encrypted files are lost e.g. after reinstalling Windows.
+
+Boss key and panic switch
+- Ctrl+Space minimizes the window instantly; press again to restore it. An open media window
+  is hidden along with it, even when pinned, and returns pinned. The inactivity timer and the
+  window's X behave the same way.
+- Ctrl+Shift+Space quits Wrok immediately, without a prompt.
+- Logging off, shutting down or an update really close Wrok instead of parking it.
 
 Delete data
-- Tools -&gt; "Delete data" offers two options:
-  "Clear cache only" removes images and scripts; you stay signed in.
-  "Delete all" additionally removes cookies and login data - you will be signed out - as well
-  as the last opened image together with its stored address.
-- An extra checkbox clears all macro profiles. Unchecked by default.
-- Not affected: window size, inactivity timeout and the remaining program settings.
-- Useful for display errors, login problems, or when a clean session is needed.
+- Tools -&gt; "Delete data": "Clear cache only" removes images and scripts; you stay signed in.
+  "Delete all" additionally removes cookies and login data (you will be signed out) as well
+  as the last opened image.
+- An extra checkbox clears all macro profiles (unchecked by default).
+- Window size, inactivity timeout and the other settings are kept.
 
 Updates
-- At startup (at most once a day) Wrok checks whether a newer version exists and then shows a
-  tray notice plus a menu entry linking to the release page. Nothing is downloaded; the update
-  itself goes through WinGet or the installer.
-- Check manually: in the info dialog (About Wrok), click "Check for updates". Turn it off under
-  Settings -&gt; App -&gt; Check for updates. The check contacts GitHub.
+- At startup (at most once a day) Wrok checks GitHub for a newer version and then shows a
+  notice and a menu entry linking to the release page. Updating goes through WinGet or the
+  installer.
+- Manually: About Wrok -&gt; "Check for updates". Turn it off under Settings -&gt; App.
 
-Troubleshooting / Tips
+Troubleshooting and tips
 - If text is not sent: make sure the page is fully loaded and the input field is visible.
-- F12 opens the WebView2 developer tools (DOM and console).
-- Zoom the page: Ctrl + Plus/Minus/0 or Ctrl + mouse wheel. The zoom level is remembered.
-- Messages and errors are written to %LOCALAPPDATA%\Wrok\logs\app.log
-
-Brief overview of operation
-- Click and hotkey behave the same: insert the text, then send by clicking the send button or
-  by a real Enter. Some web editors ignore synthetic keyboard events, so Wrok falls back to a
-  genuine keystroke from the operating system when needed.</value>
+  Some web editors ignore synthetic key presses; Wrok then falls back to a genuine keystroke
+  from the operating system.
+- Ctrl+F12 opens the WebView2 developer tools, Ctrl+F11 toggles fullscreen.
+- Zoom the page: Ctrl + mouse wheel, or Ctrl + Plus/Minus while no media window is open.
+- Messages and errors are written to %LOCALAPPDATA%\Wrok\logs\app.log</value>
   </data>
   <data name="EmptyMacro" xml:space="preserve">
     <value>Empty</value>
@@ -793,7 +841,7 @@ Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO) and videos (MP4, M4V, WebM, MO
     <value>The media slots were imported.</value>
   </data>
   <data name="VideosImportExport" xml:space="preserve">
-    <value>Group import/export</value>
+    <value>Import/export group</value>
   </data>
   <data name="RestoreDeletedChats" xml:space="preserve">
     <value>Restore deleted chats</value>
@@ -957,5 +1005,8 @@ Media slots only accept files from the media folder. Place a copy there now?</va
   <data name="MediaLinksSaveFailedList" xml:space="preserve">
     <value>Not saved – not a direct image or video link, or not reachable:
 {0}</value>
+  </data>
+  <data name="AboutSubtitle" xml:space="preserve">
+    <value>Roleplay web client for Grok</value>
   </data>
 </root>

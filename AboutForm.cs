@@ -13,6 +13,7 @@ namespace Wrok
 
         private PictureBox picIcon = null!;
         private Label lblTitle = null!;
+        private Label lblSubtitle = null!;
         private Label lblVersion = null!;
         private LinkLabel linkGitHub = null!;
         private Button btnClose = null!;
@@ -41,21 +42,28 @@ namespace Wrok
             lblTitle = new Label();
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            lblTitle.Location = new Point(72, 18);
+            lblTitle.Location = new Point(72, 12);
             lblTitle.Text = "Wrok";
+
+            // Untertitel: was Wrok ist.
+            lblSubtitle = new Label();
+            lblSubtitle.AutoSize = true;
+            lblSubtitle.Font = new Font("Segoe UI", 9F);
+            lblSubtitle.Location = new Point(72, 36);
+            lblSubtitle.Text = Properties.Resources.AboutSubtitle;
 
             // Version label configuration.
             lblVersion = new Label();
             lblVersion.AutoSize = true;
             lblVersion.Font = new Font("Segoe UI", 9F);
-            lblVersion.Location = new Point(72, 48);
+            lblVersion.Location = new Point(72, 58);
             lblVersion.Text = "Version";
 
             // GitHub link label configuration.
             linkGitHub = new LinkLabel();
             linkGitHub.AutoSize = true;
             linkGitHub.Font = new Font("Segoe UI", 9F);
-            linkGitHub.Location = new Point(72, 78);
+            linkGitHub.Location = new Point(72, 82);
             linkGitHub.Text = "GitHub: manfred-mueller/Wrok";
             linkGitHub.TabStop = true;
             linkGitHub.LinkClicked += LinkGitHub_LinkClicked;
@@ -92,6 +100,7 @@ namespace Wrok
             this.ClientSize = new Size(442, 160);
             this.Controls.Add(picIcon);
             this.Controls.Add(lblTitle);
+            this.Controls.Add(lblSubtitle);
             this.Controls.Add(lblVersion);
             this.Controls.Add(linkGitHub);
             this.Controls.Add(btnUpdate);

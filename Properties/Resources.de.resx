@@ -531,87 +531,139 @@ Umschalt+Klick trägt ein ohne zu senden.</value>
     <value>Handbuch</value>
   </data>
   <data name="MacroHelp" xml:space="preserve">
-    <value>Makros
-- Bearbeiten: Rechtsklick auf ein Makro im Tray-Menü.
-- Senden per Menü: Linksklick fügt den Text ein und sendet ihn (Text + Enter).
-- Senden ohne Enter: Linksklick + Umschalt (oder Alt) sendet den Text OHNE abschließendes Enter.
-- Hotkeys: In Einstellungen -&gt; App die Checkbox "F-Tasten für Makros (F1-F10)" aktivieren
-  (standardmäßig aus). Dann feuern F1 bis F10 sofort die zehn Makros des aktiven Profils, ohne
-  Zwischenschritt. Strg+F5 lädt die Seite neu. Strg+Umschalt+F1 bis F10 wechselt das aktive Profil,
-  eine kurze Meldung im Infobereich bestätigt den Wechsel. F11 (Vollbild) und F12
-  (Entwicklerwerkzeuge) bleiben davon unberührt. Wirksam nur, solange Wrok den Tastaturfokus hat;
-  ist die Checkbox aus, verhalten sich alle F-Tasten wie gewohnt.
+    <value>Wrok – Rollenspielclient für Grok
+
+Tray-Menü
+- Fenster anzeigen, Fenster aktualisieren.
+- Makros: aktives Profil wählen, Makros senden und bearbeiten, Makros Import/Export.
+- Medien: Mediengruppe wählen, Slots abspielen und bearbeiten, Links als Dateien sichern,
+  Gruppe importieren/exportieren.
+- Einstellungen -&gt; App: Inaktivität, F-Tasten für Makros (F1-F10), Mit Windows starten,
+  Passwörter im Browser merken, Proxy, Nach Updates suchen.
+- Einstellungen -&gt; Medienschutz: Ordnersperre, Verschlüsselung (EFS), Schlüsselsicherung.
+- Einstellungen -&gt; Grok: öffnet Groks eigene Einstellungsseite.
+- Werkzeuge: Rate Limits, Gelöschte Chats wiederherstellen, Dateien verwalten,
+  Medienordner öffnen, Medien exportieren, Medien aufräumen, Daten löschen.
+- Über Wrok / Handbuch, Beenden.
 
 Makro-Profile
 - Zehn benennbare Sätze zu je zehn Makros, etwa für verschiedene Figuren oder Szenarien.
-  Im Menü erscheinen nur benutzte Profile (mit Namen oder mindestens einem Makro);
-  "Neues Profil" wechselt zum ersten leeren.
-- Der erste Eintrag im Makro-Menü nennt das aktive Profil und klappt zu den übrigen auf. Dieses
-  "aktive" Profil bestimmt sowohl, was im Tray-Menü angezeigt/bearbeitet wird, als auch, welche
-  Makros F1-F10 feuern - wechseln lässt es sich per Tray-Klick oder per Strg+Umschalt+F1-F10.
-- Wechseln (Tray-Ansicht): Makros -&gt; [aktives Profil] -&gt; Linksklick auf ein anderes Profil.
+  Im Menü erscheinen nur benutzte Profile (mit Namen oder mindestens einem Makro).
+- Der erste Eintrag im Makro-Menü nennt das aktive Profil und klappt zu den übrigen auf.
+  Das aktive Profil bestimmt, was im Menü steht und welche Makros F1-F10 senden.
+- Wechseln: Makros -&gt; [aktives Profil] -&gt; Linksklick auf ein anderes Profil,
+  oder Strg+Umschalt+F1 bis F10 (bei eingeschalteten F-Tasten für Makros).
+- Neues Profil: wechselt zum ersten leeren Profil, fragt gleich nach dem Namen und
+  öffnet danach das Makro-Menü zum Befüllen.
 - Umbenennen: Makros -&gt; [aktives Profil] -&gt; "Aktives Profil umbenennen".
-- Zurücksetzen: "Aktives Profil zurücksetzen" leert Name und alle zehn Makros des aktiven
-  Profils. Ein geleertes Profil verschwindet aus dem Menü, sobald ein anderes aktiv ist.
-- Import und Export beziehen sich auf das aktive Profil, sofern nicht "Alle Profile exportieren" gewählt wird.
+- Zurücksetzen: "Aktives Profil zurücksetzen" leert Name und alle zehn Makros. Ein geleertes
+  Profil verschwindet aus dem Menü, sobald ein anderes aktiv ist.
+- Import und Export beziehen sich auf das aktive Profil, sofern nicht
+  "Alle Profile exportieren" gewählt wird.
+
+Makros
+- Bearbeiten: Rechtsklick auf ein Makro im Tray-Menü.
+- Senden per Menü: Linksklick fügt den Text ein und sendet ihn (Text + Enter).
+- Senden ohne Enter: Linksklick + Umschalt (oder Alt).
+- Hotkeys: Mit "F-Tasten für Makros (F1-F10)" unter Einstellungen -&gt; App (standardmäßig aus)
+  senden F1 bis F10 die zehn Makros des aktiven Profils direkt. Die Browser-Tastenkürzel im
+  Hauptfenster sind dann aus. Strg+F5 lädt die Seite neu. Wirkt nur, solange Wrok den
+  Tastaturfokus hat.
 
 Makro-Variablen
-- Makrotext kann {date}, {time}, {day}, {username}, {clipboard} und {input} enthalten.
-- {day} ist der volle deutsche Wochentagsname (z. B. "Montag").
-- {input} bzw. {input:Deine Frage} fragt unmittelbar vor dem Senden nach einem Wert.
-- Der Eingabedialog ist mehrzeilig: Enter erzeugt einen Zeilenumbruch, Strg+Enter sendet, Esc bricht ab.
-- Abbrechen verwirft den gesamten Sendevorgang.
+- {input} bzw. {input:Deine Frage}: fragt unmittelbar vor dem Senden nach einem Wert.
+  Der Dialog ist mehrzeilig: Enter = Zeilenumbruch, Strg+Enter = senden, Esc = abbrechen.
+  Abbrechen verwirft den gesamten Sendevorgang.
+- {date}: Datum (TT.MM.JJJJ), {time}: Uhrzeit (HH:MM),
+  {day}: voller deutscher Wochentagsname (z. B. "Montag"),
+  {username}: Windows-Benutzername, {clipboard}: Text aus der Zwischenablage.
 
 Medienansicht
-- Bild oder Video in Grok anklicken öffnet es in einem eigenen Fenster, links auf voller
-  Bildschirmhöhe; Wrok nimmt den Rest ein. Videos laufen stumm im Endlos-Loop.
-- Alternativ: Rechtsklick auf das Medium -&gt; "Bildadresse kopieren", dann Strg+Ö.
-- Auch lokale Dateien: Bild oder Video im Explorer kopieren (Strg+C oder
-  "Als Pfad kopieren"), dann Strg+Ö.
-- Strg+Ö ohne passende Zwischenablage öffnet das zuletzt angezeigte Medium.
-  Bilder werden dafür lokal zwischengespeichert und brauchen weder Netzwerk noch Anmeldung.
-- Im Medienfenster: Esc schließt, + / - und Mausrad zoomen, Strg+F passt ein,
-  Strg+S speichert, Strg+P heftet an. Ziehen mit links verschiebt das Bild.
+- Bilder und Videos öffnen sich in einem eigenen Fenster, links auf voller Bildschirmhöhe;
+  Wrok nimmt den Rest ein. Es gibt immer höchstens ein Medienfenster.
+- Öffnen: über die Medien-Slots (siehe Mediengruppen), oder Rechtsklick auf das Medium in
+  Grok -&gt; "Bildadresse kopieren", dann Strg+Ö.
+- Lokale Dateien: Bild oder Video im Explorer kopieren (Strg+C oder "Als Pfad kopieren"),
+  dann Strg+Ö. Unterstützt: JPG, PNG, BMP, GIF, TIFF, ICO sowie MP4, M4V, WebM, MOV, OGV.
+- Strg+Ö ohne passende Zwischenablage öffnet das zuletzt angezeigte Medium. Bilder liegen
+  dafür lokal zwischengespeichert und brauchen weder Netzwerk noch Anmeldung.
+- Videos laufen mit Ton im Endlos-Loop.
 
-Chef-Taste
-- Strg+Leertaste minimiert das Fenster sofort; erneutes Drücken holt es zurück.
-- Ein offenes Medienfenster wird mit ausgeblendet, auch wenn es angeheftet ist, und kehrt
-  beim Zurückholen samt Anheftung wieder.
-- Die Inaktivitäts-Automatik und das Schließen über das Fenster-X verhalten sich genauso.
-- Abmelden, Herunterfahren oder ein Update beenden Wrok dagegen wirklich, statt es wegzulegen.
+Tasten im Medienfenster
+- Esc: schließen. Strg+P: anheften (immer im Vordergrund).
+- Bilder: + / - zoomen, 0 = 100 %, Strg+F einpassen, Ziehen mit links verschiebt.
+- Videos: F11 Pause/Wiedergabe. Strg+Plus/Minus ändert die Geschwindigkeit in 0,25er-Stufen
+  (0,25x bis 1,75x), Strg+Rücktaste setzt sie auf 1x zurück.
+- F12: nächster belegter Slot der Gruppe. Strg+1 bis Strg+9, Strg+0: Slot abspielen.
+- F11, F12 und die Geschwindigkeitstasten wirken auch im Hauptfenster, solange das
+  Medienfenster offen ist. Solange sind dort die Browser-Tastenkürzel aus.
 
-Tray-Menü
-- Einstellungen -&gt; App: Inaktivität, Makro-Import/-Export, Mit Windows starten,
-  Passwort speichern, Proxy, Nach Updates suchen.
-- Einstellungen -&gt; Grok: öffnet Groks eigene Einstellungsseite.
-- Werkzeuge: Rate Limits, Bild öffnen, Daten löschen.
+Haltepunkte und Geschwindigkeit
+- Hinter einer Video-Adresse steht eine Liste in eckigen Klammern, z. B.
+  https://... [5, 35, 1:41]. Das Video hält bei jeder Zeit an, F11 setzt bis zum nächsten
+  Punkt fort. Zeiten in Sekunden oder als m:ss.
+- Ein Eintrag mit x legt die Startgeschwindigkeit fest, z. B. [0.5x, 5, 35]
+  (0,25 bis 1,75 in 0,25er-Stufen, Dezimalpunkt statt Komma).
+
+Mediengruppen
+- Fünf Gruppen zu je zehn Slots, etwa für verschiedene Geschichten oder Figuren. Ein Slot hat
+  einen Namen und eine Adresse: Link oder lokale Datei, Video oder Bild.
+- Der erste Eintrag im Medien-Menü nennt die aktive Gruppe und klappt zu den übrigen auf;
+  umgeschaltet wird nur dort. Leere Gruppen sind ausgeblendet.
+- Neue Gruppe: wechselt zur ersten leeren Gruppe, fragt gleich nach dem Namen und öffnet
+  danach das Medien-Menü zum Befüllen.
+- Abspielen: Linksklick auf einen Slot oder Strg+1 bis Strg+9, Strg+0 für Slot 10.
+  Bearbeiten: Rechtsklick auf einen Slot; eine leere Adresse leert den Slot.
+- F12 zeigt den nächsten belegten Slot der Gruppe, aus der das gezeigte Medium stammt, nach
+  Slot 10 wieder ab Slot 1, Bilder eingeschlossen. Kommt das Medium nicht aus einem Slot,
+  beginnt F12 beim ersten belegten Slot der aktiven Gruppe.
+- Lokale Dateien liegen im Ordner der Gruppe im Medienordner (%LOCALAPPDATA%\Wrok\media).
+  Liegt eine Datei woanders, bietet Wrok an, sie dorthin zu kopieren. Beim Umbenennen der
+  Gruppe zieht der Ordner mit um.
+- "Links als Dateien sichern" lädt ausgewählte Bild- und Videolinks der aktiven Gruppe über
+  die Grok-Anmeldung herunter und legt sie im Gruppenordner ab. Haltepunkte bleiben erhalten.
+- "Gruppe importieren/exportieren" sichert die aktive Gruppe samt Dateien als ZIP und spielt
+  sie zurück. Exportdateien bis Wrok 1.9 (.json) lassen sich weiterhin importieren.
+
+Medienschutz
+- Werkzeuge -&gt; Medienordner öffnen / Medien exportieren (unverschlüsselte Kopie, z. B. zur
+  Datensicherung) / Medien aufräumen (löscht Dateien, die kein Slot mehr verwendet, und leere
+  Unterordner, nach Auswahl und endgültig).
+- Einstellungen -&gt; Medienschutz:
+  Medienordner sperren, solange Wrok minimiert ist (Standard: an): Schutz vor Neugierigen,
+  keine Verschlüsselung.
+  Medienordner verschlüsseln (EFS): an das Windows-Konto gebunden, nicht unter Windows Home.
+  Browserdaten verschlüsseln (EFS): wirkt ab dem nächsten Start.
+  EFS-Schlüssel sichern: ohne Sicherung sind verschlüsselte Dateien z. B. nach einer
+  Windows-Neuinstallation verloren.
+
+Boss-Taste und Panikschalter
+- Strg+Leertaste minimiert das Fenster sofort; erneutes Drücken holt es zurück. Ein offenes
+  Medienfenster wird mit ausgeblendet, auch wenn es angeheftet ist, und kehrt samt Anheftung
+  zurück. Die Inaktivitäts-Automatik und das Fenster-X verhalten sich genauso.
+- Strg+Umschalt+Leertaste beendet Wrok sofort, ohne Nachfrage.
+- Abmelden, Herunterfahren oder ein Update beenden Wrok wirklich, statt es wegzulegen.
 
 Daten löschen
-- Werkzeuge -&gt; "Daten löschen" bietet zwei Möglichkeiten:
-  "Nur Cache löschen" entfernt Bilder und Skripte, die Anmeldung bleibt bestehen.
-  "Alles löschen" entfernt zusätzlich Cookies und Anmeldedaten - du wirst abgemeldet - sowie
-  das zuletzt geöffnete Bild samt gespeicherter Adresse.
-- Zusätzlich ankreuzbar: alle Makroprofile leeren. Standardmäßig abgewählt.
-- Nicht betroffen sind Fenstergröße, Inaktivitätszeit und die übrigen Programmeinstellungen.
-- Sinnvoll bei Anzeigefehlern, Anmeldeproblemen oder wenn eine saubere Sitzung nötig ist.
+- Werkzeuge -&gt; "Daten löschen": "Nur Cache löschen" entfernt Bilder und Skripte, die
+  Anmeldung bleibt. "Alles löschen" entfernt zusätzlich Cookies und Anmeldedaten (du wirst
+  abgemeldet) sowie das zuletzt geöffnete Bild.
+- Zusätzlich ankreuzbar: alle Makroprofile leeren (standardmäßig abgewählt).
+- Fenstergröße, Inaktivitätszeit und die übrigen Einstellungen bleiben erhalten.
 
 Updates
-- Wrok sieht beim Start (höchstens einmal täglich) nach, ob eine neuere Version vorliegt, und zeigt
-  dann einen Hinweis im Infobereich sowie einen Menüeintrag zur Release-Seite. Es wird nichts
-  heruntergeladen; die Aktualisierung läuft über WinGet bzw. den Installer.
-- Manuell prüfen: im Info-Dialog (Über Wrok) auf "Nach Updates suchen". Abschalten unter
-  Einstellungen -&gt; App -&gt; Nach Updates suchen. Die Prüfung kontaktiert dabei GitHub.
+- Wrok prüft beim Start (höchstens einmal täglich) auf GitHub, ob es eine neuere Version gibt,
+  und zeigt dann einen Hinweis und einen Menüeintrag zur Release-Seite. Aktualisiert wird
+  über WinGet bzw. den Installer.
+- Manuell: Über Wrok -&gt; "Nach Updates suchen". Abschalten: Einstellungen -&gt; App.
 
-Fehlerbehebung / Tipps
-- Wird Text nicht abgeschickt: sicherstellen, dass die Seite vollständig geladen und das Eingabefeld sichtbar ist.
-- F12 öffnet die WebView2-Entwicklerwerkzeuge (DOM und Konsole).
-- Seite zoomen: Strg + Plus/Minus/0 oder Strg + Mausrad. Die Zoomstufe wird gemerkt.
-- Meldungen und Fehler stehen in %LOCALAPPDATA%\Wrok\logs\app.log
-
-Kurz zur Bedienung
-- Klick und Hotkey verhalten sich gleich: Text einfügen, danach senden per Klick auf den
-  Sendeknopf oder per echtem Enter. Manche Web-Editoren ignorieren synthetische Tastaturereignisse;
-  deshalb weicht Wrok bei Bedarf auf eine echte Eingabe des Betriebssystems aus.</value>
+Fehlerbehebung und Tipps
+- Wird Text nicht abgeschickt: sicherstellen, dass die Seite vollständig geladen und das
+  Eingabefeld sichtbar ist. Manche Web-Editoren ignorieren künstliche Tastendrücke; Wrok
+  weicht dann auf eine echte Eingabe des Betriebssystems aus.
+- Strg+F12 öffnet die WebView2-Entwicklerwerkzeuge, Strg+F11 schaltet das Vollbild um.
+- Seite zoomen: Strg + Mausrad, oder Strg + Plus/Minus, solange kein Medienfenster offen ist.
+- Meldungen und Fehler stehen in %LOCALAPPDATA%\Wrok\logs\app.log</value>
   </data>
   <data name="EmptyMacro" xml:space="preserve">
     <value>Leer</value>
@@ -795,7 +847,7 @@ Unterstützt: Bilder (JPG, PNG, BMP, GIF, TIFF, ICO) und Videos (MP4, M4V, WebM,
     <value>Die Medien-Slots wurden importiert.</value>
   </data>
   <data name="VideosImportExport" xml:space="preserve">
-    <value>Gruppe Import/Export</value>
+    <value>Gruppe importieren/exportieren</value>
   </data>
   <data name="RestoreDeletedChats" xml:space="preserve">
     <value>Gelöschte Chats wiederherstellen</value>
@@ -959,5 +1011,8 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
   <data name="MediaLinksSaveFailedList" xml:space="preserve">
     <value>Nicht gesichert – kein direkter Bild- oder Videolink, oder nicht erreichbar:
 {0}</value>
+  </data>
+  <data name="AboutSubtitle" xml:space="preserve">
+    <value>Rollenspielclient für Grok</value>
   </data>
 </root>

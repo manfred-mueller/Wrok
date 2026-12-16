@@ -88,6 +88,15 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Roleplay web client for Grok ähnelt.
+        /// </summary>
+        public static string AboutSubtitle {
+            get {
+                return ResourceManager.GetString("AboutSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die About Wrok / Manual ähnelt.
         /// </summary>
         public static string AboutWrok {
@@ -923,14 +932,16 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Macros
-        ///- Edit: right-click a macro in the tray menu.
-        ///- Send via menu: left-click inserts the text and sends it (text + Enter).
-        ///- Send without Enter: left-click + Shift (or Alt) sends the text WITHOUT a trailing Enter.
-        ///- Hotkeys: enable the &quot;F-keys for macros (F1-F10)&quot; checkbox under Settings -&gt; App (off by
-        ///  default). F1 through F10 then instantly fire the ten macros of the active profile, with no extra
-        ///  step. Ctrl+F5 reloads the page. Ctrl+Shift+F1 to F10 switches the active profile, confirmed by a
-        ///  shor [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Wrok – Roleplay web client for Grok
+        ///
+        ///Tray menu
+        ///- Show window, refresh window.
+        ///- Macros: choose the active profile, send and edit macros, macro import/export.
+        ///- Media: choose a media group, play and edit slots, save links as files, import/export group.
+        ///- Settings -&gt; App: inactivity, F-keys for macros (F1-F10), start with Windows,
+        ///  remember passwords in the browser, proxy, check for updates.
+        ///- Settings -&gt; Media protection: folder lock, encryption (EFS), key backup.
+        ///- Settings -&gt; Grok: opens Grok&apos;s own settin [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
         /// </summary>
         public static string MacroHelp {
             get {
@@ -2145,7 +2156,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Group import/export ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Import/export group ähnelt.
         /// </summary>
         public static string VideosImportExport {
             get {

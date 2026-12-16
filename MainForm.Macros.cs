@@ -78,6 +78,14 @@ namespace Wrok
                 {
                     _macroManager.SwitchProfile(unused);
                     RefreshMacrosMenu();
+
+                    // Neues Profil gleich benennen und danach zum Befüllen zeigen. Erst wenn
+                    // das Menü zu ist, deshalb BeginInvoke.
+                    BeginInvoke((MethodInvoker)(() =>
+                    {
+                        RenameProfileAndSave(unused);
+                        ReopenTrayMenu(macrosMenu);
+                    }));
                 });
             }
 
