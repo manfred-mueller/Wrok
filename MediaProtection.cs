@@ -186,29 +186,46 @@ namespace Wrok
             catch { return false; }
         }
 
-        /// <summary>
-        /// Kopiert eine Datei in den Medienordner und liefert den neuen Pfad. Bei
-        /// Namensgleichheit wird „Name (2).ext" usw. verwendet; nichts wird überschrieben.
-        /// </summary>
-        public static string CopyIntoMediaDir(string source)
+        /// <summary>Liegt <paramref name="path"/> in <paramref name="dir"/> (auch in Unterordnern)?</summary>
+        public static bool IsUnder(string path, string dir)
         {
-            var target = UniquePath(EnsureMediaDir(), Path.GetFileName(source));
+            try
+            {
+                var full   = Path.GetFullPath(path);
+                var prefix = Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+                return full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
+
+        /// <summary>
+        /// Kopiert eine Datei in einen Ordner (z. B. den einer Mediengruppe) und liefert
+        /// den neuen Pfad. Bei Namensgleichheit wird „Name (2).ext" usw. verwendet;
+        /// nichts wird überschrieben.
+        /// </summary>
+        public static string CopyInto(string source, string dir)
+        {
+            Directory.CreateDirectory(dir);
+            var target = UniquePath(dir, Path.GetFileName(source));
             File.Copy(source, target, overwrite: false);
             return target;
         }
 
         /// <summary>
-        /// Sucht im Medienordner (ohne Unterordner) eine Datei mit identischem Inhalt.
-        /// Erst wird die Größe verglichen, nur bei Gleichheit der SHA-256-Hash.
-        /// Muss bei entsperrtem Ordner laufen, weil der Ordner aufgelistet wird.
+        /// Sucht in <paramref name="dir"/> (ohne Unterordner) eine Datei mit identischem
+        /// Inhalt. Erst wird die Größe verglichen, nur bei Gleichheit der SHA-256-Hash.
+        /// Die Quelldatei selbst zählt nicht als Treffer, wenn <paramref name="exceptSelf"/>
+        /// gesetzt ist.
         /// </summary>
-        public static string? FindIdenticalFile(string source)
+        public static string? FindIdenticalFile(string source, string dir, bool exceptSelf = false)
         {
+            if (!Directory.Exists(dir)) return null;
             var src = new FileInfo(source);
             byte[]? srcHash = null;
 
-            foreach (var f in new DirectoryInfo(EnsureMediaDir()).EnumerateFiles())
+            foreach (var f in new DirectoryInfo(dir).EnumerateFiles())
             {
+                if (exceptSelf && string.Equals(f.FullName, src.FullName, StringComparison.OrdinalIgnoreCase)) continue;
                 if (f.Length != src.Length) continue;
                 if (string.Equals(f.FullName, src.FullName, StringComparison.OrdinalIgnoreCase)) return f.FullName;
 
@@ -228,19 +245,113 @@ namespace Wrok
             return SHA256.HashData(stream);
         }
 
+        // ------------------------------------------------------------------
+        // Aufräumen (Werkzeuge → Medien aufräumen)
+        // ------------------------------------------------------------------
+
+        // Nicht in Verknüpfungen/Junctions hinabsteigen: Aufräumen darf den
+        // Medienordner nie verlassen.
+        private static EnumerationOptions TreeOptions => new()
+        {
+            RecurseSubdirectories = true,
+            IgnoreInaccessible    = true,
+            AttributesToSkip      = FileAttributes.ReparsePoint
+        };
+
+        private static bool IsInViewDir(string fullPath) =>
+            string.Equals(fullPath, ViewDir, StringComparison.OrdinalIgnoreCase) ||
+            fullPath.StartsWith(ViewDir + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+
         /// <summary>
-        /// Kopiert alle Medien (ohne den Zwischenordner) unverschlüsselt in einen
-        /// Zielordner. Die Kopie läuft über Streams, damit EFS nicht mitwandert.
+        /// Alle Dateien im Medienordner samt Unterordnern (ohne „view"), deren
+        /// vollständiger Pfad nicht in <paramref name="usedPaths"/> steht.
+        /// Muss bei entsperrtem Ordner laufen, weil der Ordner aufgelistet wird.
+        /// </summary>
+        public static List<FileInfo> FindUnusedFiles(IEnumerable<string> usedPaths)
+        {
+            var used = new HashSet<string>(usedPaths, StringComparer.OrdinalIgnoreCase);
+            return new DirectoryInfo(EnsureMediaDir())
+                .EnumerateFiles("*", TreeOptions)
+                .Where(f => !IsInViewDir(f.FullName) && !used.Contains(f.FullName))
+                .OrderBy(f => f.FullName, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Löscht die Dateien endgültig (nicht in den Papierkorb, damit sie nicht
+        /// außerhalb des geschützten Ordners wieder auftauchen). Dateien außerhalb
+        /// des Medienordners werden nie angefasst. Liefert (gelöscht, Bytes, fehlgeschlagen).
+        /// </summary>
+        public static (int Deleted, long Bytes, int Failed) DeleteFiles(IEnumerable<FileInfo> files)
+        {
+            int deleted = 0, failed = 0;
+            long bytes = 0;
+            foreach (var f in files)
+            {
+                if (!IsInMediaDir(f.FullName)) { failed++; continue; }
+                try
+                {
+                    long len = f.Exists ? f.Length : 0;
+                    File.Delete(f.FullName);
+                    deleted++;
+                    bytes += len;
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+                    Log(ex, $"Löschen von '{f.FullName}' fehlgeschlagen");
+                }
+            }
+            return (deleted, bytes, failed);
+        }
+
+        /// <summary>
+        /// Entfernt leere Unterordner des Medienordners (tiefste zuerst), etwa von
+        /// Gruppen, deren Dateien alle weg sind. Der Medienordner selbst und „view"
+        /// bleiben. Muss bei entsperrtem Ordner laufen. Liefert die Anzahl.
+        /// </summary>
+        public static int RemoveEmptyFolders()
+        {
+            int removed = 0;
+            var dirs = new DirectoryInfo(EnsureMediaDir())
+                .EnumerateDirectories("*", TreeOptions)
+                .Select(d => d.FullName)
+                .Where(p => !IsInViewDir(p))
+                .OrderByDescending(p => p.Length)   // Unterordner vor ihren Eltern
+                .ToList();
+
+            foreach (var dir in dirs)
+            {
+                try
+                {
+                    if (Directory.EnumerateFileSystemEntries(dir).Any()) continue;
+                    Directory.Delete(dir);
+                    removed++;
+                }
+                catch (Exception ex) { Log(ex, $"Leeren Ordner '{dir}' entfernen fehlgeschlagen"); }
+            }
+            return removed;
+        }
+
+        /// <summary>
+        /// Kopiert alle Medien (samt Gruppenordnern, ohne den Zwischenordner)
+        /// unverschlüsselt in einen Zielordner; die Ordnerstruktur bleibt erhalten.
+        /// Die Kopie läuft über Streams, damit EFS nicht mitwandert.
         /// Liefert (kopiert, fehlgeschlagen).
         /// </summary>
         public static (int Copied, int Failed) ExportTo(string targetDir)
         {
             int copied = 0, failed = 0;
-            foreach (var src in Directory.EnumerateFiles(EnsureMediaDir()))
+            var root = EnsureMediaDir();
+            foreach (var src in Directory.EnumerateFiles(root, "*", TreeOptions))
             {
+                if (IsInViewDir(src)) continue;
                 try
                 {
-                    var dest = UniquePath(targetDir, Path.GetFileName(src));
+                    var rel     = Path.GetRelativePath(root, src);
+                    var destDir = Path.Combine(targetDir, Path.GetDirectoryName(rel) ?? string.Empty);
+                    Directory.CreateDirectory(destDir);
+                    var dest = UniquePath(destDir, Path.GetFileName(src));
                     using (var input  = File.OpenRead(src))
                     using (var output = new FileStream(dest, FileMode.CreateNew, FileAccess.Write))
                         input.CopyTo(output);
@@ -256,7 +367,7 @@ namespace Wrok
             return (copied, failed);
         }
 
-        private static string UniquePath(string dir, string fileName)
+        internal static string UniquePath(string dir, string fileName)
         {
             var path = Path.Combine(dir, fileName);
             var name = Path.GetFileNameWithoutExtension(fileName);

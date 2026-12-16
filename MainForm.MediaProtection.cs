@@ -21,6 +21,21 @@ namespace Wrok
             try { MediaProtection.EnsureMediaDir(); }
             catch (Exception ex) { Log(ex, "Medienordner anlegen fehlgeschlagen"); }
 
+            // Ablage bis 1.9: Dateien lagen direkt im Medienordner. Sie ziehen in die
+            // Gruppenordner um. Dafür kurz entsperren; UpdateMediaLock unten stellt den
+            // richtigen Zustand wieder her (_mediaLocked ist hier noch null).
+            try
+            {
+                MediaProtection.SetLocked(false);
+                int moved = VideoSlotStore.MigrateLooseFiles();
+                if (moved > 0)
+                {
+                    Trace.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [MainForm] {moved} Mediendateien in Gruppenordner umgezogen.");
+                    RefreshVideosMenu();
+                }
+            }
+            catch (Exception ex) { Log(ex, "Umzug in Gruppenordner fehlgeschlagen"); }
+
             this.VisibleChanged += (s, e) => UpdateMediaLock();
             this.Resize         += (s, e) => UpdateMediaLock();
             UpdateMediaLock();
@@ -236,18 +251,19 @@ namespace Wrok
         }
 
         // ------------------------------------------------------------------
-        // Medien-Slots: nur Dateien aus dem Medienordner
+        // Medien-Slots: nur Dateien aus dem Ordner der eigenen Gruppe
         // ------------------------------------------------------------------
 
         /// <summary>
         /// Prüft eine Slot-Adresse. Links bleiben unverändert erlaubt. Eine lokale
-        /// Datei außerhalb des Medienordners wird nach Rückfrage hineinkopiert; die
-        /// Rückgabe zeigt dann auf die Kopie (Haltepunkte bleiben erhalten). Liegt
-        /// dieselbe Datei (gleicher Inhalt) schon im Medienordner, wird sie verwendet
-        /// statt eine weitere Kopie anzulegen.
+        /// Datei außerhalb des Medienordners wird nach Rückfrage in den Ordner der
+        /// Gruppe kopiert; liegt sie schon im Medienordner, aber in einer anderen
+        /// Gruppe, ohne Rückfrage. So bleibt jeder Gruppenordner in sich vollständig.
+        /// Die Rückgabe zeigt dann auf die Kopie (Haltepunkte bleiben erhalten). Liegt
+        /// dieselbe Datei (gleicher Inhalt) schon im Gruppenordner, wird sie verwendet.
         /// Liefert null, wenn der Nutzer ablehnt oder das Kopieren scheitert.
         /// </summary>
-        private string? EnsureSlotInMediaFolder(string url)
+        private string? EnsureSlotInGroupFolder(int group, string url)
         {
             if (string.IsNullOrWhiteSpace(url)) return url;
 
@@ -257,17 +273,25 @@ namespace Wrok
             if (IsHttpUrl(bare)) return url;
 
             var local = TryParseLocalPath(bare);
-            if (local == null || MediaProtection.IsInMediaDir(local)) return url;
+            if (local == null) return url;
 
-            if (MessageBox.Show(this, string.Format(Properties.Resources.MediaCopyIntoProtectedPrompt, local),
+            var groupDir = VideoSlotStore.GroupDir(group);
+            if (groupDir != null && MediaProtection.IsUnder(local, groupDir)) return url;
+
+            if (!MediaProtection.IsInMediaDir(local) &&
+                MessageBox.Show(this, string.Format(Properties.Resources.MediaCopyIntoProtectedPrompt, local),
                                 Properties.Resources.MediaProtectionMenu, MessageBoxButtons.YesNo,
                                 MessageBoxIcon.Question) != DialogResult.Yes)
                 return null;
 
             try
             {
-                var existing = WithMediaUnlocked(() => MediaProtection.FindIdenticalFile(local));
-                return (existing ?? MediaProtection.CopyIntoMediaDir(local)) + suffix;
+                var result = WithMediaUnlocked(() =>
+                {
+                    var dir = VideoSlotStore.EnsureGroupDir(group);
+                    return MediaProtection.FindIdenticalFile(local, dir) ?? MediaProtection.CopyInto(local, dir);
+                });
+                return result + suffix;
             }
             catch (Exception ex)
             {
@@ -279,45 +303,51 @@ namespace Wrok
         }
 
         /// <summary>
-        /// Nach dem Ändern oder Leeren eines Slots: Zeigte er auf eine Datei im
-        /// Medienordner, die jetzt kein Slot mehr verwendet, wird angeboten, sie
-        /// endgültig zu löschen (nicht in den Papierkorb, damit sie nicht außerhalb
-        /// des geschützten Ordners wieder auftaucht).
+        /// Werkzeuge → Medien aufräumen: listet die Dateien im Medienordner (samt
+        /// Unterordnern, ohne „view"), die kein Medien-Slot verwendet, und löscht die
+        /// ausgewählten endgültig. Danach verschwinden leere Unterordner.
+        /// Ersetzt die frühere Rückfrage direkt nach dem Ändern eines Slots.
         /// </summary>
-        private void OfferDeleteUnusedMedia(string oldUrl)
+        private async void CleanUpMedia()
         {
-            var path = LocalMediaPathOf(oldUrl);
-            if (path == null || !MediaProtection.IsInMediaDir(path)) return;
-
-            var full = Path.GetFullPath(path);
-            bool stillUsed = VideoSlotStore.Get().Any(s =>
-                LocalMediaPathOf(s.Url) is string p &&
-                string.Equals(Path.GetFullPath(p), full, StringComparison.OrdinalIgnoreCase));
-            if (stillUsed) return;
-
-            if (MessageBox.Show(this, string.Format(Properties.Resources.MediaDeleteUnusedPrompt, full),
-                                Properties.Resources.MediaProtectionMenu, MessageBoxButtons.YesNo,
-                                MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
-                return;
-
+            string title = Properties.Resources.MediaCleanupTitle;
             try
             {
-                File.Delete(full);
+                // Alle Gruppen zählen, nicht nur die aktive.
+                var used = VideoSlotStore.AllLocalPaths();
+
+                var unused = await Task.Run(() => WithMediaUnlocked(() => MediaProtection.FindUnusedFiles(used)));
+
+                if (unused.Count == 0)
+                {
+                    int folders = await Task.Run(() => WithMediaUnlocked(() => MediaProtection.RemoveEmptyFolders()));
+                    string msg = Properties.Resources.MediaCleanupNothing;
+                    if (folders > 0) msg += "\n\n" + string.Format(Properties.Resources.MediaCleanupFoldersRemoved, folders);
+                    MessageBox.Show(this, msg, title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                string mediaRoot = MediaProtection.MediaDir;
+                var items = unused.Select(f => (Path.GetRelativePath(mediaRoot, f.FullName), f.Length)).ToList();
+                var chosen = Dialogs.ShowMediaCleanup(this, items);
+                if (chosen == null || chosen.Count == 0) return;
+
+                var toDelete = chosen.Select(i => unused[i]).ToList();
+                var (deleted, bytes, failed) = await Task.Run(() => WithMediaUnlocked(() => MediaProtection.DeleteFiles(toDelete)));
+                int removed = await Task.Run(() => WithMediaUnlocked(() => MediaProtection.RemoveEmptyFolders()));
+
+                string text = failed > 0
+                    ? string.Format(Properties.Resources.MediaCleanupPartial, deleted, failed)
+                    : string.Format(Properties.Resources.MediaCleanupDone, deleted, Dialogs.FormatSize(bytes));
+                if (removed > 0) text += "\n\n" + string.Format(Properties.Resources.MediaCleanupFoldersRemoved, removed);
+                MessageBox.Show(this, text, title, MessageBoxButtons.OK,
+                                failed > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                Log(ex, "Unbenutzte Mediendatei loeschen fehlgeschlagen");
-                MessageBox.Show(this, string.Format(Properties.Resources.MediaDeleteFailed, ex.Message),
-                                Properties.Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Log(ex, "Medien aufräumen fehlgeschlagen");
+                MessageBox.Show(this, ex.Message, Properties.Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        /// <summary>Lokaler, vorhandener Dateipfad einer Slot-Adresse oder null (Link, leer, fehlt).</summary>
-        private static string? LocalMediaPathOf(string? url)
-        {
-            if (string.IsNullOrWhiteSpace(url)) return null;
-            string bare = VideoViewerForm.SplitStops(url, out _);
-            return IsHttpUrl(bare) ? null : TryParseLocalPath(bare);
         }
     }
 }

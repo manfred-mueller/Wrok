@@ -766,34 +766,34 @@ Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO) and videos (MP4, M4V, WebM, MO
     <value>(empty)</value>
   </data>
   <data name="VideoSlotTooltip" xml:space="preserve">
-    <value>Strg+{0}: play · right-click: edit</value>
+    <value>Ctrl+{0}: play · F12: next slot · right-click: edit</value>
   </data>
   <data name="VideoSlotEditTitle" xml:space="preserve">
     <value>Media slot {0}</value>
   </data>
   <data name="VideosExport" xml:space="preserve">
-    <value>Export…</value>
+    <value>Export group (ZIP)…</value>
   </data>
   <data name="VideosImport" xml:space="preserve">
-    <value>Import…</value>
+    <value>Import group…</value>
   </data>
   <data name="VideosFileFilter" xml:space="preserve">
-    <value>Media slots (*.json)|*.json|All files (*.*)|*.*</value>
+    <value>Media group (*.zip)|*.zip|Media slots up to Wrok 1.9 (*.json)|*.json|All files (*.*)|*.*</value>
   </data>
   <data name="VideosExportFailed" xml:space="preserve">
-    <value>The media slots could not be exported.</value>
+    <value>The group could not be exported.</value>
   </data>
   <data name="VideosImportConfirm" xml:space="preserve">
-    <value>The current media slots will be replaced. Continue?</value>
+    <value>The slots of the group “{0}” will be replaced. Continue?</value>
   </data>
   <data name="VideosImportInvalid" xml:space="preserve">
-    <value>The file is not a valid media slot file.</value>
+    <value>The file is not a valid media group.</value>
   </data>
   <data name="VideosImportDone" xml:space="preserve">
     <value>The media slots were imported.</value>
   </data>
   <data name="VideosImportExport" xml:space="preserve">
-    <value>Media Import/Export</value>
+    <value>Group import/export</value>
   </data>
   <data name="RestoreDeletedChats" xml:space="preserve">
     <value>Restore deleted chats</value>
@@ -870,15 +870,92 @@ Media slots only accept files from the media folder. Place a copy there now?</va
 
 {0}</value>
   </data>
-  <data name="MediaDeleteUnusedPrompt" xml:space="preserve">
-    <value>The previous file is no longer used by any media slot:
-{0}
-
-Delete it permanently from the media folder?</value>
+  <data name="MediaCleanupMenuItem" xml:space="preserve">
+    <value>Clean up media…</value>
   </data>
-  <data name="MediaDeleteFailed" xml:space="preserve">
-    <value>The file could not be deleted (it may be open in the media window).
+  <data name="MediaCleanupTitle" xml:space="preserve">
+    <value>Clean up media</value>
+  </data>
+  <data name="MediaCleanupPrompt" xml:space="preserve">
+    <value>These files in the media folder are not used by any media slot. The selected ones are deleted permanently, not moved to the Recycle Bin.</value>
+  </data>
+  <data name="MediaCleanupSelection" xml:space="preserve">
+    <value>{0} of {1} files selected ({2})</value>
+  </data>
+  <data name="MediaCleanupDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="MediaCleanupNothing" xml:space="preserve">
+    <value>No unused files found in the media folder.</value>
+  </data>
+  <data name="MediaCleanupFoldersRemoved" xml:space="preserve">
+    <value>{0} empty folders removed.</value>
+  </data>
+  <data name="MediaCleanupDone" xml:space="preserve">
+    <value>{0} files deleted ({1}).</value>
+  </data>
+  <data name="MediaCleanupPartial" xml:space="preserve">
+    <value>{0} files deleted, {1} failed (they may be open in the media window). Details are in the log.</value>
+  </data>
+  <data name="MediaGroupDefault" xml:space="preserve">
+    <value>Group {0}</value>
+  </data>
+  <data name="MediaGroupNew" xml:space="preserve">
+    <value>New group</value>
+  </data>
+  <data name="MediaGroupRename" xml:space="preserve">
+    <value>Rename active group…</value>
+  </data>
+  <data name="MediaGroupName" xml:space="preserve">
+    <value>Group name:</value>
+  </data>
+  <data name="MediaGroupRenameFailed" xml:space="preserve">
+    <value>The group could not be renamed (a file from its folder may be open).
 
+{0}</value>
+  </data>
+  <data name="MediaGroupZipFilter" xml:space="preserve">
+    <value>Media group (*.zip)|*.zip</value>
+  </data>
+  <data name="MediaGroupExportDone" xml:space="preserve">
+    <value>The group was exported ({0} files).</value>
+  </data>
+  <data name="MediaGroupExportPartial" xml:space="preserve">
+    <value>The group was exported ({0} files). {1} files were missing or could not be read; details are in the log.</value>
+  </data>
+  <data name="MediaGroupImportDone" xml:space="preserve">
+    <value>The group was imported ({0} files).</value>
+  </data>
+  <data name="MediaLinksSaveMenuItem" xml:space="preserve">
+    <value>Save links as files…</value>
+  </data>
+  <data name="MediaLinksSaveTitle" xml:space="preserve">
+    <value>Save links as files</value>
+  </data>
+  <data name="MediaLinksSavePrompt" xml:space="preserve">
+    <value>These slots of the group “{0}” point to links. The selected ones are downloaded and stored in the group folder; the slot then points to the file.</value>
+  </data>
+  <data name="MediaLinksSaveSelection" xml:space="preserve">
+    <value>{0} of {1} links selected</value>
+  </data>
+  <data name="MediaLinksSaveStart" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="MediaLinksSaveNone" xml:space="preserve">
+    <value>The group “{0}” has no slots with links.</value>
+  </data>
+  <data name="MediaLinksSaveProgress" xml:space="preserve">
+    <value>Downloading {0} of {1}: {2}
+{3} loaded</value>
+  </data>
+  <data name="MediaLinksSaveDone" xml:space="preserve">
+    <value>{0} of {1} links saved as files.</value>
+  </data>
+  <data name="MediaLinksSaveCancelled" xml:space="preserve">
+    <value>Cancelled. {0} links were saved up to that point.</value>
+  </data>
+  <data name="MediaLinksSaveFailedList" xml:space="preserve">
+    <value>Not saved – not a direct image or video link, or not reachable:
 {0}</value>
   </data>
 </root>

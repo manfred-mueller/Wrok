@@ -768,34 +768,34 @@ Unterstützt: Bilder (JPG, PNG, BMP, GIF, TIFF, ICO) und Videos (MP4, M4V, WebM,
     <value>(leer)</value>
   </data>
   <data name="VideoSlotTooltip" xml:space="preserve">
-    <value>Strg+{0}: abspielen · Rechtsklick: bearbeiten</value>
+    <value>Strg+{0}: abspielen · F12: nächster Slot · Rechtsklick: bearbeiten</value>
   </data>
   <data name="VideoSlotEditTitle" xml:space="preserve">
     <value>Medien-Slot {0}</value>
   </data>
   <data name="VideosExport" xml:space="preserve">
-    <value>Exportieren…</value>
+    <value>Gruppe exportieren (ZIP)…</value>
   </data>
   <data name="VideosImport" xml:space="preserve">
-    <value>Importieren…</value>
+    <value>Gruppe importieren…</value>
   </data>
   <data name="VideosFileFilter" xml:space="preserve">
-    <value>Medien-Slots (*.json)|*.json|Alle Dateien (*.*)|*.*</value>
+    <value>Mediengruppe (*.zip)|*.zip|Medien-Slots bis Wrok 1.9 (*.json)|*.json|Alle Dateien (*.*)|*.*</value>
   </data>
   <data name="VideosExportFailed" xml:space="preserve">
-    <value>Die Medien-Slots konnten nicht exportiert werden.</value>
+    <value>Die Gruppe konnte nicht exportiert werden.</value>
   </data>
   <data name="VideosImportConfirm" xml:space="preserve">
-    <value>Die bisherigen Medien-Slots werden ersetzt. Fortfahren?</value>
+    <value>Die Slots der Gruppe „{0}“ werden ersetzt. Fortfahren?</value>
   </data>
   <data name="VideosImportInvalid" xml:space="preserve">
-    <value>Die Datei ist keine gültige Medien-Slot-Datei.</value>
+    <value>Die Datei ist keine gültige Mediengruppe.</value>
   </data>
   <data name="VideosImportDone" xml:space="preserve">
     <value>Die Medien-Slots wurden importiert.</value>
   </data>
   <data name="VideosImportExport" xml:space="preserve">
-    <value>Medien Import/Export</value>
+    <value>Gruppe Import/Export</value>
   </data>
   <data name="RestoreDeletedChats" xml:space="preserve">
     <value>Gelöschte Chats wiederherstellen</value>
@@ -872,15 +872,92 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
 
 {0}</value>
   </data>
-  <data name="MediaDeleteUnusedPrompt" xml:space="preserve">
-    <value>Die bisherige Datei wird von keinem Medien-Slot mehr verwendet:
-{0}
-
-Endgültig aus dem Medienordner löschen?</value>
+  <data name="MediaCleanupMenuItem" xml:space="preserve">
+    <value>Medien aufräumen…</value>
   </data>
-  <data name="MediaDeleteFailed" xml:space="preserve">
-    <value>Die Datei konnte nicht gelöscht werden (vielleicht ist sie gerade im Medienfenster geöffnet).
+  <data name="MediaCleanupTitle" xml:space="preserve">
+    <value>Medien aufräumen</value>
+  </data>
+  <data name="MediaCleanupPrompt" xml:space="preserve">
+    <value>Diese Dateien im Medienordner werden von keinem Medien-Slot verwendet. Die ausgewählten werden endgültig gelöscht, nicht in den Papierkorb.</value>
+  </data>
+  <data name="MediaCleanupSelection" xml:space="preserve">
+    <value>{0} von {1} Dateien ausgewählt ({2})</value>
+  </data>
+  <data name="MediaCleanupDelete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="MediaCleanupNothing" xml:space="preserve">
+    <value>Keine unbenutzten Dateien im Medienordner gefunden.</value>
+  </data>
+  <data name="MediaCleanupFoldersRemoved" xml:space="preserve">
+    <value>{0} leere Ordner entfernt.</value>
+  </data>
+  <data name="MediaCleanupDone" xml:space="preserve">
+    <value>{0} Dateien gelöscht ({1}).</value>
+  </data>
+  <data name="MediaCleanupPartial" xml:space="preserve">
+    <value>{0} Dateien gelöscht, {1} fehlgeschlagen (vielleicht gerade im Medienfenster geöffnet). Details stehen im Log.</value>
+  </data>
+  <data name="MediaGroupDefault" xml:space="preserve">
+    <value>Gruppe {0}</value>
+  </data>
+  <data name="MediaGroupNew" xml:space="preserve">
+    <value>Neue Gruppe</value>
+  </data>
+  <data name="MediaGroupRename" xml:space="preserve">
+    <value>Aktive Gruppe umbenennen…</value>
+  </data>
+  <data name="MediaGroupName" xml:space="preserve">
+    <value>Gruppenname:</value>
+  </data>
+  <data name="MediaGroupRenameFailed" xml:space="preserve">
+    <value>Die Gruppe konnte nicht umbenannt werden (vielleicht ist eine Datei aus ihrem Ordner gerade geöffnet).
 
+{0}</value>
+  </data>
+  <data name="MediaGroupZipFilter" xml:space="preserve">
+    <value>Mediengruppe (*.zip)|*.zip</value>
+  </data>
+  <data name="MediaGroupExportDone" xml:space="preserve">
+    <value>Die Gruppe wurde exportiert ({0} Dateien).</value>
+  </data>
+  <data name="MediaGroupExportPartial" xml:space="preserve">
+    <value>Die Gruppe wurde exportiert ({0} Dateien). {1} Dateien fehlten oder konnten nicht gelesen werden; Details stehen im Log.</value>
+  </data>
+  <data name="MediaGroupImportDone" xml:space="preserve">
+    <value>Die Gruppe wurde importiert ({0} Dateien).</value>
+  </data>
+  <data name="MediaLinksSaveMenuItem" xml:space="preserve">
+    <value>Links als Dateien sichern…</value>
+  </data>
+  <data name="MediaLinksSaveTitle" xml:space="preserve">
+    <value>Links als Dateien sichern</value>
+  </data>
+  <data name="MediaLinksSavePrompt" xml:space="preserve">
+    <value>Diese Slots der Gruppe „{0}“ zeigen auf Links. Die ausgewählten werden heruntergeladen und im Gruppenordner abgelegt; der Slot zeigt danach auf die Datei.</value>
+  </data>
+  <data name="MediaLinksSaveSelection" xml:space="preserve">
+    <value>{0} von {1} Links ausgewählt</value>
+  </data>
+  <data name="MediaLinksSaveStart" xml:space="preserve">
+    <value>Sichern</value>
+  </data>
+  <data name="MediaLinksSaveNone" xml:space="preserve">
+    <value>Die Gruppe „{0}“ hat keine Slots mit Links.</value>
+  </data>
+  <data name="MediaLinksSaveProgress" xml:space="preserve">
+    <value>Lade {0} von {1}: {2}
+{3} geladen</value>
+  </data>
+  <data name="MediaLinksSaveDone" xml:space="preserve">
+    <value>{0} von {1} Links als Datei gesichert.</value>
+  </data>
+  <data name="MediaLinksSaveCancelled" xml:space="preserve">
+    <value>Abgebrochen. Bis dahin wurden {0} Links gesichert.</value>
+  </data>
+  <data name="MediaLinksSaveFailedList" xml:space="preserve">
+    <value>Nicht gesichert – kein direkter Bild- oder Videolink, oder nicht erreichbar:
 {0}</value>
   </data>
 </root>

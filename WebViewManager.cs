@@ -29,7 +29,7 @@ namespace Wrok
 
         // Versionsnummer des JS-Helpers – erhöhen, sobald __wrokSend oder
         // __wrokEnsureFocus geändert wird.
-        private const int WrokHelperVersion = 15;
+        private const int WrokHelperVersion = 16;
 
         // ------------------------------------------------------------------
         // Felder
@@ -330,6 +330,8 @@ namespace Wrok
                     if (int.TryParse(msg["videoSlot:".Length..], out int slotNo))
                         _owner.PlayVideoSlot(slotNo - 1);
                 }
+                else if (msg == "mediaNext")
+                    _owner.PlayNextMedia();
                 else if (msg == "mediaToggle")
                     _owner.ControlVideoPlayback(null);
                 else if (msg == "mediaPause")
@@ -506,6 +508,60 @@ namespace Wrok
                          $"{System.Text.Json.JsonSerializer.Serialize(url)}, " +
                          $"{System.Text.Json.JsonSerializer.Serialize(token)});",
                 timeout);
+
+        /// <summary>
+        /// Lädt eine Datei über die eingeloggte WebView-Session in Stücken von 4 MB
+        /// (siehe __wrokFetchChunk) und schreibt sie nach <paramref name="targetPath"/>.
+        /// Liefert den Content-Type oder null, wenn es kein Bild/Video ist oder der
+        /// Abruf scheitert. Abbrechen wirft OperationCanceledException.
+        /// </summary>
+        public async Task<string?> DownloadToFileAsync(string url, string targetPath, Action<long>? progress, CancellationToken ct)
+        {
+            const int Chunk = 4 * 1024 * 1024;
+            long offset = 0;
+            string? type = null;
+
+            await using var output = new FileStream(targetPath, FileMode.CreateNew, FileAccess.Write);
+            while (true)
+            {
+                ct.ThrowIfCancellationRequested();
+                long start = offset;
+                string? json = await CallBridgeAsync(
+                    token => $"window.__wrokFetchChunk(" +
+                             $"{System.Text.Json.JsonSerializer.Serialize(url)}, {start}, {Chunk}, " +
+                             $"{System.Text.Json.JsonSerializer.Serialize(token)});",
+                    TimeSpan.FromSeconds(120));
+                ct.ThrowIfCancellationRequested();
+                if (json == null) return null;
+
+                using var doc = System.Text.Json.JsonDocument.Parse(json);
+                var rootEl = doc.RootElement;
+                int status = rootEl.TryGetProperty("s", out var s) ? s.GetInt32() : 0;
+
+                // Genau am Ende angekommen (Größe ist ein Vielfaches von Chunk).
+                if (status == 416 && start > 0) break;
+                if (status != 200 && status != 206) return null;
+
+                if (start == 0)
+                {
+                    type = rootEl.TryGetProperty("t", out var t) ? t.GetString() : null;
+                    if (string.IsNullOrEmpty(type) ||
+                        !(type.StartsWith("video/", StringComparison.OrdinalIgnoreCase) ||
+                          type.StartsWith("image/", StringComparison.OrdinalIgnoreCase) ||
+                          type.StartsWith("application/octet-stream", StringComparison.OrdinalIgnoreCase)))
+                        return null;   // z. B. eine HTML-Seite statt der Datei
+                }
+
+                byte[] data = Convert.FromBase64String(rootEl.TryGetProperty("d", out var d) ? d.GetString() ?? "" : "");
+                if (status == 200 && start > 0) return null;   // Server ignoriert Range erst mitten im Abruf
+                await output.WriteAsync(data, ct);
+                offset += data.Length;
+                progress?.Invoke(offset);
+
+                if (status == 200 || data.Length < Chunk) break;   // ganzer Inhalt bzw. letztes Stück
+            }
+            return offset > 0 ? type : null;
+        }
 
         public Task<string?> FetchRateLimitsJsonAsync(IEnumerable<string> models, TimeSpan timeout)
         {

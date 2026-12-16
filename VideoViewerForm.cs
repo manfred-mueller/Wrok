@@ -20,11 +20,12 @@ namespace Wrok
     /// Tastenkürzel (Video und Bild):
     ///   Esc      schließen
     ///   Strg+P   anheften (immer im Vordergrund)
-    ///   Strg+1-9 Video-Slot abspielen
+    ///   Strg+1-9 Video-Slot 1-9 abspielen, Strg+0 Slot 10
+    ///   F12      nächster belegter Slot der Gruppe
     /// Video:
     ///   F11      Pause / Wiedergabe umschalten
     ///   Strg+Plus / Strg+Minus  Geschwindigkeit in 0,25er-Stufen (0,25× bis 1,75×)
-    ///   Strg+0   Geschwindigkeit 1×
+    ///   Strg+Rücktaste  Geschwindigkeit 1×
     ///   (alle drei wirken auch im Hauptfenster, solange ein Video offen ist)
     /// Bild:
     ///   + / -    zoomen
@@ -66,7 +67,7 @@ namespace Wrok
   var noop = function () {};
   function post(m) { try { window.chrome.webview.postMessage(m); } catch (e) {} }
   // Geschwindigkeit: Startwert aus dem Slot ([0.5x]), danach per Strg+Plus/Minus in
-  // 0,25er-Stufen, Strg+0 = 1x. defaultPlaybackRate mitsetzen - beim Laden der Quelle
+  // 0,25er-Stufen, Strg+Rücktaste = 1x. defaultPlaybackRate mitsetzen - beim Laden der Quelle
   // setzt der Browser sonst zurück. Jede Änderung wird kurz eingeblendet und dem Host
   // gemeldet (Fenstertitel).
   var osd = document.getElementById('osd'), osdTimer = 0, speed = 1;
@@ -134,15 +135,16 @@ namespace Wrok
     if (e.key === 'Escape') { e.preventDefault(); post('close'); return; }
     if (e.ctrlKey && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); post('pin'); return; }
     if (e.key === 'F11') { e.preventDefault(); window.wrokToggle(); return; }
+    if (e.key === 'F12' && !e.ctrlKey && !e.altKey) { e.preventDefault(); post('mediaNext'); return; }
     if (e.ctrlKey && !e.altKey) {
       var k = e.keyCode;
       if (e.key === '+' || k === 107 || k === 187) { e.preventDefault(); window.wrokSpeedStep(1); return; }
       if (e.key === '-' || k === 109 || k === 189) { e.preventDefault(); window.wrokSpeedStep(-1); return; }
-      if (e.key === '0' || k === 48 || k === 96) { e.preventDefault(); window.wrokSpeedStep(0); return; }
+      if (k === 8) { e.preventDefault(); window.wrokSpeedStep(0); return; }
     }
-    if (e.ctrlKey && !e.altKey && !e.shiftKey && e.keyCode >= 49 && e.keyCode <= 57) {
+    if (e.ctrlKey && !e.altKey && !e.shiftKey && e.keyCode >= 48 && e.keyCode <= 57) {
       e.preventDefault();
-      post('videoSlot:' + (e.keyCode - 48));
+      post('videoSlot:' + (e.keyCode === 48 ? 10 : e.keyCode - 48));
     }
   });
 })();
@@ -209,6 +211,12 @@ namespace Wrok
     if (e.key === 'Escape') { e.preventDefault(); post('close'); return; }
     if (e.ctrlKey && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); post('pin'); return; }
     if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); fitView(); return; }
+    if (e.key === 'F12' && !e.ctrlKey && !e.altKey) { e.preventDefault(); post('mediaNext'); return; }
+    if (e.ctrlKey && !e.altKey && !e.shiftKey && e.keyCode >= 48 && e.keyCode <= 57) {
+      e.preventDefault();
+      post('videoSlot:' + (e.keyCode === 48 ? 10 : e.keyCode - 48));
+      return;
+    }
     if (e.ctrlKey || e.altKey) return;
     if (e.key === '+' || e.key === '=' || e.key === 'Add') { e.preventDefault(); window.wrokZoomIn(); }
     else if (e.key === '-' || e.key === 'Subtract') { e.preventDefault(); window.wrokZoomOut(); }
@@ -240,8 +248,11 @@ namespace Wrok
         /// </summary>
         public event Action<Size>? VideoSizeKnown;
 
-        /// <summary>Wird gemeldet, wenn Strg+1 bis Strg+9 im Fenster gedrückt wird (1 bis 9).</summary>
+        /// <summary>Wird gemeldet, wenn Strg+1 bis Strg+9 (1 bis 9) oder Strg+0 (10) im Fenster gedrückt wird.</summary>
         public event Action<int>? VideoSlotRequested;
+
+        /// <summary>Wird gemeldet, wenn F12 im Fenster gedrückt wird (nächstes Medium).</summary>
+        public event Action? NextMediaRequested;
 
         public bool IsVideo => _kind == MediaKind.Video;
         private bool IsImage => _kind == MediaKind.Image;
@@ -345,6 +356,12 @@ namespace Wrok
             if (msg == "pin")
             {
                 TogglePin();
+                return;
+            }
+
+            if (msg == "mediaNext")
+            {
+                NextMediaRequested?.Invoke();
                 return;
             }
 
@@ -508,10 +525,10 @@ namespace Wrok
 
         private void OnKeyDown(object? sender, KeyEventArgs e)
         {
-            if (e.Control && !e.Shift && !e.Alt && e.KeyCode >= Keys.D1 && e.KeyCode <= Keys.D9)
+            if (e.Control && !e.Shift && !e.Alt && e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9)
             {
                 e.SuppressKeyPress = true;
-                VideoSlotRequested?.Invoke((int)e.KeyCode - (int)Keys.D0);
+                VideoSlotRequested?.Invoke(e.KeyCode == Keys.D0 ? 10 : (int)e.KeyCode - (int)Keys.D0);
                 return;
             }
 
@@ -523,6 +540,11 @@ namespace Wrok
 
                 case Keys.P when e.Control:
                     TogglePin();
+                    break;
+
+                case Keys.F12 when !e.Control && !e.Alt && !e.Shift:
+                    e.SuppressKeyPress = true;
+                    NextMediaRequested?.Invoke();
                     break;
 
                 // Hat das Formular statt der Seite den Fokus, sieht es die Tasten.
@@ -544,8 +566,7 @@ namespace Wrok
                     StepSpeed(-1);
                     break;
 
-                case Keys.D0 when e.Control && IsVideo:
-                case Keys.NumPad0 when e.Control && IsVideo:
+                case Keys.Back when e.Control && IsVideo:
                     e.SuppressKeyPress = true;
                     StepSpeed(0);
                     break;

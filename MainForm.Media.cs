@@ -104,6 +104,7 @@ namespace Wrok
         /// </summary>
         internal void ShowImageViewer(Bitmap bmp, string sourceUrl)
         {
+            _currentSlot = null;   // nicht aus einem Slot (F12 beginnt dann bei Slot 1)
             try
             {
                 string path = SaveViewImage(bmp);
@@ -127,6 +128,7 @@ namespace Wrok
         internal void ShowVideoViewer(string url)
         {
             if (_webViewManager == null) return;
+            _currentSlot = null;   // PlayVideoSlot setzt ihn danach wieder
 
             var viewer = EnsureMediaViewer();
 
@@ -155,7 +157,9 @@ namespace Wrok
                 string path = target.StartsWith("http", StringComparison.OrdinalIgnoreCase)
                     ? new Uri(target).AbsolutePath
                     : target;
-                return LocalImageExtensions.Contains(Path.GetExtension(path));
+                // .webp zeigt das Medienfenster (WebView2) an, GDI+ für Strg+Ö aber nicht.
+                string ext = Path.GetExtension(path);
+                return LocalImageExtensions.Contains(ext) || string.Equals(ext, ".webp", StringComparison.OrdinalIgnoreCase);
             }
             catch
             {
@@ -184,6 +188,9 @@ namespace Wrok
             viewer.VideoSlotRequested += slot =>
                 BeginInvoke((System.Windows.Forms.MethodInvoker)(() => PlayVideoSlot(slot - 1)));
 
+            viewer.NextMediaRequested += () =>
+                BeginInvoke((System.Windows.Forms.MethodInvoker)PlayNextMedia);
+
             viewer.VideoSizeKnown += size =>
             {
                 if (viewer.IsDisposed) return;
@@ -196,7 +203,7 @@ namespace Wrok
             viewer.Show();
 
             // Das neue Fenster bekommt beim Öffnen den Fokus. Das Hauptfenster holt ihn
-            // zurück, damit F11/F12 und Strg+1 bis Strg+9 dort wie gewohnt wirken.
+            // zurück, damit F11/F12 und Strg+0 bis Strg+9 dort wie gewohnt wirken.
             if (Visible && WindowState != FormWindowState.Minimized)
                 Activate();
 
@@ -240,22 +247,28 @@ namespace Wrok
             UpdateBrowserAccelerators();
             viewer.FormClosed += (_, _) =>
             {
-                if (ReferenceEquals(_mediaViewer, viewer)) _mediaViewer = null;
+                if (ReferenceEquals(_mediaViewer, viewer))
+                {
+                    _mediaViewer = null;
+                    _currentSlot = null;
+                }
                 UpdateBrowserAccelerators();
             };
         }
 
         /// <summary>
         /// Browser-Tastenkürzel im Hauptfenster sind nur dann aktiv, wenn weder der
-        /// F-Tasten-Makromodus noch ein offenes Video läuft. Solange ein Video offen
-        /// ist, erreichen F11/F12 den Seitencode und steuern das Video.
+        /// F-Tasten-Makromodus läuft noch das Medienfenster offen ist. Solange es offen
+        /// ist, erreichen F11/F12 den Seitencode: F11 steuert das Video, F12 schaltet
+        /// zum nächsten Medium. (Bis 1.9 galt das nur für Videos; geprüft wurde aber
+        /// schon beim Öffnen des Fensters, bevor feststand, was es zeigt.)
         /// </summary>
         internal void UpdateBrowserAccelerators()
         {
             if (_webView?.CoreWebView2 == null) return;
-            bool videoOpen = _mediaViewer is VideoViewerForm { IsDisposed: false } video && video.IsVideo;
+            bool mediaOpen = _mediaViewer is VideoViewerForm { IsDisposed: false };
             _webView.CoreWebView2.Settings.AreBrowserAcceleratorKeysEnabled =
-                !(Properties.Settings.Default.FKeyMacroOverrideEnabled || videoOpen);
+                !(Properties.Settings.Default.FKeyMacroOverrideEnabled || mediaOpen);
         }
 
         /// <summary>Pausiert bzw. startet das Video im offenen Viewer, ohne den Fokus zu verschieben.</summary>

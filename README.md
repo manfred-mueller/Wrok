@@ -1,6 +1,6 @@
 ![dunkles wrok icon](/Properties/wrok_black.ico?raw=true "Dunkles Wrok-Symbol")
 
-**Wrok** ist ein moderner, portabler WebView2-basierter Grok™-Client.
+**Wrok** ist ein Rollenspielclient für Grok™ – modern, portabel und WebView2-basiert.
 
 ## Installation
 
@@ -23,7 +23,7 @@ Er arbeitet komplett ohne API-Zugriff und bietet folgende Funktionen:
 * Makro-Variablen: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`
 * Boss-Taste **Strg + Leertaste** (sofortiges Minimieren/Wiederherstellen)
 * Panikschalter **Strg + Umschalt + Leertaste** beendet Wrok sofort, ohne Nachfrage
-* Medien-Menü mit neun Medien-Slots, abrufbar per **Strg+1** bis **Strg+9**
+* Medien-Menü mit fünf Mediengruppen zu je zehn Slots, abrufbar per **Strg+1** bis **Strg+9** und **Strg+0**, **F12** schaltet zum nächsten Slot
 * Medienansicht für Bilder und Videos, links auf voller Bildschirmhöhe – Videos im Endlos-Loop
 * Automatische Fensterminimierung nach einstellbarem Inaktivitäts-Zeitraum
 * Speichern von Fenstergröße, -position und Maximierungsstatus
@@ -45,7 +45,7 @@ Das Menü ist in zwei Untermenüs gegliedert:
 
 * **Einstellungen → App** — Inaktivität, Mit Windows starten, Passwort speichern, Proxy, Nach Updates suchen
 * **Makros → Makros Import/Export** — Makro-Profile exportieren und importieren
-* **Medien** — Medien-Slots bearbeiten, abspielen und exportieren oder importieren
+* **Medien** — Mediengruppe wählen, Slots bearbeiten und abspielen, Links als Dateien sichern, Gruppe exportieren oder importieren
 * **Einstellungen → Grok** — öffnet Groks eigene Einstellungsseite
 * **Werkzeuge** — Rate Limits, Gelöschte Chats wiederherstellen, Daten löschen
 
@@ -93,7 +93,7 @@ Bilder und Videos aus Grok lassen sich in einem eigenen Fenster öffnen, das lin
 * **Per Tastenkombination:** Rechtsklick auf das Medium → *Bildadresse kopieren*, dann `Strg+Ö`.
 * **Lokale Dateien:** Bild oder Video im Explorer kopieren (`Strg+C` oder *Als Pfad kopieren*), dann `Strg+Ö`. Unterstützt werden JPG, PNG, BMP, GIF, TIFF und ICO sowie MP4, M4V, WebM, MOV und OGV. Auch lokal geöffnete Medien gelten danach als „zuletzt geöffnet“.
 * **Zuletzt geöffnetes erneut anzeigen:** `Strg+Ö` drücken, wenn nichts Brauchbares in der Zwischenablage steht. Bilder werden lokal unter `%LOCALAPPDATA%\\Wrok\\media\\view` zwischengespeichert und öffnen daher ohne Netzwerk und ohne gültige Sitzung.
-* **Videos** laufen im Endlos-Loop mit Ton. `F11` wechselt zwischen Pause und Wiedergabe, auch wenn das Hauptfenster den Fokus hat. Haltepunkte in eckigen Klammern hinter der Adresse (siehe Medien-Menü) halten das Video an den angegebenen Zeiten an. Solange ein Video offen ist, sind im Hauptfenster die Browser-Tastenkürzel deaktiviert (z. B. Zoom mit Strg+Plus).
+* **Videos** laufen im Endlos-Loop mit Ton. `F11` wechselt zwischen Pause und Wiedergabe, auch wenn das Hauptfenster den Fokus hat. Haltepunkte in eckigen Klammern hinter der Adresse (siehe Medien-Menü) halten das Video an den angegebenen Zeiten an. Solange das Medienfenster offen ist, sind im Hauptfenster die Browser-Tastenkürzel deaktiviert (z. B. Zoom mit Strg+Plus).
 
 Tastenkürzel im Medienfenster:
 
@@ -104,23 +104,29 @@ Tastenkürzel im Medienfenster:
 |`0`|100 % (Bilder)|
 |`Strg+F`|Einpassen (Bilder)|
 |`F11`|Pause / Wiedergabe (Videos)|
+|`F12`|Nächster belegter Slot der Gruppe (auch im Hauptfenster)|
 |`Strg+Plus` / `Strg+Minus`|Geschwindigkeit in 0,25er-Stufen, 0,25× bis 1,75× (Videos, auch im Hauptfenster)|
-|`Strg+0`|Geschwindigkeit 1× (Videos, auch im Hauptfenster)|
+|`Strg+Rücktaste`|Geschwindigkeit 1× (Videos, auch im Hauptfenster)|
 |`Strg+P`|Anheften (immer im Vordergrund)|
 
 Ziehen mit der linken Maustaste verschiebt ein Bild.
 
 ### Medien-Menü
 
-Neun Slots nehmen jeweils einen Namen und eine Adresse auf. Die Adresse kann ein Link oder eine lokale Datei sein, Video oder Bild. Lokale Dateien müssen im geschützten Medienordner liegen (siehe *Medienschutz*); liegt eine Datei woanders, bietet Wrok an, sie dorthin zu kopieren. Liegt dieselbe Datei dort schon, wird sie wiederverwendet. Verwendet nach dem Ändern oder Leeren eines Slots kein Slot mehr die bisherige Datei, bietet Wrok an, sie zu löschen.
+Es gibt fünf Mediengruppen, etwa für verschiedene Geschichten oder Figuren. Jede Gruppe hat zehn Slots mit Namen und Adresse. Die Adresse kann ein Link oder eine lokale Datei sein, Video oder Bild. Lokale Dateien liegen im Ordner der Gruppe innerhalb des geschützten Medienordners (siehe *Medienschutz*); der Ordner trägt den Namen der Gruppe. Liegt eine Datei woanders, bietet Wrok an, sie dorthin zu kopieren. Liegt dieselbe Datei dort schon, wird sie wiederverwendet. Dateien, die kein Slot mehr verwendet, entfernt *Werkzeuge → Medien aufräumen…* (siehe *Medienschutz*).
 
-* **Abspielen:** Linksklick auf einen Slot im Menü *Medien* oder `Strg+1` bis `Strg+9`. Das gilt auch aus dem Video-Fenster heraus.
+Der erste Eintrag im Medien-Menü trägt den Namen der aktiven Gruppe und klappt zu den übrigen auf – wie bei den Makro-Profilen. Leere Gruppen sind ausgeblendet; *Neue Gruppe* wechselt zur ersten freien. Umgeschaltet wird nur über das Tray-Menü.
+
+* **Abspielen:** Linksklick auf einen Slot im Menü *Medien* oder `Strg+1` bis `Strg+9` (Slot 1–9) bzw. `Strg+0` (Slot 10) der aktiven Gruppe. Das gilt auch aus dem Medienfenster heraus.
+* **Weiterschalten:** `F12` zeigt den nächsten belegten Slot – in der Gruppe, aus der das gerade gezeigte Medium stammt, nach Slot 10 wieder ab Slot 1, Bilder eingeschlossen. Ist etwas anderes offen (z. B. über `Strg+Ö`), beginnt `F12` beim ersten belegten Slot der aktiven Gruppe. Ohne Medienfenster passiert nichts.
 * **Bearbeiten:** Rechtsklick auf einen Slot. Eine leere Adresse leert den Slot.
-* **Import/Export:** *Medien → Medien Import/Export*. Die Datei ist von den Makros getrennt. Beim Import werden alle neun Slots ersetzt.
+* **Umbenennen:** *Medien → \[aktive Gruppe] → Aktive Gruppe umbenennen*. Der Gruppenordner zieht mit um.
+* **Links als Dateien sichern:** *Medien → Links als Dateien sichern…* listet die Slots der aktiven Gruppe, die auf Links zeigen. Die ausgewählten werden über die Grok-Anmeldung heruntergeladen und im Gruppenordner abgelegt; der Slot zeigt danach auf die Datei, Haltepunkte bleiben erhalten. Das klappt nur bei direkten Bild- oder Videolinks.
+* **Import/Export:** *Medien → Gruppe Import/Export*. Der Export schreibt die aktive Gruppe als ZIP (höchste Kompression) mit Namen, Slots und allen lokalen Dateien – eine Gruppe lässt sich so als eine Datei sichern und wiederherstellen. Der Import ersetzt die Slots der aktiven Gruppe und legt die Dateien in ihrem Ordner ab. Exportdateien bis Wrok 1.9 (`.json`, ohne Dateien) lassen sich weiterhin importieren.
 
 ### Medienschutz
 
-Bilder und Videos liegen gemeinsam in `%LOCALAPPDATA%\\Wrok\\media`. *Werkzeuge → Medienordner öffnen* öffnet ihn, *Werkzeuge → Medien exportieren…* kopiert alle Medien unverschlüsselt in einen frei wählbaren Ordner (z. B. für eine Datensicherung).
+Bilder und Videos liegen gemeinsam in `%LOCALAPPDATA%\\Wrok\\media`. *Werkzeuge → Medienordner öffnen* öffnet ihn, *Werkzeuge → Medien exportieren…* kopiert alle Medien unverschlüsselt in einen frei wählbaren Ordner (z. B. für eine Datensicherung). *Werkzeuge → Medien aufräumen…* listet die Dateien auf, die kein Medien-Slot mehr verwendet; die ausgewählten werden endgültig gelöscht, danach verschwinden leere Unterordner.
 
 Unter *Einstellungen → Medienschutz*:
 
@@ -158,14 +164,14 @@ Wrok sieht beim Start (höchstens einmal täglich) nach, ob auf GitHub eine neue
 * Wird Text nicht abgeschickt: sicherstellen, dass die Seite vollständig geladen und das Eingabefeld sichtbar ist.
 * **DevTools öffnen:** `Strg+F12` öffnet die WebView2-Entwicklerwerkzeuge zur Prüfung von DOM und Konsole.
 * **Vollbild:** `Strg+F11` schaltet das Vollbild um.
-* **Medien-Menü:** Neun Medien-Slots (Menü *Medien*) lassen sich per `Strg+1` bis `Strg+9` abspielen. Linksklick spielt, Rechtsklick bearbeitet.
+* **Medien-Menü:** Zehn Medien-Slots (Menü *Medien*) lassen sich per `Strg+1` bis `Strg+9` und `Strg+0` abspielen. Linksklick spielt, Rechtsklick bearbeitet.
 * **Haltepunkte:** Hinter einer Video-Adresse steht eine Liste in eckigen Klammern, z. B. `https://… [5, 35, 1:41]`. Das Video hält bei jeder Zeit an, `F11` setzt bis zum nächsten Punkt fort. Zeiten in Sekunden oder als `m:ss`. Ein Eintrag mit `x` legt die Startgeschwindigkeit fest, z. B. `[0.5x, 5, 35]` (0,25 bis 1,75 in 0,25er-Stufen, Dezimalpunkt statt Komma).
 * **Seite zoomen:** `Strg` + `+`/`-`/`0` oder `Strg` + Mausrad. Die Zoomstufe wird gemerkt.
 * **Protokoll:** Meldungen und Fehler stehen in `%LOCALAPPDATA%\\Wrok\\logs\\app.log`.
 
 \---
 
-**Wrok** is a modern, portable WebView2-based Grok™ client.
+**Wrok** is a roleplay client for Grok™ – modern, portable and WebView2-based.
 
 ### Requirements
 
@@ -177,7 +183,7 @@ Wrok sieht beim Start (höchstens einmal täglich) nach, ob auf GitHub eine neue
 It works entirely without API access and offers the following features:
 
 * Up to ten freely assignable macros per profile, reachable via **F1** to **F10** (can be switched on in the tray menu)
-* Media menu with nine slots, playable via **Ctrl+1** to **Ctrl+9**
+* Media menu with five media groups of ten slots each, playable via **Ctrl+1** to **Ctrl+9** and **Ctrl+0**, **F12** moves on to the next slot
 * Video stop points: add a list such as `[5, 35, 1:41]` after the video address; playback pauses at each time, **F11** continues to the next one
 * Macro variables: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`
 * Boss key **Ctrl + Spacebar** (instant minimize/restore)
@@ -251,7 +257,7 @@ Images and videos from Grok can be opened in a separate window that is placed on
 * **Open by click:** Click an image or video in Grok.
 * **Open by hotkey:** Right-click the media in Grok → *Copy image/video address*, then press `Ctrl+Ö`.
 * **Reopen the last item:** Press `Ctrl+Ö` with nothing usable in the clipboard. Images are cached locally under `%LOCALAPPDATA%\\Wrok\\media\\view`, so they reopen without network or session.
-* **Videos** play with sound in an endless loop. `F11` toggles pause and play, even while the main window has focus. Stop points in square brackets after the address (see the media menu) pause the video at the given times. While a video is open, the browser shortcuts in the main window (e.g. Ctrl+Plus zoom) are disabled.
+* **Videos** play with sound in an endless loop. `F11` toggles pause and play, even while the main window has focus. Stop points in square brackets after the address (see the media menu) pause the video at the given times. While the media window is open, the browser shortcuts in the main window (e.g. Ctrl+Plus zoom) are disabled.
 
 Keyboard shortcuts inside the viewer:
 
@@ -262,23 +268,29 @@ Keyboard shortcuts inside the viewer:
 |`0`|100 % (images)|
 |`Ctrl+F`|Fit to window (images)|
 |`F11`|Pause / play (videos)|
+|`F12`|Next filled slot of the group (also in the main window)|
 |`Ctrl+Plus` / `Ctrl+Minus`|Speed in steps of 0.25, 0.25× to 1.75× (videos, also in the main window)|
-|`Ctrl+0`|Speed 1× (videos, also in the main window)|
+|`Ctrl+Backspace`|Speed 1× (videos, also in the main window)|
 |`Ctrl+P`|Pin (always on top)|
 
 Drag with the left mouse button to pan an image.
 
 ### Media menu
 
-Nine slots each hold a name and an address. The address can be a link or a local file, video or image. Local files must be in the protected media folder (see *Media protection*); if a file is elsewhere, Wrok offers to copy it there. If the same file is already there, it is reused. When a slot is changed or cleared and no slot uses the previous file any more, Wrok offers to delete it.
+There are five media groups, e.g. for different stories or characters. Each group has ten slots with a name and an address. The address can be a link or a local file, video or image. Local files are kept in the group's folder inside the protected media folder (see *Media protection*); the folder is named after the group. If a file is elsewhere, Wrok offers to copy it there. If the same file is already there, it is reused. Files no slot uses any more are removed with *Werkzeuge → Medien aufräumen…* (see *Media protection*).
 
-* **Play:** Left-click a slot in the *Media* menu or press `Ctrl+1` to `Ctrl+9`. This also works from the video window.
+The first entry of the media menu shows the name of the active group and expands to the others – just like the macro profiles. Empty groups are hidden; *Neue Gruppe* switches to the first free one. Groups are switched in the tray menu only.
+
+* **Play:** Left-click a slot in the *Media* menu or press `Ctrl+1` to `Ctrl+9` (slots 1–9) or `Ctrl+0` (slot 10) of the active group. This also works from the media window.
+* **Next:** `F12` shows the next filled slot – in the group the current medium comes from, starting over at slot 1 after slot 10, images included. If something else is open (e.g. via `Ctrl+Ö`), `F12` starts with the first filled slot of the active group. Without a media window nothing happens.
 * **Edit:** Right-click a slot. An empty address clears the slot.
-* **Import/Export:** *Medien → Medien Import/Export*. The file is separate from the macros. Importing replaces all nine slots.
+* **Rename:** *Medien → \[active group] → Aktive Gruppe umbenennen*. The group folder is renamed along with it.
+* **Save links as files:** *Medien → Links als Dateien sichern…* lists the slots of the active group that point to links. The selected ones are downloaded through your Grok sign-in and stored in the group folder; the slot then points to the file, stop points are kept. This only works for direct image or video links.
+* **Import/Export:** *Medien → Gruppe Import/Export*. Export writes the active group as a ZIP (maximum compression) with its name, slots and all local files – a group can be backed up and restored as a single file. Import replaces the slots of the active group and puts the files into its folder. Export files up to Wrok 1.9 (`.json`, without files) can still be imported.
 
 ### Media protection
 
-Images and videos are kept together in `%LOCALAPPDATA%\\Wrok\\media`. *Werkzeuge → Medienordner öffnen* opens it, *Werkzeuge → Medien exportieren…* copies all media unencrypted to a folder of your choice (e.g. for a backup).
+Images and videos are kept together in `%LOCALAPPDATA%\\Wrok\\media`. *Werkzeuge → Medienordner öffnen* opens it, *Werkzeuge → Medien exportieren…* copies all media unencrypted to a folder of your choice (e.g. for a backup). *Werkzeuge → Medien aufräumen…* lists the files no media slot uses any more; the selected ones are deleted permanently, then empty subfolders are removed.
 
 Under *Einstellungen → Medienschutz*:
 
@@ -313,7 +325,7 @@ At startup (at most once a day) Wrok checks GitHub for a newer version and then 
 * If text is not sent: ensure the page is fully loaded and the editor is visible.
 * **Open DevTools:** `Ctrl+F12` opens the WebView2 developer tools to inspect the DOM and console.
 * **Fullscreen:** `Ctrl+F11` toggles fullscreen.
-* **Media menu:** Nine media slots (menu *Media*) play with `Ctrl+1` to `Ctrl+9`. Left-click plays, right-click edits.
+* **Media menu:** Ten media slots (menu *Media*) play with `Ctrl+1` to `Ctrl+9` and `Ctrl+0`. Left-click plays, right-click edits.
 * **Stop points:** Add a list in square brackets after a video address, e.g. `https://… [5, 35, 1:41]`. Playback pauses at each time; `F11` continues to the next one. Times in seconds or as `m:ss`. An entry ending in `x` sets the starting speed, e.g. `[0.5x, 5, 35]` (0.25 to 1.75 in steps of 0.25).
 * **Zoom the page:** `Ctrl` + `+`/`-`/`0` or `Ctrl` + mouse wheel. The zoom level is remembered.
 * **Logs:** Runtime messages and logs are written to `%LOCALAPPDATA%\\Wrok\\logs\\app.log`.

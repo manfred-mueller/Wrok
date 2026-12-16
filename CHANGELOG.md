@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.0.0] - 2026-12-16
+
+Wrok ist mittlerweile ein Rollenspielclient für Grok – und heißt ab dieser Version auch so.
+
+### Features
+- **Fünf Mediengruppen mit je zehn Slots.** Themenbezogene Gruppen, etwa für verschiedene Geschichten oder Figuren. Der erste Eintrag im Medien-Menü trägt den Namen der aktiven Gruppe und klappt zu den übrigen auf, wie bei den Makro-Profilen; leere Gruppen sind ausgeblendet, „Neue Gruppe" wechselt zur ersten freien. Strg+1 bis Strg+0 spielen die Slots der aktiven Gruppe.
+- **Ein Ordner je Gruppe.** Lokale Dateien liegen im Medienordner in einem Unterordner mit dem Namen der Gruppe und werden relativ dazu gespeichert. Beim Umbenennen zieht der Ordner mit um. Beim Update ziehen die bisherigen Dateien in den Ordner von Gruppe 1.
+- **F12: nächstes Medium.** F12 zeigt den nächsten belegten Slot der Gruppe, aus der das gerade gezeigte Medium stammt – nach Slot 10 wieder ab Slot 1, Bilder eingeschlossen. Im Medienfenster wie im Hauptfenster; ohne Medienfenster passiert nichts.
+- **Gruppe als ZIP sichern und wiederherstellen.** Der Export schreibt Name, Slots und alle lokalen Dateien der aktiven Gruppe in eine ZIP-Datei (höchste Kompression), der Import legt sie wieder im Gruppenordner ab. Exportdateien bis 1.9 (JSON) lassen sich weiterhin importieren.
+- **Links als Dateien sichern.** *Medien → Links als Dateien sichern…* lädt ausgewählte Bild- und Videolinks der aktiven Gruppe über die Grok-Anmeldung herunter, legt sie im Gruppenordner ab und stellt die Slots auf die Datei um. Haltepunkte und Geschwindigkeit bleiben erhalten.
+- **Medien aufräumen.** *Werkzeuge → Medien aufräumen…* listet alle Dateien im Medienordner (samt Unterordnern) auf, die kein Medien-Slot mehr verwendet, mit Größe und vorausgewählt. Die ausgewählten werden endgültig gelöscht, danach verschwinden leere Unterordner.
+- **Zehn statt neun Medien-Slots.** Der neue zehnte Slot liegt auf Strg+0, im Hauptfenster wie im Video-Fenster. Bestehende Slots bleiben erhalten; beim Import einer älteren Exportdatei mit neun Slots bleibt Slot 10 leer.
+
+### Änderungen
+- **Neue Bezeichnung: Rollenspielclient für Grok.** In README und Dateibeschreibung.
+- **Strg+1 bis Strg+0 und F12 auch bei Bildern im Medienfenster.** Bisher wirkten die Slot-Tasten dort nur, wenn ein Video offen war.
+- **Browser-Kürzel im Hauptfenster aus, solange das Medienfenster offen ist** – auch bei Bildern, damit F12 dort nicht die DevTools öffnet.
+- **Werkzeuge → Medien exportieren** übernimmt die Gruppenordner.
+- **Keine Lösch-Rückfrage mehr beim Ändern eines Slots.** Die Frage aus 1.8.1, ob eine nicht mehr verwendete Datei gelöscht werden soll, entfällt; dafür gibt es jetzt *Medien aufräumen*.
+- **Geschwindigkeit 1× jetzt per Strg+Rücktaste.** Strg+0 spielt jetzt Medien-Slot 10 ab und setzt im Hauptfenster auch den Seitenzoom nicht mehr zurück. Strg+Plus und Strg+Minus bleiben unverändert.
+
 ## [1.9.0] - 2026-12-03
 
 ### Features

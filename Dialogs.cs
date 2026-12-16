@@ -277,6 +277,118 @@ namespace Wrok
         }
 
         // ------------------------------------------------------------------
+        // Medien aufräumen
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Listet unbenutzte Mediendateien (Pfad relativ zum Medienordner, Größe),
+        /// alle vorausgewählt. Liefert die Indizes der angehakten Einträge oder null
+        /// bei Abbruch.
+        /// </summary>
+        public static List<int>? ShowMediaCleanup(Form owner, IReadOnlyList<(string Path, long Size)> files)
+        {
+            var lines = files.Select(f => $"{f.Path}  ({FormatSize(f.Size)})").ToList();
+            return ShowChecklist(owner, Properties.Resources.MediaCleanupTitle, Properties.Resources.MediaCleanupPrompt,
+                                 lines, Properties.Resources.MediaCleanupDelete,
+                                 sel => string.Format(Properties.Resources.MediaCleanupSelection,
+                                                      sel.Count, files.Count, FormatSize(sel.Sum(i => files[i].Size))));
+        }
+
+        /// <summary>
+        /// Allgemeine Auswahlliste mit Häkchen, alle vorausgewählt. Unter der Liste steht,
+        /// was <paramref name="selectionText"/> zur aktuellen Auswahl liefert. Enter löst
+        /// bewusst nichts aus – bestätigt wird nur per Klick. Liefert die Indizes der
+        /// angehakten Einträge oder null bei Abbruch.
+        /// </summary>
+        public static List<int>? ShowChecklist(Form owner, string title, string prompt, IReadOnlyList<string> items,
+                                               string okText, Func<IReadOnlyList<int>, string> selectionText)
+        {
+            using var dlg = new Form
+            {
+                Text            = title,
+                FormBorderStyle = FormBorderStyle.Sizable,
+                MinimizeBox     = false,
+                MaximizeBox     = false,
+                ShowInTaskbar   = false,
+                ClientSize      = new Size(560, 400),
+                MinimumSize     = new Size(420, 300)
+            };
+
+            var lbl = new Label
+            {
+                Text     = prompt,
+                AutoSize = false,
+                Left     = 16,
+                Top      = 12,
+                Width    = dlg.ClientSize.Width - 32,
+                Height   = 44,
+                Anchor   = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                Font     = new Font("Segoe UI", 9.5F)
+            };
+
+            var list = new CheckedListBox
+            {
+                Left                = 16,
+                Top                 = 60,
+                Width               = dlg.ClientSize.Width - 32,
+                Height              = 272,
+                Anchor              = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
+                CheckOnClick        = true,
+                IntegralHeight      = false,
+                HorizontalScrollbar = true,
+                Font                = new Font("Segoe UI", 9F)
+            };
+            foreach (var item in items)
+                list.Items.Add(item, true);
+
+            var lblSelection = new Label
+            {
+                AutoSize = false,
+                Left     = 16,
+                Top      = 338,
+                Width    = dlg.ClientSize.Width - 32,
+                Height   = 20,
+                Anchor   = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
+                Font     = new Font("Segoe UI", 9F)
+            };
+
+            var btnOk     = new Button { Text = okText,                      DialogResult = DialogResult.OK,     Size = new Size(120, 30), Top = 362 };
+            var btnCancel = new Button { Text = Properties.Resources.Cancel, DialogResult = DialogResult.Cancel, Size = new Size(90,  30), Top = 362 };
+            btnOk.Left       = 16;
+            btnCancel.Left   = dlg.ClientSize.Width - btnCancel.Width - 16;
+            btnOk.Anchor     = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnCancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+            void UpdateSelection()
+            {
+                var selected = list.CheckedIndices.Cast<int>().ToList();
+                lblSelection.Text = selectionText(selected);
+                btnOk.Enabled     = selected.Count > 0;
+            }
+
+            // ItemCheck kommt vor der Änderung – erst danach zählen.
+            list.ItemCheck += (s, e) => dlg.BeginInvoke((MethodInvoker)UpdateSelection);
+            UpdateSelection();
+
+            dlg.Controls.AddRange(new Control[] { lbl, list, lblSelection, btnOk, btnCancel });
+            dlg.CancelButton = btnCancel;
+
+            if (ShowCentered(dlg, owner) != DialogResult.OK) return null;
+            return list.CheckedIndices.Cast<int>().ToList();
+        }
+
+        /// <summary>Dateigröße lesbar, z. B. „3,4 MB“.</summary>
+        internal static string FormatSize(long bytes)
+        {
+            string[] units = { "B", "KB", "MB", "GB", "TB" };
+            double value = bytes;
+            int unit = 0;
+            while (value >= 1024 && unit < units.Length - 1) { value /= 1024; unit++; }
+            if (unit == 0) return $"{bytes} B";
+            return value.ToString(value < 10 ? "0.0" : "0", System.Globalization.CultureInfo.CurrentCulture) + " " + units[unit];
+        }
+
+        // ------------------------------------------------------------------
         // Einzeilige Eingabe
         // ------------------------------------------------------------------
 
@@ -603,6 +715,88 @@ namespace Wrok
             if (result != DialogResult.OK) return false;
             value = tb.Text;
             return true;
+        }
+    }
+    /// <summary>
+    /// Schlichtes, nicht modales Fortschrittsfenster mit Abbrechen-Knopf. Schließen
+    /// über das X bricht ebenfalls ab.
+    /// </summary>
+    internal sealed class ProgressDialog : Form
+    {
+        private readonly Label _label;
+        private bool _closingByCode;
+
+        public CancellationTokenSource Cancellation { get; } = new();
+
+        public ProgressDialog(string title)
+        {
+            Text            = title;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MinimizeBox     = false;
+            MaximizeBox     = false;
+            ShowInTaskbar   = false;
+            ClientSize      = new Size(460, 120);
+
+            _label = new Label
+            {
+                AutoSize = false,
+                Left     = 16,
+                Top      = 14,
+                Width    = ClientSize.Width - 32,
+                Height   = 56,
+                Font     = new Font("Segoe UI", 9.5F)
+            };
+
+            var btnCancel = new Button { Text = Properties.Resources.Cancel, Size = new Size(90, 30), Top = 78 };
+            btnCancel.Left = ClientSize.Width - btnCancel.Width - 16;
+            btnCancel.Click += (s, e) =>
+            {
+                Cancellation.Cancel();
+                btnCancel.Enabled = false;
+            };
+
+            Controls.AddRange(new Control[] { _label, btnCancel });
+
+            FormClosing += (s, e) =>
+            {
+                if (_closingByCode) return;
+                Cancellation.Cancel();   // X = Abbrechen; geschlossen wird am Ende vom Aufrufer
+                e.Cancel = true;
+            };
+        }
+
+        public void SetText(string text)
+        {
+            if (IsDisposed) return;
+            if (InvokeRequired) { BeginInvoke((MethodInvoker)(() => SetText(text))); return; }
+            _label.Text = text;
+        }
+
+        /// <summary>Zeigt das Fenster über <paramref name="owner"/> oder mittig auf dem Bildschirm.</summary>
+        public void ShowNear(Form owner)
+        {
+            bool usable = Dialogs.IsUsableOwner(owner);
+            StartPosition = usable ? FormStartPosition.CenterParent : FormStartPosition.CenterScreen;
+            if (usable)
+            {
+                // CenterParent wirkt bei Show() nicht – von Hand mittig über den Besitzer.
+                StartPosition = FormStartPosition.Manual;
+                Location = new Point(owner.Left + (owner.Width - Width) / 2, owner.Top + (owner.Height - Height) / 2);
+                Show(owner);
+            }
+            else Show();
+        }
+
+        public new void Close()
+        {
+            _closingByCode = true;
+            base.Close();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) Cancellation.Dispose();
+            base.Dispose(disposing);
         }
     }
 }

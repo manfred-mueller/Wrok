@@ -426,6 +426,73 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The Windows wizard for backing up the EFS key could not be started. ähnelt.
+        /// </summary>
+        public static string EfsBackupFailed {
+            get {
+                return ResourceManager.GetString("EfsBackupFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Back up EFS key… ähnelt.
+        /// </summary>
+        public static string EfsBackupMenuItem {
+            get {
+                return ResourceManager.GetString("EfsBackupMenuItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Encrypted files are lost without the EFS key, for example after reinstalling Windows or when an administrator resets your password.
+        ///
+        ///Back up the key now? ähnelt.
+        /// </summary>
+        public static string EfsBackupPrompt {
+            get {
+                return ResourceManager.GetString("EfsBackupPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Decryption finished: {0} items. ähnelt.
+        /// </summary>
+        public static string EfsDecryptDone {
+            get {
+                return ResourceManager.GetString("EfsDecryptDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Encryption finished: {0} items. ähnelt.
+        /// </summary>
+        public static string EfsEncryptDone {
+            get {
+                return ResourceManager.GetString("EfsEncryptDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} items processed, {1} failed (e.g. because they are currently open). See the log for details. ähnelt.
+        /// </summary>
+        public static string EfsPartial {
+            get {
+                return ResourceManager.GetString("EfsPartial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die EFS is not available on this system (e.g. on Windows Home or on a drive without NTFS).
+        ///
+        ///{0} ähnelt.
+        /// </summary>
+        public static string EfsUnavailable {
+            get {
+                return ResourceManager.GetString("EfsUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Empty ähnelt.
         /// </summary>
         public static string EmptyMacro {
@@ -517,6 +584,42 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Choose a target folder for unencrypted copies of the media ähnelt.
+        /// </summary>
+        public static string ExportMediaDescription {
+            get {
+                return ResourceManager.GetString("ExportMediaDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} files exported. ähnelt.
+        /// </summary>
+        public static string ExportMediaDone {
+            get {
+                return ResourceManager.GetString("ExportMediaDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Export media… ähnelt.
+        /// </summary>
+        public static string ExportMediaMenuItem {
+            get {
+                return ResourceManager.GetString("ExportMediaMenuItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} files exported, {1} failed. See the log for details. ähnelt.
+        /// </summary>
+        public static string ExportMediaPartial {
+            get {
+                return ResourceManager.GetString("ExportMediaPartial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Macros successfully exported to:
         ///{0} ähnelt.
         /// </summary>
@@ -554,7 +657,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die F1-F10 fire the active profile&apos;s macros, Ctrl+F5 reloads, Ctrl+Shift+F1-F3 switches the profile. F11/F12 stay unchanged (fullscreen/DevTools). Only active while Wrok has keyboard focus. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die F1-F10 fire the active profile&apos;s macros, Ctrl+F5 reloads, Ctrl+Shift+F1-F10 switches the profile. F11/F12 stay unchanged (fullscreen/DevTools). Only active while Wrok has keyboard focus. ähnelt.
         /// </summary>
         public static string FKeyOverrideHint {
             get {
@@ -826,8 +929,8 @@ namespace Wrok.Properties {
         ///- Send without Enter: left-click + Shift (or Alt) sends the text WITHOUT a trailing Enter.
         ///- Hotkeys: enable the &quot;F-keys for macros (F1-F10)&quot; checkbox under Settings -&gt; App (off by
         ///  default). F1 through F10 then instantly fire the ten macros of the active profile, with no extra
-        ///  step. Ctrl+F5 reloads the page. Ctrl+Shift+F1/F2/F3 switches the active profile, confirmed by a
-        ///  short [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
+        ///  step. Ctrl+F5 reloads the page. Ctrl+Shift+F1 to F10 switches the active profile, confirmed by a
+        ///  shor [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
         /// </summary>
         public static string MacroHelp {
             get {
@@ -890,20 +993,20 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Rename active profile… ähnelt.
-        /// </summary>
-        public static string MacroProfileRename {
-            get {
-                return ResourceManager.GetString("MacroProfileRename", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die New profile ähnelt.
         /// </summary>
         public static string MacroProfileNew {
             get {
                 return ResourceManager.GetString("MacroProfileNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Rename active profile… ähnelt.
+        /// </summary>
+        public static string MacroProfileRename {
+            get {
+                return ResourceManager.GetString("MacroProfileRename", resourceCulture);
             }
         }
         
@@ -1005,6 +1108,321 @@ namespace Wrok.Properties {
         public static string Manual {
             get {
                 return ResourceManager.GetString("Manual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Delete ähnelt.
+        /// </summary>
+        public static string MediaCleanupDelete {
+            get {
+                return ResourceManager.GetString("MediaCleanupDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} files deleted ({1}). ähnelt.
+        /// </summary>
+        public static string MediaCleanupDone {
+            get {
+                return ResourceManager.GetString("MediaCleanupDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} empty folders removed. ähnelt.
+        /// </summary>
+        public static string MediaCleanupFoldersRemoved {
+            get {
+                return ResourceManager.GetString("MediaCleanupFoldersRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Clean up media… ähnelt.
+        /// </summary>
+        public static string MediaCleanupMenuItem {
+            get {
+                return ResourceManager.GetString("MediaCleanupMenuItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die No unused files found in the media folder. ähnelt.
+        /// </summary>
+        public static string MediaCleanupNothing {
+            get {
+                return ResourceManager.GetString("MediaCleanupNothing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} files deleted, {1} failed (they may be open in the media window). Details are in the log. ähnelt.
+        /// </summary>
+        public static string MediaCleanupPartial {
+            get {
+                return ResourceManager.GetString("MediaCleanupPartial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die These files in the media folder are not used by any media slot. The selected ones are deleted permanently, not moved to the Recycle Bin. ähnelt.
+        /// </summary>
+        public static string MediaCleanupPrompt {
+            get {
+                return ResourceManager.GetString("MediaCleanupPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} of {1} files selected ({2}) ähnelt.
+        /// </summary>
+        public static string MediaCleanupSelection {
+            get {
+                return ResourceManager.GetString("MediaCleanupSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Clean up media ähnelt.
+        /// </summary>
+        public static string MediaCleanupTitle {
+            get {
+                return ResourceManager.GetString("MediaCleanupTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The file could not be copied to the media folder.
+        ///
+        ///{0} ähnelt.
+        /// </summary>
+        public static string MediaCopyFailed {
+            get {
+                return ResourceManager.GetString("MediaCopyFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The file is outside the protected media folder:
+        ///{0}
+        ///
+        ///Media slots only accept files from the media folder. Place a copy there now? ähnelt.
+        /// </summary>
+        public static string MediaCopyIntoProtectedPrompt {
+            get {
+                return ResourceManager.GetString("MediaCopyIntoProtectedPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Encrypt media folder (EFS) ähnelt.
+        /// </summary>
+        public static string MediaEfsMenuItem {
+            get {
+                return ResourceManager.GetString("MediaEfsMenuItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Group {0} ähnelt.
+        /// </summary>
+        public static string MediaGroupDefault {
+            get {
+                return ResourceManager.GetString("MediaGroupDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The group was exported ({0} files). ähnelt.
+        /// </summary>
+        public static string MediaGroupExportDone {
+            get {
+                return ResourceManager.GetString("MediaGroupExportDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The group was exported ({0} files). {1} files were missing or could not be read; details are in the log. ähnelt.
+        /// </summary>
+        public static string MediaGroupExportPartial {
+            get {
+                return ResourceManager.GetString("MediaGroupExportPartial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The group was imported ({0} files). ähnelt.
+        /// </summary>
+        public static string MediaGroupImportDone {
+            get {
+                return ResourceManager.GetString("MediaGroupImportDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Group name: ähnelt.
+        /// </summary>
+        public static string MediaGroupName {
+            get {
+                return ResourceManager.GetString("MediaGroupName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die New group ähnelt.
+        /// </summary>
+        public static string MediaGroupNew {
+            get {
+                return ResourceManager.GetString("MediaGroupNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Rename active group… ähnelt.
+        /// </summary>
+        public static string MediaGroupRename {
+            get {
+                return ResourceManager.GetString("MediaGroupRename", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The group could not be renamed (a file from its folder may be open).
+        ///
+        ///{0} ähnelt.
+        /// </summary>
+        public static string MediaGroupRenameFailed {
+            get {
+                return ResourceManager.GetString("MediaGroupRenameFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media group (*.zip)|*.zip ähnelt.
+        /// </summary>
+        public static string MediaGroupZipFilter {
+            get {
+                return ResourceManager.GetString("MediaGroupZipFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Cancelled. {0} links were saved up to that point. ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveCancelled {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} of {1} links saved as files. ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveDone {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Not saved – not a direct image or video link, or not reachable:
+        ///{0} ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveFailedList {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveFailedList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Save links as files… ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveMenuItem {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveMenuItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The group “{0}” has no slots with links. ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveNone {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Downloading {0} of {1}: {2}
+        ///{3} loaded ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveProgress {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die These slots of the group “{0}” point to links. The selected ones are downloaded and stored in the group folder; the slot then points to the file. ähnelt.
+        /// </summary>
+        public static string MediaLinksSavePrompt {
+            get {
+                return ResourceManager.GetString("MediaLinksSavePrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die {0} of {1} links selected ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveSelection {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Save ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveStart {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Save links as files ähnelt.
+        /// </summary>
+        public static string MediaLinksSaveTitle {
+            get {
+                return ResourceManager.GetString("MediaLinksSaveTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Prevents the media folder from being opened in Explorer while Wrok is minimized or not running. Protects against curious eyes; this is not encryption. ähnelt.
+        /// </summary>
+        public static string MediaLockHint {
+            get {
+                return ResourceManager.GetString("MediaLockHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Lock media folder while Wrok is minimized ähnelt.
+        /// </summary>
+        public static string MediaLockMenuItem {
+            get {
+                return ResourceManager.GetString("MediaLockMenuItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media protection ähnelt.
+        /// </summary>
+        public static string MediaProtectionMenu {
+            get {
+                return ResourceManager.GetString("MediaProtectionMenu", resourceCulture);
             }
         }
         
@@ -1134,6 +1552,15 @@ namespace Wrok.Properties {
         public static string OpenLastImage {
             get {
                 return ResourceManager.GetString("OpenLastImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Open media folder ähnelt.
+        /// </summary>
+        public static string OpenMediaFolderMenuItem {
+            get {
+                return ResourceManager.GetString("OpenMediaFolderMenuItem", resourceCulture);
             }
         }
         
@@ -1409,6 +1836,15 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Restore deleted chats ähnelt.
+        /// </summary>
+        public static string RestoreDeletedChats {
+            get {
+                return ResourceManager.GetString("RestoreDeletedChats", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Saving failed:
         ///{0} ähnelt.
         /// </summary>
@@ -1655,7 +2091,79 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Video-Slot {0} ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Export group (ZIP)… ähnelt.
+        /// </summary>
+        public static string VideosExport {
+            get {
+                return ResourceManager.GetString("VideosExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The group could not be exported. ähnelt.
+        /// </summary>
+        public static string VideosExportFailed {
+            get {
+                return ResourceManager.GetString("VideosExportFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media group (*.zip)|*.zip|Media slots up to Wrok 1.9 (*.json)|*.json|All files (*.*)|*.* ähnelt.
+        /// </summary>
+        public static string VideosFileFilter {
+            get {
+                return ResourceManager.GetString("VideosFileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Import group… ähnelt.
+        /// </summary>
+        public static string VideosImport {
+            get {
+                return ResourceManager.GetString("VideosImport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The slots of the group “{0}” will be replaced. Continue? ähnelt.
+        /// </summary>
+        public static string VideosImportConfirm {
+            get {
+                return ResourceManager.GetString("VideosImportConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The media slots were imported. ähnelt.
+        /// </summary>
+        public static string VideosImportDone {
+            get {
+                return ResourceManager.GetString("VideosImportDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Group import/export ähnelt.
+        /// </summary>
+        public static string VideosImportExport {
+            get {
+                return ResourceManager.GetString("VideosImportExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The file is not a valid media group. ähnelt.
+        /// </summary>
+        public static string VideosImportInvalid {
+            get {
+                return ResourceManager.GetString("VideosImportInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media slot {0} ähnelt.
         /// </summary>
         public static string VideoSlotEditTitle {
             get {
@@ -1664,7 +2172,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die (leer) ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die (empty) ähnelt.
         /// </summary>
         public static string VideoSlotEmpty {
             get {
@@ -1682,7 +2190,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Strg+{0}: abspielen · Rechtsklick: bearbeiten ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ctrl+{0}: play · F12: next slot · right-click: edit ähnelt.
         /// </summary>
         public static string VideoSlotTooltip {
             get {
@@ -1691,7 +2199,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Videos ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media ähnelt.
         /// </summary>
         public static string VideosMenu {
             get {
@@ -1700,7 +2208,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Video – Wrok ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media – Wrok ähnelt.
         /// </summary>
         public static string VideoViewerTitle {
             get {
@@ -1723,6 +2231,33 @@ namespace Wrok.Properties {
         public static string WebView2NotInitializedYet {
             get {
                 return ResourceManager.GetString("WebView2NotInitializedYet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Encrypts the browser cache where Grok images and videos end up. Takes effect the next time Wrok starts. ähnelt.
+        /// </summary>
+        public static string WebViewEfsHint {
+            get {
+                return ResourceManager.GetString("WebViewEfsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Encrypt browser data (EFS) ähnelt.
+        /// </summary>
+        public static string WebViewEfsMenuItem {
+            get {
+                return ResourceManager.GetString("WebViewEfsMenuItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The change takes effect the next time Wrok starts. ähnelt.
+        /// </summary>
+        public static string WebViewEfsRestartInfo {
+            get {
+                return ResourceManager.GetString("WebViewEfsRestartInfo", resourceCulture);
             }
         }
         
@@ -1754,293 +2289,5 @@ namespace Wrok.Properties {
                 return ResourceManager.GetString("WrokClickToOpen", resourceCulture);
             }
         }
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosExport ähnelt.
-        /// </summary>
-        public static string VideosExport {
-            get {
-                return ResourceManager.GetString("VideosExport", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosImport ähnelt.
-        /// </summary>
-        public static string VideosImport {
-            get {
-                return ResourceManager.GetString("VideosImport", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosFileFilter ähnelt.
-        /// </summary>
-        public static string VideosFileFilter {
-            get {
-                return ResourceManager.GetString("VideosFileFilter", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosExportFailed ähnelt.
-        /// </summary>
-        public static string VideosExportFailed {
-            get {
-                return ResourceManager.GetString("VideosExportFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosImportConfirm ähnelt.
-        /// </summary>
-        public static string VideosImportConfirm {
-            get {
-                return ResourceManager.GetString("VideosImportConfirm", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosImportInvalid ähnelt.
-        /// </summary>
-        public static string VideosImportInvalid {
-            get {
-                return ResourceManager.GetString("VideosImportInvalid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosImportDone ähnelt.
-        /// </summary>
-        public static string VideosImportDone {
-            get {
-                return ResourceManager.GetString("VideosImportDone", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die VideosImportExport ähnelt.
-        /// </summary>
-        public static string VideosImportExport {
-            get {
-                return ResourceManager.GetString("VideosImportExport", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die RestoreDeletedChats ähnelt.
-        /// </summary>
-        public static string RestoreDeletedChats {
-            get {
-                return ResourceManager.GetString("RestoreDeletedChats", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaProtectionMenu ähnelt.
-        /// </summary>
-        public static string MediaProtectionMenu {
-            get {
-                return ResourceManager.GetString("MediaProtectionMenu", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaLockMenuItem ähnelt.
-        /// </summary>
-        public static string MediaLockMenuItem {
-            get {
-                return ResourceManager.GetString("MediaLockMenuItem", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaLockHint ähnelt.
-        /// </summary>
-        public static string MediaLockHint {
-            get {
-                return ResourceManager.GetString("MediaLockHint", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaEfsMenuItem ähnelt.
-        /// </summary>
-        public static string MediaEfsMenuItem {
-            get {
-                return ResourceManager.GetString("MediaEfsMenuItem", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die WebViewEfsMenuItem ähnelt.
-        /// </summary>
-        public static string WebViewEfsMenuItem {
-            get {
-                return ResourceManager.GetString("WebViewEfsMenuItem", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die WebViewEfsHint ähnelt.
-        /// </summary>
-        public static string WebViewEfsHint {
-            get {
-                return ResourceManager.GetString("WebViewEfsHint", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die WebViewEfsRestartInfo ähnelt.
-        /// </summary>
-        public static string WebViewEfsRestartInfo {
-            get {
-                return ResourceManager.GetString("WebViewEfsRestartInfo", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EfsBackupMenuItem ähnelt.
-        /// </summary>
-        public static string EfsBackupMenuItem {
-            get {
-                return ResourceManager.GetString("EfsBackupMenuItem", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EfsBackupPrompt ähnelt.
-        /// </summary>
-        public static string EfsBackupPrompt {
-            get {
-                return ResourceManager.GetString("EfsBackupPrompt", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EfsBackupFailed ähnelt.
-        /// </summary>
-        public static string EfsBackupFailed {
-            get {
-                return ResourceManager.GetString("EfsBackupFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EfsUnavailable ähnelt.
-        /// </summary>
-        public static string EfsUnavailable {
-            get {
-                return ResourceManager.GetString("EfsUnavailable", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EfsEncryptDone ähnelt.
-        /// </summary>
-        public static string EfsEncryptDone {
-            get {
-                return ResourceManager.GetString("EfsEncryptDone", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EfsDecryptDone ähnelt.
-        /// </summary>
-        public static string EfsDecryptDone {
-            get {
-                return ResourceManager.GetString("EfsDecryptDone", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die EfsPartial ähnelt.
-        /// </summary>
-        public static string EfsPartial {
-            get {
-                return ResourceManager.GetString("EfsPartial", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die OpenMediaFolderMenuItem ähnelt.
-        /// </summary>
-        public static string OpenMediaFolderMenuItem {
-            get {
-                return ResourceManager.GetString("OpenMediaFolderMenuItem", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die ExportMediaMenuItem ähnelt.
-        /// </summary>
-        public static string ExportMediaMenuItem {
-            get {
-                return ResourceManager.GetString("ExportMediaMenuItem", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die ExportMediaDescription ähnelt.
-        /// </summary>
-        public static string ExportMediaDescription {
-            get {
-                return ResourceManager.GetString("ExportMediaDescription", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die ExportMediaDone ähnelt.
-        /// </summary>
-        public static string ExportMediaDone {
-            get {
-                return ResourceManager.GetString("ExportMediaDone", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die ExportMediaPartial ähnelt.
-        /// </summary>
-        public static string ExportMediaPartial {
-            get {
-                return ResourceManager.GetString("ExportMediaPartial", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaCopyIntoProtectedPrompt ähnelt.
-        /// </summary>
-        public static string MediaCopyIntoProtectedPrompt {
-            get {
-                return ResourceManager.GetString("MediaCopyIntoProtectedPrompt", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaCopyFailed ähnelt.
-        /// </summary>
-        public static string MediaCopyFailed {
-            get {
-                return ResourceManager.GetString("MediaCopyFailed", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaDeleteUnusedPrompt ähnelt.
-        /// </summary>
-        public static string MediaDeleteUnusedPrompt {
-            get {
-                return ResourceManager.GetString("MediaDeleteUnusedPrompt", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die MediaDeleteFailed ähnelt.
-        /// </summary>
-        public static string MediaDeleteFailed {
-            get {
-                return ResourceManager.GetString("MediaDeleteFailed", resourceCulture);
-            }
-        }
-
     }
 }

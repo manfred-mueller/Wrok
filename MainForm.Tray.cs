@@ -183,6 +183,7 @@ namespace Wrok
             toolsMenu.DropDownItems.Add(new ToolStripSeparator());
             toolsMenu.DropDownItems.Add(Properties.Resources.OpenMediaFolderMenuItem, null, (s, e) => OpenMediaFolder());
             toolsMenu.DropDownItems.Add(Properties.Resources.ExportMediaMenuItem, null, (s, e) => ExportMedia());
+            toolsMenu.DropDownItems.Add(Properties.Resources.MediaCleanupMenuItem, null, (s, e) => CleanUpMedia());
 
             toolsMenu.DropDownItems.Add(new ToolStripSeparator());
             toolsMenu.DropDownItems.Add(Properties.Resources.ClearCache, null,

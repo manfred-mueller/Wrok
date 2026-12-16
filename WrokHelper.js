@@ -41,14 +41,15 @@
     var F_KEYCODES = { 112: 1, 113: 2, 114: 3, 115: 4, 116: 5, 117: 6, 118: 7, 119: 8, 120: 9, 121: 10, 122: 11, 123: 12 };
 
     // Strg+F11 = Vollbild, Strg+F12 = DevTools. Unabhaengig von der Makro-
-    // Checkbox. Ohne Strg bleiben F11/F12 unangetastet (Video-Viewer: Pause/Fortsetzen).
-    // Strg+1 bis Strg+9 = Video-Slot abspielen (Host: PlayVideoSlot).
+    // Checkbox. Ohne Strg: F11 = Video Pause/Fortsetzen, F12 = naechstes Medium.
+    // Strg+1 bis Strg+9 = Video-Slot 1-9, Strg+0 = Slot 10 (Host: PlayVideoSlot).
     window.addEventListener('keydown', function (e) {
         if (!e.ctrlKey || e.altKey || e.shiftKey) return;
-        if (e.keyCode < 49 || e.keyCode > 57) return;
+        if (e.keyCode < 48 || e.keyCode > 57) return;
         e.preventDefault();
         e.stopPropagation();
-        try { window.chrome.webview.postMessage('videoSlot:' + (e.keyCode - 48)); } catch (ex) { }
+        var slot = e.keyCode === 48 ? 10 : e.keyCode - 48;
+        try { window.chrome.webview.postMessage('videoSlot:' + slot); } catch (ex) { }
     }, true);
 
     // F11 = Video umschalten (Pause/Wiedergabe), ohne Strg. Der Host
@@ -61,7 +62,17 @@
         try { window.chrome.webview.postMessage('mediaToggle'); } catch (ex) { }
     }, true);
 
-    // Strg+Plus / Strg+Minus / Strg+0 = Video-Geschwindigkeit. Solange ein Video
+    // F12 = naechstes Medium der Gruppe (Host: PlayNextMedia). Ohne offenes
+    // Medienfenster ignoriert der Host die Meldung; dann sind die Browser-Kuerzel
+    // aktiv und F12 oeffnet wie gewohnt die DevTools. Deshalb kein preventDefault.
+    window.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.altKey || e.shiftKey) return;
+        if (e.keyCode !== 123) return;
+        try { window.chrome.webview.postMessage('mediaNext'); } catch (ex) { }
+    }, true);
+
+    // Strg+Plus / Strg+Minus = Video-Geschwindigkeit, Strg+Ruecktaste = 1x
+    // (Strg+0 ist Medien-Slot 10, siehe oben). Solange ein Video
     // offen ist, hat der Host die Browser-Tastenkuerzel (Zoom) abgeschaltet; ohne
     // Video ignoriert er die Meldung, und Chromium zoomt wie gewohnt. Deshalb hier
     // weder preventDefault noch stopPropagation.
@@ -70,7 +81,7 @@
         var k = e.keyCode, dir = null;
         if (e.key === '+' || k === 107 || k === 187) dir = 1;
         else if (e.key === '-' || k === 109 || k === 189) dir = -1;
-        else if (e.key === '0' || k === 48 || k === 96) dir = 0;
+        else if (k === 8) dir = 0;
         if (dir === null) return;
         try { window.chrome.webview.postMessage('mediaSpeed:' + dir); } catch (ex) { }
     }, true);
@@ -329,6 +340,29 @@
                 })
                 .catch(function () { postResult(token, ''); });
         } catch (e) { postResult(token, ''); }
+    };
+
+    // Datei in Stuecken ueber die eingeloggte Session laden (Links als Dateien
+    // sichern). Range-Anfrage fuer len Bytes ab start; Antwort als JSON:
+    // { s: HTTP-Status, t: Content-Type, d: Base64 }. Bei Fehlern nur { s }.
+    // Content-Range ist bei Cross-Origin-Antworten meist nicht lesbar, deshalb
+    // erkennt der Host das Ende an einem kurzen Stueck (oder Status 200/416).
+    window.__wrokFetchChunk = function (url, start, len, token) {
+        function fail(status) { postResult(token, JSON.stringify({ s: status || 0 })); }
+        try {
+            fetch(url, { credentials: 'include', headers: { 'Range': 'bytes=' + start + '-' + (start + len - 1) } })
+                .then(function (r) {
+                    if (!r.ok) { fail(r.status); return; }
+                    var type = r.headers.get('content-type') || '';
+                    return r.arrayBuffer().then(function (buf) {
+                        var bytes = new Uint8Array(buf), bin = '', CHUNK = 0x8000;
+                        for (var i = 0; i < bytes.length; i += CHUNK)
+                            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+                        postResult(token, JSON.stringify({ s: r.status, t: type, d: btoa(bin) }));
+                    });
+                })
+                .catch(function () { fail(0); });
+        } catch (e) { fail(0); }
     };
 
     // Content-Type einer URL ermitteln (für den Zwischenablage-Weg, da Grok-URLs

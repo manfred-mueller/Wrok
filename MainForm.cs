@@ -219,7 +219,8 @@ namespace Wrok
         {
             Keys keyCode = keyData & Keys.KeyCode;
 
-            // Strg+Plus/Minus/0 = Video-Geschwindigkeit, nur solange ein Video offen ist
+            // Strg+Plus/Minus = Video-Geschwindigkeit, Strg+Rücktaste = 1×,
+            // nur solange ein Video offen ist (Strg+0 allein ist Medien-Slot 10)
             // (sonst bleibt es beim normalen Zoom). Den Weg über die Grok-Seite nimmt
             // WrokHelper.js (mediaSpeed).
             if ((keyData & Keys.Modifiers & ~Keys.Shift) == Keys.Control &&
@@ -229,7 +230,7 @@ namespace Wrok
                 {
                     Keys.Oemplus or Keys.Add       => 1,
                     Keys.OemMinus or Keys.Subtract => -1,
-                    Keys.D0 or Keys.NumPad0        => 0,
+                    Keys.Back                      => 0,
                     _                              => null
                 };
                 if (dir is int d)
@@ -237,6 +238,13 @@ namespace Wrok
                     ControlVideoSpeed(d);
                     return true;
                 }
+            }
+
+            // F12 ohne Zusatztaste = nächstes Medium, solange das Medienfenster offen ist.
+            if (keyData == Keys.F12 && _mediaViewer is VideoViewerForm { IsDisposed: false })
+            {
+                PlayNextMedia();
+                return true;
             }
 
             if (keyCode >= Keys.F1 && keyCode <= Keys.F12)
