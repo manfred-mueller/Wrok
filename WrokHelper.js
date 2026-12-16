@@ -62,13 +62,13 @@
         try { window.chrome.webview.postMessage('mediaToggle'); } catch (ex) { }
     }, true);
 
-    // F12 = naechstes Medium der Gruppe (Host: PlayNextMedia). Ohne offenes
+    // F12 = naechstes, Umschalt+F12 = vorheriges Medium der Gruppe (Host: PlayNextMedia). Ohne offenes
     // Medienfenster ignoriert der Host die Meldung; dann sind die Browser-Kuerzel
     // aktiv und F12 oeffnet wie gewohnt die DevTools. Deshalb kein preventDefault.
     window.addEventListener('keydown', function (e) {
-        if (e.ctrlKey || e.altKey || e.shiftKey) return;
+        if (e.ctrlKey || e.altKey) return;
         if (e.keyCode !== 123) return;
-        try { window.chrome.webview.postMessage('mediaNext'); } catch (ex) { }
+        try { window.chrome.webview.postMessage(e.shiftKey ? 'mediaPrev' : 'mediaNext'); } catch (ex) { }
     }, true);
 
     // Strg+Plus / Strg+Minus = Video-Geschwindigkeit, Strg+Ruecktaste = 1x

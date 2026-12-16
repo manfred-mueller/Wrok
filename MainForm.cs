@@ -240,10 +240,11 @@ namespace Wrok
                 }
             }
 
-            // F12 ohne Zusatztaste = nächstes Medium, solange das Medienfenster offen ist.
-            if (keyData == Keys.F12 && _mediaViewer is VideoViewerForm { IsDisposed: false })
+            // F12 = nächstes, Umschalt+F12 = vorheriges Medium, solange das Medienfenster offen ist.
+            if ((keyData == Keys.F12 || keyData == (Keys.F12 | Keys.Shift)) &&
+                _mediaViewer is VideoViewerForm { IsDisposed: false })
             {
-                PlayNextMedia();
+                PlayNextMedia(keyData == Keys.F12 ? 1 : -1);
                 return true;
             }
 

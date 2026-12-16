@@ -29,7 +29,7 @@ namespace Wrok
 
         // Versionsnummer des JS-Helpers – erhöhen, sobald __wrokSend oder
         // __wrokEnsureFocus geändert wird.
-        private const int WrokHelperVersion = 16;
+        private const int WrokHelperVersion = 17;
 
         // ------------------------------------------------------------------
         // Felder
@@ -331,7 +331,9 @@ namespace Wrok
                         _owner.PlayVideoSlot(slotNo - 1);
                 }
                 else if (msg == "mediaNext")
-                    _owner.PlayNextMedia();
+                    _owner.PlayNextMedia(1);
+                else if (msg == "mediaPrev")
+                    _owner.PlayNextMedia(-1);
                 else if (msg == "mediaToggle")
                     _owner.ControlVideoPlayback(null);
                 else if (msg == "mediaPause")

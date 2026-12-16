@@ -995,6 +995,24 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media group ähnelt.
+        /// </summary>
+        public static string MacroProfileMediaGroup {
+            get {
+                return ResourceManager.GetString("MacroProfileMediaGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die None ähnelt.
+        /// </summary>
+        public static string MacroProfileMediaGroupNone {
+            get {
+                return ResourceManager.GetString("MacroProfileMediaGroupNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Profile name: ähnelt.
         /// </summary>
         public static string MacroProfileName {
@@ -1096,7 +1114,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Variables: {input} {date} {time} {day} {username} {clipboard} ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Variables: {input} {date} {time} {day} {username} {clipboard} {slot:N} ähnelt.
         /// </summary>
         public static string MacroVariablesHint {
             get {
@@ -1119,6 +1137,24 @@ namespace Wrok.Properties {
         public static string Manual {
             get {
                 return ResourceManager.GetString("Manual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Export all groups (ZIP)… ähnelt.
+        /// </summary>
+        public static string MediaAllGroupsExport {
+            get {
+                return ResourceManager.GetString("MediaAllGroupsExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die This file is a backup of all groups. All five media groups will be replaced. Continue? ähnelt.
+        /// </summary>
+        public static string MediaAllGroupsImportConfirm {
+            get {
+                return ResourceManager.GetString("MediaAllGroupsImportConfirm", resourceCulture);
             }
         }
         
@@ -1245,7 +1281,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The group was exported ({0} files). ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Export complete ({0} files). ähnelt.
         /// </summary>
         public static string MediaGroupExportDone {
             get {
@@ -1254,7 +1290,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The group was exported ({0} files). {1} files were missing or could not be read; details are in the log. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Export complete ({0} files). {1} files were missing or could not be read; details are in the log. ähnelt.
         /// </summary>
         public static string MediaGroupExportPartial {
             get {
@@ -1263,7 +1299,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die The group was imported ({0} files). ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Import complete ({0} files). ähnelt.
         /// </summary>
         public static string MediaGroupImportDone {
             get {
@@ -2120,7 +2156,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Media group (*.zip)|*.zip|Media slots up to Wrok 1.9 (*.json)|*.json|All files (*.*)|*.* ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Media groups (*.zip)|*.zip|Media slots up to Wrok 1.9 (*.json)|*.json|All files (*.*)|*.* ähnelt.
         /// </summary>
         public static string VideosFileFilter {
             get {
@@ -2129,7 +2165,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Import group… ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Import… ähnelt.
         /// </summary>
         public static string VideosImport {
             get {
@@ -2174,6 +2210,24 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Clear ähnelt.
+        /// </summary>
+        public static string VideoSlotClear {
+            get {
+                return ResourceManager.GetString("VideoSlotClear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Edit… ähnelt.
+        /// </summary>
+        public static string VideoSlotEdit {
+            get {
+                return ResourceManager.GetString("VideoSlotEdit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Media slot {0} ähnelt.
         /// </summary>
         public static string VideoSlotEditTitle {
@@ -2201,7 +2255,25 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Ctrl+{0}: play · F12: next slot · right-click: edit ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Move down ähnelt.
+        /// </summary>
+        public static string VideoSlotMoveDown {
+            get {
+                return ResourceManager.GetString("VideoSlotMoveDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Move up ähnelt.
+        /// </summary>
+        public static string VideoSlotMoveUp {
+            get {
+                return ResourceManager.GetString("VideoSlotMoveUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Ctrl+{0}: play · F12 / Shift+F12: next / previous slot · right-click: menu ähnelt.
         /// </summary>
         public static string VideoSlotTooltip {
             get {

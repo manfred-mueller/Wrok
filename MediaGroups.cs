@@ -449,8 +449,87 @@ namespace Wrok
         }
 
         // ------------------------------------------------------------------
-        // Export und Import einer Gruppe (ZIP mit Dateien)
+        // Export und Import (ZIP mit Dateien): eine Gruppe oder alle Gruppen
         // ------------------------------------------------------------------
+
+        private const string AllManifest = "wrok-media-all.json";
+        private sealed record AllArchive(int WrokMediaAll, int Active, List<GroupArchive> Groups);
+
+        /// <summary>Was eine Importdatei enthält.</summary>
+        public enum ArchiveKind { Invalid, SingleGroup, AllGroups, LegacyJson }
+
+        /// <summary>Erkennt, ob eine Datei eine Gruppe, alle Gruppen oder ein alter JSON-Export ist.</summary>
+        public static ArchiveKind InspectArchive(string path)
+        {
+            try
+            {
+                if (string.Equals(Path.GetExtension(path), ".json", StringComparison.OrdinalIgnoreCase))
+                    return ArchiveKind.LegacyJson;
+                using var zip = ZipFile.OpenRead(path);
+                if (zip.GetEntry(AllManifest) != null) return ArchiveKind.AllGroups;
+                if (zip.GetEntry(ArchiveManifest) != null) return ArchiveKind.SingleGroup;
+            }
+            catch (Exception ex) { Log(ex, "Importdatei nicht lesbar"); }
+            return ArchiveKind.Invalid;
+        }
+
+        /// <summary>
+        /// Schreibt die lokalen Dateien einer Gruppe unter <paramref name="prefix"/>files/
+        /// ins Archiv und liefert ihren Eintrag fürs Manifest (Slots mit relativen Pfaden).
+        /// </summary>
+        private static GroupArchive WriteGroup(ZipArchive zip, int group, string prefix, ref int files, ref int missing)
+        {
+            var slots = Get(group);
+            string? dir = GroupDir(group);
+
+            var outSlots = new List<VideoSlot>();
+            var entries  = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // Pfad -> Eintrag
+            var used     = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var slot in slots)
+            {
+                string? local = LocalPathOf(slot.Url);
+                if (local == null) { outSlots.Add(slot); continue; }
+
+                string bare   = VideoViewerForm.SplitStops(slot.Url, out _);
+                string suffix = slot.Url[bare.Length..];
+
+                if (!entries.TryGetValue(local, out var rel))
+                {
+                    if (!File.Exists(local)) { missing++; outSlots.Add(slot); continue; }
+
+                    rel = dir != null && MediaProtection.IsUnder(local, dir)
+                        ? Path.GetRelativePath(dir, local).Replace('\\', '/')
+                        : Path.GetFileName(local);
+                    string stem = rel;
+                    for (int n = 2; !used.Add(rel); n++)
+                        rel = Path.ChangeExtension(stem, null) + $" ({n})" + Path.GetExtension(stem);
+
+                    try
+                    {
+                        zip.CreateEntryFromFile(local, prefix + ArchiveFilesDir + rel, CompressionLevel.SmallestSize);
+                        files++;
+                        entries[local] = rel;
+                    }
+                    catch (Exception ex)
+                    {
+                        Log(ex, $"Export von '{local}' fehlgeschlagen");
+                        missing++;
+                        outSlots.Add(slot);
+                        continue;
+                    }
+                }
+                outSlots.Add(slot with { Url = rel + suffix });
+            }
+            return new GroupArchive(ArchiveFormatVersion, GroupName(group), outSlots);
+        }
+
+        private static void WriteManifest(ZipArchive zip, string name, object doc)
+        {
+            var manifest = zip.CreateEntry(name, CompressionLevel.SmallestSize);
+            using var w = new StreamWriter(manifest.Open(), new UTF8Encoding(false));
+            w.Write(JsonSerializer.Serialize(doc, new JsonSerializerOptions { WriteIndented = true }));
+        }
 
         /// <summary>
         /// Schreibt eine Gruppe als ZIP (höchste Kompression): wrok-media.json mit Name
@@ -459,100 +538,74 @@ namespace Wrok
         /// </summary>
         public static (int Files, int Missing) ExportGroup(int group, string zipPath)
         {
-            var slots = Get(group);
-            string? dir = GroupDir(group);
-            string name = GroupName(group);
-
-            var outSlots = new List<VideoSlot>();
-            var entries  = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // Pfad -> Eintrag
-            var used     = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             int files = 0, missing = 0;
-
             string tmp = zipPath + ".tmp";
             using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write))
             using (var zip = new ZipArchive(fs, ZipArchiveMode.Create))
             {
-                foreach (var slot in slots)
-                {
-                    string? local = LocalPathOf(slot.Url);
-                    if (local == null) { outSlots.Add(slot); continue; }
-
-                    string bare   = VideoViewerForm.SplitStops(slot.Url, out _);
-                    string suffix = slot.Url[bare.Length..];
-
-                    if (!entries.TryGetValue(local, out var rel))
-                    {
-                        if (!File.Exists(local)) { missing++; outSlots.Add(slot); continue; }
-
-                        rel = dir != null && MediaProtection.IsUnder(local, dir)
-                            ? Path.GetRelativePath(dir, local).Replace('\\', '/')
-                            : Path.GetFileName(local);
-                        string stem = rel;
-                        for (int n = 2; !used.Add(rel); n++)
-                            rel = Path.ChangeExtension(stem, null) + $" ({n})" + Path.GetExtension(stem);
-
-                        try
-                        {
-                            zip.CreateEntryFromFile(local, ArchiveFilesDir + rel, CompressionLevel.SmallestSize);
-                            files++;
-                            entries[local] = rel;
-                        }
-                        catch (Exception ex)
-                        {
-                            Log(ex, $"Export von '{local}' fehlgeschlagen");
-                            missing++;
-                            outSlots.Add(slot);
-                            continue;
-                        }
-                    }
-                    outSlots.Add(slot with { Url = rel + suffix });
-                }
-
-                var manifest = zip.CreateEntry(ArchiveManifest, CompressionLevel.SmallestSize);
-                using var w = new StreamWriter(manifest.Open(), new UTF8Encoding(false));
-                w.Write(JsonSerializer.Serialize(new GroupArchive(ArchiveFormatVersion, name, outSlots),
-                                                 new JsonSerializerOptions { WriteIndented = true }));
+                var doc = WriteGroup(zip, group, string.Empty, ref files, ref missing);
+                WriteManifest(zip, ArchiveManifest, doc);
             }
             File.Move(tmp, zipPath, overwrite: true);
             return (files, missing);
         }
 
         /// <summary>
-        /// Ersetzt die Slots einer Gruppe durch den Inhalt einer ZIP-Exportdatei. Die
-        /// Dateien landen im Gruppenordner; liegt dort schon eine inhaltsgleiche Datei,
-        /// wird sie verwendet. Hat das Archiv einen Gruppennamen, übernimmt die Gruppe ihn.
-        /// Liefert die Anzahl der Dateien oder -1, wenn die Datei keine Mediengruppe ist.
+        /// Schreibt alle Gruppen in ein ZIP: wrok-media-all.json mit allen Namen und
+        /// Slots, die Dateien jeder Gruppe unter groups/N/files/. Für Datensicherungen.
         /// </summary>
-        public static int ImportGroup(int group, string zipPath)
+        public static (int Files, int Missing) ExportAllGroups(string zipPath)
         {
-            using var zip = ZipFile.OpenRead(zipPath);
-            var manifestEntry = zip.GetEntry(ArchiveManifest);
-            if (manifestEntry == null) return -1;
-
-            GroupArchive? doc;
-            using (var r = new StreamReader(manifestEntry.Open()))
-                doc = JsonSerializer.Deserialize<GroupArchive>(r.ReadToEnd());
-            if (doc == null || doc.WrokMediaGroup != ArchiveFormatVersion || doc.Slots == null) return -1;
-
-            if (!string.IsNullOrWhiteSpace(doc.Name)) RenameGroup(group, doc.Name);
-            string dir = EnsureGroupDir(group);
-
-            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // Eintrag -> Zielpfad
-            int files = 0;
-            foreach (var entry in zip.Entries)
+            int files = 0, missing = 0;
+            string tmp = zipPath + ".tmp";
+            using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write))
+            using (var zip = new ZipArchive(fs, ZipArchiveMode.Create))
             {
-                if (!entry.FullName.StartsWith(ArchiveFilesDir, StringComparison.OrdinalIgnoreCase)) continue;
+                var groups = new List<GroupArchive>();
+                for (int g = 0; g < GroupCount; g++)
+                    groups.Add(WriteGroup(zip, g, $"groups/{g + 1}/", ref files, ref missing));
+                WriteManifest(zip, AllManifest, new AllArchive(ArchiveFormatVersion, ActiveGroup, groups));
+            }
+            File.Move(tmp, zipPath, overwrite: true);
+            return (files, missing);
+        }
+
+        /// <summary>
+        /// Legt die Dateien einer Gruppe aus dem Archiv (unter <paramref name="prefix"/>files/)
+        /// im Gruppenordner ab und ersetzt ihre Slots. Inhaltsgleiche Dateien im Ordner
+        /// werden wiederverwendet. Pfade wie ../ werden nie außerhalb entpackt.
+        /// </summary>
+        private static int ReadGroup(ZipArchive zip, int group, GroupArchive doc, string prefix)
+        {
+            // Name übernehmen; ein leerer Name im Archiv setzt die Gruppe auf „Gruppe N" zurück
+            // – aber nur beim Gesamtimport, sonst bleibt der bisherige Name.
+            if (!string.IsNullOrWhiteSpace(doc.Name) || prefix.Length > 0)
+                RenameGroup(group, doc.Name ?? string.Empty);
+            string filesPrefix = prefix + ArchiveFilesDir;
+            var entries = zip.Entries
+                .Where(e => e.FullName.StartsWith(filesPrefix, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(e.Name))
+                .ToList();
+
+            // Ordner nur anlegen, wenn die Gruppe auch Dateien mitbringt.
+            string dir = entries.Count > 0 ? EnsureGroupDir(group) : string.Empty;
+
+            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // relativer Pfad -> Ziel
+            int files = 0;
+            foreach (var entry in entries)
+            {
+                if (!entry.FullName.StartsWith(filesPrefix, StringComparison.OrdinalIgnoreCase)) continue;
                 if (string.IsNullOrEmpty(entry.Name)) continue;   // Ordnereintrag
 
-                string rel    = entry.FullName[ArchiveFilesDir.Length..];
+                string rel    = entry.FullName[filesPrefix.Length..];
                 string target = Path.GetFullPath(Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar)));
-                if (!MediaProtection.IsUnder(target, dir)) continue;   // Pfade wie ../ nie außerhalb entpacken
+                if (!MediaProtection.IsUnder(target, dir)) continue;
 
-                Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                string tmp = MediaProtection.UniquePath(Path.GetDirectoryName(target)!, "~wrok-import-" + Guid.NewGuid().ToString("N") + ".part");
+                string targetDir = Path.GetDirectoryName(target)!;
+                Directory.CreateDirectory(targetDir);
+                string tmp = MediaProtection.UniquePath(targetDir, "~wrok-import-" + Guid.NewGuid().ToString("N") + ".part");
                 entry.ExtractToFile(tmp);
 
-                string? same = MediaProtection.FindIdenticalFile(tmp, Path.GetDirectoryName(target)!, exceptSelf: true);
+                string? same = MediaProtection.FindIdenticalFile(tmp, targetDir, exceptSelf: true);
                 if (same != null)
                 {
                     File.Delete(tmp);
@@ -560,7 +613,7 @@ namespace Wrok
                 }
                 else
                 {
-                    if (File.Exists(target)) target = MediaProtection.UniquePath(Path.GetDirectoryName(target)!, Path.GetFileName(target));
+                    if (File.Exists(target)) target = MediaProtection.UniquePath(targetDir, Path.GetFileName(target));
                     File.Move(tmp, target);
                 }
                 map[rel] = target;
@@ -581,6 +634,66 @@ namespace Wrok
                 Set(group, i, s with { Url = url });
             }
             return files;
+        }
+
+        /// <summary>
+        /// Ersetzt die Slots einer Gruppe durch den Inhalt einer ZIP-Exportdatei. Hat das
+        /// Archiv einen Gruppennamen, übernimmt die Gruppe ihn. Liefert die Anzahl der
+        /// Dateien oder -1, wenn die Datei keine Mediengruppe ist.
+        /// </summary>
+        public static int ImportGroup(int group, string zipPath)
+        {
+            using var zip = ZipFile.OpenRead(zipPath);
+            var manifestEntry = zip.GetEntry(ArchiveManifest);
+            if (manifestEntry == null) return -1;
+
+            GroupArchive? doc;
+            using (var r = new StreamReader(manifestEntry.Open()))
+                doc = JsonSerializer.Deserialize<GroupArchive>(r.ReadToEnd());
+            if (doc == null || doc.WrokMediaGroup != ArchiveFormatVersion || doc.Slots == null) return -1;
+
+            return ReadGroup(zip, group, doc, string.Empty);
+        }
+
+        /// <summary>
+        /// Ersetzt alle Gruppen durch den Inhalt einer Gesamtsicherung und stellt die
+        /// damals aktive Gruppe wieder ein. Liefert die Anzahl der Dateien oder -1.
+        /// </summary>
+        public static int ImportAllGroups(string zipPath)
+        {
+            using var zip = ZipFile.OpenRead(zipPath);
+            var manifestEntry = zip.GetEntry(AllManifest);
+            if (manifestEntry == null) return -1;
+
+            AllArchive? doc;
+            using (var r = new StreamReader(manifestEntry.Open()))
+                doc = JsonSerializer.Deserialize<AllArchive>(r.ReadToEnd());
+            if (doc == null || doc.WrokMediaAll != ArchiveFormatVersion || doc.Groups == null) return -1;
+
+            int files = 0;
+            for (int g = 0; g < GroupCount; g++)
+            {
+                var groupDoc = g < doc.Groups.Count && doc.Groups[g] != null
+                    ? doc.Groups[g]
+                    : new GroupArchive(ArchiveFormatVersion, string.Empty, new List<VideoSlot>());
+                files += ReadGroup(zip, g, groupDoc, $"groups/{g + 1}/");
+            }
+            SetActiveGroup(doc.Active);
+            return files;
+        }
+
+        /// <summary>Tauscht zwei Slots einer Gruppe (zum Verschieben im Menü).</summary>
+        public static void SwapSlots(int group, int a, int b)
+        {
+            lock (_lock)
+            {
+                EnsureLoaded();
+                if (a < 0 || b < 0 || a >= SlotCount || b >= SlotCount || a == b) return;
+                var slots = _groups![group].Slots.ToList();
+                (slots[a], slots[b]) = (slots[b], slots[a]);
+                _groups[group] = _groups[group] with { Slots = slots };
+                Save();
+            }
         }
 
         /// <summary>Liest eine JSON-Exportdatei bis 1.9 in eine Gruppe ein (ohne Dateien).</summary>

@@ -40,7 +40,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4191.47" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
     <!-- DPAPI-Wrapper fuers Proxy-Passwort: seit .NET 5 kein Teil des Shared
          Frameworks mehr, muss als eigenes Paket referenziert werden. -->
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />

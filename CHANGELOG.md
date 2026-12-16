@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.1.0] - 2026-12-16
+
+### Features
+- **Makro-Profil und Mediengruppe koppeln.** Unter *Makros → [aktives Profil] → Mediengruppe* bekommt ein Profil eine feste Mediengruppe. Beim Wechsel zu diesem Profil – per Menü oder Strg+Umschalt+F-Taste – wird die Gruppe mit aktiv. Mehrere Profile dürfen dieselbe Gruppe nutzen; ein Gruppenwechsel ändert das Profil nicht.
+- **Umschalt+F12: vorheriges Medium.** Das Gegenstück zu F12, im Medienfenster wie im Hauptfenster.
+- **Gruppe und Slot im Fenstertitel.** Das Medienfenster zeigt, woher das Medium stammt, z. B. „Meine Story · 3: Strand".
+- **Makro-Variable {slot:N}.** Nach dem Senden zeigt das Medienfenster Slot N der aktiven Mediengruppe; der Platzhalter selbst wird nicht mitgesendet. Ein Makro nur aus {slot:N} zeigt nur den Slot.
+- **Alle Gruppen in einer Datei sichern.** *Alle Gruppen exportieren (ZIP)* schreibt alle fünf Gruppen samt Dateien in ein ZIP. *Importieren* erkennt selbst, ob die Datei eine Gruppe oder eine Gesamtsicherung ist.
+- **Slot-Menü per Rechtsklick.** Bearbeiten, Nach oben, Nach unten und Leeren. Danach geht das Medien-Menü wieder auf, nach Bearbeiten auch bei Abbrechen.
+
+### Änderungen
+- **Wieder geöffnetes Tray-Menü erscheint am Symbol.** Nach dem Slot-Menü, „Neue Gruppe" und „Neues Profil" klappt das Menü am Tray-Symbol auf wie bei einem Rechtsklick darauf, nicht mehr dort, wo gerade die Maus steht. Die Maus bleibt, wo sie ist. Liegt das Symbol im Überlaufbereich, gilt wie bisher die Mausposition.
+- **WebView2-Paket 1.0.4402.50** (vorher 1.0.4191.47).
+
 ## [2.0.0] - 2026-12-16
 
 Wrok ist mittlerweile ein Rollenspielclient für Grok – und heißt ab dieser Version auch so.

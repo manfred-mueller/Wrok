@@ -21,7 +21,7 @@ namespace Wrok
     ///   Esc      schließen
     ///   Strg+P   anheften (immer im Vordergrund)
     ///   Strg+1-9 Video-Slot 1-9 abspielen, Strg+0 Slot 10
-    ///   F12      nächster belegter Slot der Gruppe
+    ///   F12      nächster belegter Slot der Gruppe, Umschalt+F12 vorheriger
     /// Video:
     ///   F11      Pause / Wiedergabe umschalten
     ///   Strg+Plus / Strg+Minus  Geschwindigkeit in 0,25er-Stufen (0,25× bis 1,75×)
@@ -135,7 +135,7 @@ namespace Wrok
     if (e.key === 'Escape') { e.preventDefault(); post('close'); return; }
     if (e.ctrlKey && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); post('pin'); return; }
     if (e.key === 'F11') { e.preventDefault(); window.wrokToggle(); return; }
-    if (e.key === 'F12' && !e.ctrlKey && !e.altKey) { e.preventDefault(); post('mediaNext'); return; }
+    if (e.key === 'F12' && !e.ctrlKey && !e.altKey) { e.preventDefault(); post(e.shiftKey ? 'mediaPrev' : 'mediaNext'); return; }
     if (e.ctrlKey && !e.altKey) {
       var k = e.keyCode;
       if (e.key === '+' || k === 107 || k === 187) { e.preventDefault(); window.wrokSpeedStep(1); return; }
@@ -211,7 +211,7 @@ namespace Wrok
     if (e.key === 'Escape') { e.preventDefault(); post('close'); return; }
     if (e.ctrlKey && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); post('pin'); return; }
     if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); fitView(); return; }
-    if (e.key === 'F12' && !e.ctrlKey && !e.altKey) { e.preventDefault(); post('mediaNext'); return; }
+    if (e.key === 'F12' && !e.ctrlKey && !e.altKey) { e.preventDefault(); post(e.shiftKey ? 'mediaPrev' : 'mediaNext'); return; }
     if (e.ctrlKey && !e.altKey && !e.shiftKey && e.keyCode >= 48 && e.keyCode <= 57) {
       e.preventDefault();
       post('videoSlot:' + (e.keyCode === 48 ? 10 : e.keyCode - 48));
@@ -251,8 +251,21 @@ namespace Wrok
         /// <summary>Wird gemeldet, wenn Strg+1 bis Strg+9 (1 bis 9) oder Strg+0 (10) im Fenster gedrückt wird.</summary>
         public event Action<int>? VideoSlotRequested;
 
-        /// <summary>Wird gemeldet, wenn F12 im Fenster gedrückt wird (nächstes Medium).</summary>
-        public event Action? NextMediaRequested;
+        /// <summary>
+        /// Wird gemeldet, wenn F12 (+1, nächstes Medium) oder Umschalt+F12 (-1,
+        /// vorheriges) im Fenster gedrückt wird.
+        /// </summary>
+        public event Action<int>? MediaStepRequested;
+
+        // Herkunft des Mediums für den Fenstertitel, z. B. „Meine Story · 3: Strand".
+        private string? _sourceLabel;
+
+        /// <summary>Setzt die Herkunftsangabe im Fenstertitel (null = keine).</summary>
+        public void SetSourceLabel(string? label)
+        {
+            _sourceLabel = string.IsNullOrWhiteSpace(label) ? null : label;
+            UpdateTitle();
+        }
 
         public bool IsVideo => _kind == MediaKind.Video;
         private bool IsImage => _kind == MediaKind.Image;
@@ -359,9 +372,9 @@ namespace Wrok
                 return;
             }
 
-            if (msg == "mediaNext")
+            if (msg == "mediaNext" || msg == "mediaPrev")
             {
-                NextMediaRequested?.Invoke();
+                MediaStepRequested?.Invoke(msg == "mediaPrev" ? -1 : 1);
                 return;
             }
 
@@ -542,9 +555,9 @@ namespace Wrok
                     TogglePin();
                     break;
 
-                case Keys.F12 when !e.Control && !e.Alt && !e.Shift:
+                case Keys.F12 when !e.Control && !e.Alt:
                     e.SuppressKeyPress = true;
-                    NextMediaRequested?.Invoke();
+                    MediaStepRequested?.Invoke(e.Shift ? -1 : 1);
                     break;
 
                 // Hat das Formular statt der Seite den Fokus, sieht es die Tasten.
@@ -610,7 +623,8 @@ namespace Wrok
             string speed = IsVideo && _currentSpeed != 1.0
                 ? "   " + _currentSpeed.ToString("0.##", CultureInfo.CurrentUICulture) + "×"
                 : string.Empty;
-            Text = baseTitle + speed + (TopMost ? "   📌" : string.Empty);
+            string source = _sourceLabel != null ? _sourceLabel + "  –  " : string.Empty;
+            Text = source + baseTitle + speed + (TopMost ? "   📌" : string.Empty);
         }
 
         /// <summary>

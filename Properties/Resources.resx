@@ -339,7 +339,7 @@ Tip: right-click an image in Grok, choose “Copy image address”, then press C
     <value>Input:</value>
   </data>
   <data name="MacroVariablesHint" xml:space="preserve">
-    <value>Variables: {input} {date} {time} {day} {username} {clipboard}</value>
+    <value>Variables: {input} {date} {time} {day} {username} {clipboard} {slot:N}</value>
   </data>
   <data name="ClearBrowsingData" xml:space="preserve">
     <value>Delete data</value>
@@ -554,6 +554,9 @@ Macro profiles
   or Ctrl+Shift+F1 to F10 (with F-keys for macros switched on).
 - New profile: switches to the first empty profile, asks for its name right away and then
   opens the macro menu so you can fill it.
+- Media group: Macros -&gt; [active profile] -&gt; Media group links the profile to a media group.
+  Switching to this profile makes that group active too. Several profiles may share a group;
+  switching the group does not change the profile.
 - Rename: Macros -&gt; [active profile] -&gt; "Rename active profile".
 - Reset: "Reset active profile" clears the name and all ten macros. A cleared profile
   disappears from the menu once another one is active.
@@ -574,6 +577,8 @@ Macro variables
 - {date}: date (DD.MM.YYYY), {time}: time (HH:MM),
   {day}: full weekday name in German (e.g. "Montag"),
   {username}: Windows user name, {clipboard}: text from the clipboard.
+- {slot:3}: after sending, shows slot 3 of the active media group in the media window and is
+  not sent itself. If the macro consists only of {slot:N}, only the slot is shown.
 
 Media viewer
 - Images and videos open in their own window, on the left at full screen height; Wrok fills
@@ -591,7 +596,9 @@ Keys in the media window
 - Images: + / - zoom, 0 = 100 %, Ctrl+F fits, drag with the left button to pan.
 - Videos: F11 pause/play. Ctrl+Plus/Minus changes the speed in steps of 0.25
   (0.25x to 1.75x), Ctrl+Backspace resets it to 1x.
-- F12: next filled slot of the group. Ctrl+1 to Ctrl+9, Ctrl+0: play a slot.
+- F12 / Shift+F12: next / previous filled slot of the group.
+  Ctrl+1 to Ctrl+9, Ctrl+0: play a slot.
+- The window title shows group and slot, e.g. "My story · 3: Beach".
 - F11, F12 and the speed keys also work in the main window while the media window is open.
   During that time the browser shortcuts there are off.
 
@@ -609,16 +616,18 @@ Media groups
 - New group: switches to the first empty group, asks for its name right away and then opens
   the media menu so you can fill it.
 - Play: left-click a slot or press Ctrl+1 to Ctrl+9, Ctrl+0 for slot 10.
-  Edit: right-click a slot; an empty address clears the slot.
-- F12 shows the next filled slot of the group the current medium comes from, starting over at
-  slot 1 after slot 10, images included. If the medium is not from a slot, F12 starts with the
-  first filled slot of the active group.
+  Right-click a slot: Edit, Move up, Move down, Clear.
+- F12 shows the next, Shift+F12 the previous filled slot of the group the current medium
+  comes from – wrapping around, images included. If the medium is not from a slot, F12 starts
+  with the first (Shift+F12 with the last) filled slot of the active group.
 - Local files are kept in the group's folder inside the media folder (%LOCALAPPDATA%\Wrok\media).
   If a file is elsewhere, Wrok offers to copy it there. Renaming the group renames the folder.
 - "Save links as files" downloads selected image and video links of the active group through
   your Grok sign-in and stores them in the group folder. Stop points are kept.
-- "Import/export group" backs up the active group including its files as a ZIP and restores
-  it. Export files up to Wrok 1.9 (.json) can still be imported.
+- "Import/export group": "Export group" backs up the active group including its files as a
+  ZIP, "Export all groups" all five in one file. "Import" detects what the file contains and
+  replaces the active group or all groups. Export files up to Wrok 1.9 (.json) can still be
+  imported.
 
 Media protection
 - Tools -&gt; open media folder / export media (unencrypted copy, e.g. for a backup) /
@@ -814,7 +823,7 @@ Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO) and videos (MP4, M4V, WebM, MO
     <value>(empty)</value>
   </data>
   <data name="VideoSlotTooltip" xml:space="preserve">
-    <value>Ctrl+{0}: play · F12: next slot · right-click: edit</value>
+    <value>Ctrl+{0}: play · F12 / Shift+F12: next / previous slot · right-click: menu</value>
   </data>
   <data name="VideoSlotEditTitle" xml:space="preserve">
     <value>Media slot {0}</value>
@@ -823,10 +832,10 @@ Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO) and videos (MP4, M4V, WebM, MO
     <value>Export group (ZIP)…</value>
   </data>
   <data name="VideosImport" xml:space="preserve">
-    <value>Import group…</value>
+    <value>Import…</value>
   </data>
   <data name="VideosFileFilter" xml:space="preserve">
-    <value>Media group (*.zip)|*.zip|Media slots up to Wrok 1.9 (*.json)|*.json|All files (*.*)|*.*</value>
+    <value>Media groups (*.zip)|*.zip|Media slots up to Wrok 1.9 (*.json)|*.json|All files (*.*)|*.*</value>
   </data>
   <data name="VideosExportFailed" xml:space="preserve">
     <value>The group could not be exported.</value>
@@ -966,13 +975,13 @@ Media slots only accept files from the media folder. Place a copy there now?</va
     <value>Media group (*.zip)|*.zip</value>
   </data>
   <data name="MediaGroupExportDone" xml:space="preserve">
-    <value>The group was exported ({0} files).</value>
+    <value>Export complete ({0} files).</value>
   </data>
   <data name="MediaGroupExportPartial" xml:space="preserve">
-    <value>The group was exported ({0} files). {1} files were missing or could not be read; details are in the log.</value>
+    <value>Export complete ({0} files). {1} files were missing or could not be read; details are in the log.</value>
   </data>
   <data name="MediaGroupImportDone" xml:space="preserve">
-    <value>The group was imported ({0} files).</value>
+    <value>Import complete ({0} files).</value>
   </data>
   <data name="MediaLinksSaveMenuItem" xml:space="preserve">
     <value>Save links as files…</value>
@@ -1008,5 +1017,29 @@ Media slots only accept files from the media folder. Place a copy there now?</va
   </data>
   <data name="AboutSubtitle" xml:space="preserve">
     <value>Roleplay web client for Grok</value>
+  </data>
+  <data name="MacroProfileMediaGroup" xml:space="preserve">
+    <value>Media group</value>
+  </data>
+  <data name="MacroProfileMediaGroupNone" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="MediaAllGroupsExport" xml:space="preserve">
+    <value>Export all groups (ZIP)…</value>
+  </data>
+  <data name="MediaAllGroupsImportConfirm" xml:space="preserve">
+    <value>This file is a backup of all groups. All five media groups will be replaced. Continue?</value>
+  </data>
+  <data name="VideoSlotEdit" xml:space="preserve">
+    <value>Edit…</value>
+  </data>
+  <data name="VideoSlotMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="VideoSlotMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="VideoSlotClear" xml:space="preserve">
+    <value>Clear</value>
   </data>
 </root>

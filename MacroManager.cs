@@ -26,8 +26,11 @@ namespace Wrok
     /// Makros des im Tray-Menü aktiven Profils sind per F1..F{MacroCount} direkt
     /// erreichbar (siehe MainForm.HandleFKeyOverride); Strg+Umschalt+F-Taste
     /// wechselt, welches Profil das ist (<see cref="MacroManager.ActiveProfile"/>).
+    /// <paramref name="MediaGroup"/>: Mediengruppe (0-basiert), die beim Wechsel zu
+    /// diesem Profil mit aktiv wird; null = keine Kopplung. Mehrere Profile dürfen
+    /// auf dieselbe Gruppe zeigen. Fehlt das Feld in älteren Dateien, gilt null.
     /// </summary>
-    internal record MacroProfile(string Name, List<MacroEntry> Macros)
+    internal record MacroProfile(string Name, List<MacroEntry> Macros, int? MediaGroup = null)
     {
         public string DisplayName(int oneBasedIndex) =>
             string.IsNullOrWhiteSpace(Name)
@@ -164,6 +167,29 @@ namespace Wrok
                 for (int i = 0; i < _profiles!.Count; i++)
                     if (i != exclude && !IsProfileUsed(i)) return i;
                 return -1;
+            }
+        }
+
+        /// <summary>Gekoppelte Mediengruppe eines Profils (0-basiert) oder null.</summary>
+        public int? GetProfileMediaGroup(int index)
+        {
+            lock (_lock)
+            {
+                EnsureLoaded();
+                if (index < 0 || index >= _profiles!.Count) return null;
+                return _profiles[index].MediaGroup;
+            }
+        }
+
+        /// <summary>Koppelt ein Profil an eine Mediengruppe (null = keine) und persistiert sofort.</summary>
+        public void SetProfileMediaGroup(int index, int? group)
+        {
+            lock (_lock)
+            {
+                EnsureLoaded();
+                if (index < 0 || index >= _profiles!.Count) return;
+                _profiles[index] = _profiles[index] with { MediaGroup = group };
+                Persist();
             }
         }
 

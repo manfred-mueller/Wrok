@@ -61,6 +61,7 @@ namespace Wrok
                 {
                     _macroManager.SwitchProfile(idx);
                     RefreshMacrosMenu();   // Beschriftung und Makros ziehen mit
+                    ApplyProfileMediaGroup(idx);
                 });
             }
 
@@ -97,8 +98,62 @@ namespace Wrok
                 (s, e) => RenameProfileAndSave(_macroManager.ActiveProfile));
             root.DropDownItems.Add(Properties.Resources.MacroProfileReset, null,
                 (s, e) => ResetActiveProfile());
+            root.DropDownItems.Add(BuildProfileMediaGroupMenu());
 
             return root;
+        }
+
+        /// <summary>
+        /// Untermenü „Mediengruppe": koppelt das aktive Profil an eine Mediengruppe.
+        /// Beim Wechsel zu diesem Profil wird die Gruppe dann mit aktiv. Die Kopplung
+        /// wirkt nur in diese Richtung; mehrere Profile dürfen dieselbe Gruppe nutzen.
+        /// </summary>
+        private ToolStripMenuItem BuildProfileMediaGroupMenu()
+        {
+            int profile = _macroManager.ActiveProfile;
+            int? current = _macroManager.GetProfileMediaGroup(profile);
+
+            string title = current is int g && g >= 0 && g < VideoSlotStore.GroupCount
+                ? $"{Properties.Resources.MacroProfileMediaGroup}: {VideoSlotStore.GroupLabel(g)}"
+                : Properties.Resources.MacroProfileMediaGroup;
+            var menu = new ToolStripMenuItem(title);
+
+            var none = new ToolStripMenuItem(Properties.Resources.MacroProfileMediaGroupNone) { Checked = current == null };
+            none.Click += (s, e) =>
+            {
+                _macroManager.SetProfileMediaGroup(profile, null);
+                RefreshMacrosMenu();
+            };
+            menu.DropDownItems.Add(none);
+            menu.DropDownItems.Add(new ToolStripSeparator());
+
+            for (int i = 0; i < VideoSlotStore.GroupCount; i++)
+            {
+                int idx = i;
+                var item = new ToolStripMenuItem(VideoSlotStore.GroupLabel(i)) { Checked = current == i };
+                item.Click += (s, e) =>
+                {
+                    _macroManager.SetProfileMediaGroup(profile, idx);
+                    RefreshMacrosMenu();
+                    ApplyProfileMediaGroup(profile);
+                };
+                menu.DropDownItems.Add(item);
+            }
+            return menu;
+        }
+
+        /// <summary>Schaltet auf die Mediengruppe um, die an das Profil gekoppelt ist (falls eine).</summary>
+        private void ApplyProfileMediaGroup(int profile)
+        {
+            try
+            {
+                if (_macroManager.GetProfileMediaGroup(profile) is not int group) return;
+                if (group < 0 || group >= VideoSlotStore.GroupCount || group == VideoSlotStore.ActiveGroup) return;
+
+                VideoSlotStore.SetActiveGroup(group);
+                RefreshVideosMenu();
+            }
+            catch (Exception ex) { Log(ex, "ApplyProfileMediaGroup fehlgeschlagen"); }
         }
 
         private void ResetActiveProfile()
@@ -383,6 +438,7 @@ namespace Wrok
 
                 _macroManager.SwitchProfile(index);
                 RefreshMacrosMenu();
+                ApplyProfileMediaGroup(index);
 
                 trayIcon?.ShowBalloonTip(1500,
                     Properties.Resources.ProfileSwitchedBalloonTitle,
@@ -485,18 +541,39 @@ namespace Wrok
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase |
                 System.Text.RegularExpressions.RegexOptions.Compiled);
 
+        // {slot:3} – zeigt beim Senden Slot 3 der aktiven Mediengruppe (1 bis 10).
+        private static readonly System.Text.RegularExpressions.Regex SlotTokenRegex =
+            new(@"\{slot:\s*(\d{1,2})\s*\}",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase |
+                System.Text.RegularExpressions.RegexOptions.Compiled);
+
         /// <summary>
         /// Löst Variablen und {input}-Platzhalter auf und sendet den Text ins WebView.
         /// Bricht ab (sendet nichts), wenn der Nutzer eine {input}-Abfrage abbricht.
+        /// {slot:N} wird aus dem Text entfernt; nach dem Senden zeigt das Medienfenster
+        /// Slot N der aktiven Mediengruppe (bei mehreren Angaben der erste). Bleibt
+        /// außer {slot:N} kein Text übrig, wird nur der Slot gezeigt.
         /// </summary>
         private async Task SendMacroTextAsync(string rawText, bool pressEnter)
         {
             if (_webViewManager == null || string.IsNullOrWhiteSpace(rawText)) return;
 
+            int slot = -1;
+            var slotMatch = SlotTokenRegex.Match(rawText);
+            if (slotMatch.Success && int.TryParse(slotMatch.Groups[1].Value, out int n) && n >= 1 && n <= VideoSlotStore.SlotCount)
+                slot = n - 1;
+            rawText = SlotTokenRegex.Replace(rawText, string.Empty);
+
             string text = MacroManager.ExpandVariables(rawText);
             if (!TryResolveInputs(ref text)) return; // Nutzer hat abgebrochen
 
-            await _webViewManager.SendTextAsync(text, pressEnter);
+            // Ohne {slot:N} wird wie bisher unverändert gesendet.
+            if (!slotMatch.Success)
+                await _webViewManager.SendTextAsync(text, pressEnter);
+            else if (!string.IsNullOrWhiteSpace(text))
+                await _webViewManager.SendTextAsync(text.Trim(), pressEnter);
+
+            if (slot >= 0) PlayVideoSlot(slot);
         }
 
         /// <summary>

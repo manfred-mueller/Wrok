@@ -12,11 +12,11 @@ namespace Wrok
         // ------------------------------------------------------------------
 
         /// <summary>
-        /// Öffnet das Tray-Menü erneut an der Mausposition und klappt ein Untermenü auf,
-        /// z. B. nach „Neue Gruppe", damit die neue Gruppe gleich befüllt werden kann.
-        /// NotifyIcon bietet dafür nichts Öffentliches; ShowContextMenu ist dieselbe
-        /// interne Methode, die ein Rechtsklick aufs Symbol auslöst (setzt u. a. den
-        /// Vordergrund, damit das Menü beim Wegklicken wieder zugeht).
+        /// Öffnet das Tray-Menü erneut und klappt ein Untermenü auf, z. B. nach „Neue Gruppe"
+        /// oder nach dem Slot-Menü, damit man gleich weitermachen kann. Das Menü erscheint
+        /// am Tray-Symbol wie bei einem Rechtsklick darauf; die Maus bleibt, wo sie ist.
+        /// Lässt sich die Lage des Symbols nicht ermitteln (z. B. im Überlaufbereich), öffnet
+        /// es wie bisher an der Mausposition.
         /// </summary>
         private void ReopenTrayMenu(ToolStripMenuItem? submenu)
         {
@@ -25,15 +25,91 @@ namespace Wrok
             {
                 try
                 {
-                    var show = typeof(NotifyIcon).GetMethod("ShowContextMenu",
-                        System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-                    if (show != null) show.Invoke(trayIcon, null);
-                    else trayMenu.Show(Cursor.Position);
+                    bool atIcon;
+                    try { atIcon = TryShowTrayMenuAtIcon(); }
+                    catch (Exception ex) { Log(ex, "Tray-Menü am Symbol öffnen fehlgeschlagen"); atIcon = false; }
+
+                    if (!atIcon)
+                    {
+                        // ShowContextMenu ist dieselbe interne Methode, die ein Rechtsklick aufs
+                        // Symbol auslöst (setzt u. a. den Vordergrund, damit das Menü beim
+                        // Wegklicken wieder zugeht) – sie öffnet an der Mausposition.
+                        var show = typeof(NotifyIcon).GetMethod("ShowContextMenu",
+                            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                        if (show != null) show.Invoke(trayIcon, null);
+                        else trayMenu.Show(Cursor.Position);
+                    }
 
                     submenu?.ShowDropDown();
                 }
                 catch (Exception ex) { Log(ex, "Tray-Menü erneut öffnen fehlgeschlagen"); }
             }));
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct NOTIFYICONIDENTIFIER
+        {
+            public uint   cbSize;
+            public IntPtr hWnd;
+            public uint   uID;
+            public Guid   guidItem;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct TRAYRECT { public int Left, Top, Right, Bottom; }
+
+        [DllImport("shell32.dll")]
+        private static extern int Shell_NotifyIconGetRect(ref NOTIFYICONIDENTIFIER identifier, out TRAYRECT iconLocation);
+
+        [DllImport("user32.dll", EntryPoint = "SetForegroundWindow")]
+        private static extern bool SetForegroundWindowForTray(IntPtr hWnd);
+
+        /// <summary>
+        /// Zeigt das Tray-Menü am Symbol. Fenster und ID des NotifyIcon hält WinForms privat
+        /// (_window/_id, in älteren Versionen window/id), deshalb per Reflection. Liefert false,
+        /// wenn etwas davon fehlt oder das Rechteck unbrauchbar ist – dann gilt der Rückfall.
+        /// </summary>
+        private bool TryShowTrayMenuAtIcon()
+        {
+            if (trayIcon == null || trayMenu == null) return false;
+
+            const System.Reflection.BindingFlags flags =
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var t = typeof(NotifyIcon);
+            var window = (t.GetField("_window", flags) ?? t.GetField("window", flags))?.GetValue(trayIcon) as NativeWindow;
+            var idObj  = (t.GetField("_id", flags) ?? t.GetField("id", flags))?.GetValue(trayIcon);
+            if (window == null || window.Handle == IntPtr.Zero || idObj == null) return false;
+
+            var ident = new NOTIFYICONIDENTIFIER
+            {
+                cbSize = (uint)Marshal.SizeOf<NOTIFYICONIDENTIFIER>(),
+                hWnd   = window.Handle,
+                uID    = Convert.ToUInt32(idObj)
+            };
+            if (Shell_NotifyIconGetRect(ref ident, out var r) != 0) return false;
+
+            var rect = Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom);
+            if (rect.Width <= 0 || rect.Height <= 0) return false;
+
+            // Liegt das Rechteck auf keinem Bildschirm (z. B. falsch skaliert), lieber zurückfallen.
+            var center = new Point(rect.Left + rect.Width / 2, rect.Top + rect.Height / 2);
+            if (!Screen.AllScreens.Any(s => s.Bounds.Contains(center))) return false;
+
+            // Wie beim Rechtsklick: erst in den Vordergrund, sonst schließt das Menü beim
+            // Wegklicken nicht. Dann je nach Lage der Taskleiste vom Symbol weg aufklappen.
+            SetForegroundWindowForTray(window.Handle);
+            var wa = Screen.FromPoint(center).WorkingArea;
+            if (rect.Top >= wa.Bottom)            // Taskleiste unten
+                trayMenu.Show(new Point(center.X, rect.Top), ToolStripDropDownDirection.AboveLeft);
+            else if (rect.Bottom <= wa.Top)       // oben
+                trayMenu.Show(new Point(center.X, rect.Bottom), ToolStripDropDownDirection.BelowLeft);
+            else if (rect.Left >= wa.Right)       // rechts
+                trayMenu.Show(new Point(rect.Left, center.Y), ToolStripDropDownDirection.AboveLeft);
+            else if (rect.Right <= wa.Left)       // links
+                trayMenu.Show(new Point(rect.Right, center.Y), ToolStripDropDownDirection.AboveRight);
+            else                                  // Symbol im Überlauf-Fenster o. Ä.
+                trayMenu.Show(new Point(center.X, rect.Top), ToolStripDropDownDirection.AboveLeft);
+            return true;
         }
 
         private void InitializeTrayIcon()

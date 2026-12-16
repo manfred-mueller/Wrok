@@ -339,7 +339,7 @@ Tipp: In Grok mit Rechtsklick auf ein Bild „Bildadresse kopieren“ wählen un
     <value>Eingabe:</value>
   </data>
   <data name="MacroVariablesHint" xml:space="preserve">
-    <value>Variablen: {input} {date} {time} {day} {username} {clipboard}</value>
+    <value>Variablen: {input} {date} {time} {day} {username} {clipboard} {slot:N}</value>
   </data>
   <data name="ClearBrowsingData" xml:space="preserve">
     <value>Daten löschen</value>
@@ -555,6 +555,9 @@ Makro-Profile
   oder Strg+Umschalt+F1 bis F10 (bei eingeschalteten F-Tasten für Makros).
 - Neues Profil: wechselt zum ersten leeren Profil, fragt gleich nach dem Namen und
   öffnet danach das Makro-Menü zum Befüllen.
+- Mediengruppe: Makros -&gt; [aktives Profil] -&gt; Mediengruppe koppelt das Profil an eine
+  Mediengruppe. Wechselst du zu diesem Profil, wird die Gruppe mit aktiv. Mehrere Profile
+  dürfen dieselbe Gruppe nutzen; ein Gruppenwechsel ändert das Profil nicht.
 - Umbenennen: Makros -&gt; [aktives Profil] -&gt; "Aktives Profil umbenennen".
 - Zurücksetzen: "Aktives Profil zurücksetzen" leert Name und alle zehn Makros. Ein geleertes
   Profil verschwindet aus dem Menü, sobald ein anderes aktiv ist.
@@ -577,6 +580,8 @@ Makro-Variablen
 - {date}: Datum (TT.MM.JJJJ), {time}: Uhrzeit (HH:MM),
   {day}: voller deutscher Wochentagsname (z. B. "Montag"),
   {username}: Windows-Benutzername, {clipboard}: Text aus der Zwischenablage.
+- {slot:3}: zeigt nach dem Senden Slot 3 der aktiven Mediengruppe im Medienfenster und
+  wird selbst nicht mitgesendet. Besteht das Makro nur aus {slot:N}, wird nur der Slot gezeigt.
 
 Medienansicht
 - Bilder und Videos öffnen sich in einem eigenen Fenster, links auf voller Bildschirmhöhe;
@@ -594,7 +599,9 @@ Tasten im Medienfenster
 - Bilder: + / - zoomen, 0 = 100 %, Strg+F einpassen, Ziehen mit links verschiebt.
 - Videos: F11 Pause/Wiedergabe. Strg+Plus/Minus ändert die Geschwindigkeit in 0,25er-Stufen
   (0,25x bis 1,75x), Strg+Rücktaste setzt sie auf 1x zurück.
-- F12: nächster belegter Slot der Gruppe. Strg+1 bis Strg+9, Strg+0: Slot abspielen.
+- F12 / Umschalt+F12: nächster / vorheriger belegter Slot der Gruppe.
+  Strg+1 bis Strg+9, Strg+0: Slot abspielen.
+- Der Fenstertitel zeigt Gruppe und Slot, z. B. "Meine Story · 3: Strand".
 - F11, F12 und die Geschwindigkeitstasten wirken auch im Hauptfenster, solange das
   Medienfenster offen ist. Solange sind dort die Browser-Tastenkürzel aus.
 
@@ -613,17 +620,19 @@ Mediengruppen
 - Neue Gruppe: wechselt zur ersten leeren Gruppe, fragt gleich nach dem Namen und öffnet
   danach das Medien-Menü zum Befüllen.
 - Abspielen: Linksklick auf einen Slot oder Strg+1 bis Strg+9, Strg+0 für Slot 10.
-  Bearbeiten: Rechtsklick auf einen Slot; eine leere Adresse leert den Slot.
-- F12 zeigt den nächsten belegten Slot der Gruppe, aus der das gezeigte Medium stammt, nach
-  Slot 10 wieder ab Slot 1, Bilder eingeschlossen. Kommt das Medium nicht aus einem Slot,
-  beginnt F12 beim ersten belegten Slot der aktiven Gruppe.
+  Rechtsklick auf einen Slot: Bearbeiten, Nach oben, Nach unten, Leeren.
+- F12 zeigt den nächsten, Umschalt+F12 den vorherigen belegten Slot der Gruppe, aus der das
+  gezeigte Medium stammt – ringsum, Bilder eingeschlossen. Kommt das Medium nicht aus einem
+  Slot, beginnt F12 beim ersten (Umschalt+F12 beim letzten) belegten Slot der aktiven Gruppe.
 - Lokale Dateien liegen im Ordner der Gruppe im Medienordner (%LOCALAPPDATA%\Wrok\media).
   Liegt eine Datei woanders, bietet Wrok an, sie dorthin zu kopieren. Beim Umbenennen der
   Gruppe zieht der Ordner mit um.
 - "Links als Dateien sichern" lädt ausgewählte Bild- und Videolinks der aktiven Gruppe über
   die Grok-Anmeldung herunter und legt sie im Gruppenordner ab. Haltepunkte bleiben erhalten.
-- "Gruppe importieren/exportieren" sichert die aktive Gruppe samt Dateien als ZIP und spielt
-  sie zurück. Exportdateien bis Wrok 1.9 (.json) lassen sich weiterhin importieren.
+- "Gruppe importieren/exportieren": "Gruppe exportieren" sichert die aktive Gruppe samt
+  Dateien als ZIP, "Alle Gruppen exportieren" alle fünf in einer Datei. "Importieren" erkennt
+  selbst, was die Datei enthält, und ersetzt die aktive Gruppe bzw. alle Gruppen.
+  Exportdateien bis Wrok 1.9 (.json) lassen sich weiterhin importieren.
 
 Medienschutz
 - Werkzeuge -&gt; Medienordner öffnen / Medien exportieren (unverschlüsselte Kopie, z. B. zur
@@ -820,7 +829,7 @@ Unterstützt: Bilder (JPG, PNG, BMP, GIF, TIFF, ICO) und Videos (MP4, M4V, WebM,
     <value>(leer)</value>
   </data>
   <data name="VideoSlotTooltip" xml:space="preserve">
-    <value>Strg+{0}: abspielen · F12: nächster Slot · Rechtsklick: bearbeiten</value>
+    <value>Strg+{0}: abspielen · F12 / Umschalt+F12: nächster / vorheriger Slot · Rechtsklick: Menü</value>
   </data>
   <data name="VideoSlotEditTitle" xml:space="preserve">
     <value>Medien-Slot {0}</value>
@@ -829,10 +838,10 @@ Unterstützt: Bilder (JPG, PNG, BMP, GIF, TIFF, ICO) und Videos (MP4, M4V, WebM,
     <value>Gruppe exportieren (ZIP)…</value>
   </data>
   <data name="VideosImport" xml:space="preserve">
-    <value>Gruppe importieren…</value>
+    <value>Importieren…</value>
   </data>
   <data name="VideosFileFilter" xml:space="preserve">
-    <value>Mediengruppe (*.zip)|*.zip|Medien-Slots bis Wrok 1.9 (*.json)|*.json|Alle Dateien (*.*)|*.*</value>
+    <value>Mediengruppen (*.zip)|*.zip|Medien-Slots bis Wrok 1.9 (*.json)|*.json|Alle Dateien (*.*)|*.*</value>
   </data>
   <data name="VideosExportFailed" xml:space="preserve">
     <value>Die Gruppe konnte nicht exportiert werden.</value>
@@ -972,13 +981,13 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
     <value>Mediengruppe (*.zip)|*.zip</value>
   </data>
   <data name="MediaGroupExportDone" xml:space="preserve">
-    <value>Die Gruppe wurde exportiert ({0} Dateien).</value>
+    <value>Export abgeschlossen ({0} Dateien).</value>
   </data>
   <data name="MediaGroupExportPartial" xml:space="preserve">
-    <value>Die Gruppe wurde exportiert ({0} Dateien). {1} Dateien fehlten oder konnten nicht gelesen werden; Details stehen im Log.</value>
+    <value>Export abgeschlossen ({0} Dateien). {1} Dateien fehlten oder konnten nicht gelesen werden; Details stehen im Log.</value>
   </data>
   <data name="MediaGroupImportDone" xml:space="preserve">
-    <value>Die Gruppe wurde importiert ({0} Dateien).</value>
+    <value>Import abgeschlossen ({0} Dateien).</value>
   </data>
   <data name="MediaLinksSaveMenuItem" xml:space="preserve">
     <value>Links als Dateien sichern…</value>
@@ -1014,5 +1023,29 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
   </data>
   <data name="AboutSubtitle" xml:space="preserve">
     <value>Rollenspielclient für Grok</value>
+  </data>
+  <data name="MacroProfileMediaGroup" xml:space="preserve">
+    <value>Mediengruppe</value>
+  </data>
+  <data name="MacroProfileMediaGroupNone" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="MediaAllGroupsExport" xml:space="preserve">
+    <value>Alle Gruppen exportieren (ZIP)…</value>
+  </data>
+  <data name="MediaAllGroupsImportConfirm" xml:space="preserve">
+    <value>Die Datei ist eine Sicherung aller Gruppen. Alle fünf Mediengruppen werden ersetzt. Fortfahren?</value>
+  </data>
+  <data name="VideoSlotEdit" xml:space="preserve">
+    <value>Bearbeiten…</value>
+  </data>
+  <data name="VideoSlotMoveUp" xml:space="preserve">
+    <value>Nach oben</value>
+  </data>
+  <data name="VideoSlotMoveDown" xml:space="preserve">
+    <value>Nach unten</value>
+  </data>
+  <data name="VideoSlotClear" xml:space="preserve">
+    <value>Leeren</value>
   </data>
 </root>

@@ -20,10 +20,10 @@ winget install --id NASS.Wrok
 Er arbeitet komplett ohne API-Zugriff und bietet folgende Funktionen:
 
 * Bis zu zehn frei belegbare Makros je Profil, erreichbar über **F1** bis **F10** (im Tray-Menü einschaltbar)
-* Makro-Variablen: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`
+* Makro-Variablen: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`
 * Boss-Taste **Strg + Leertaste** (sofortiges Minimieren/Wiederherstellen)
 * Panikschalter **Strg + Umschalt + Leertaste** beendet Wrok sofort, ohne Nachfrage
-* Medien-Menü mit fünf Mediengruppen zu je zehn Slots, abrufbar per **Strg+1** bis **Strg+9** und **Strg+0**, **F12** schaltet zum nächsten Slot
+* Medien-Menü mit fünf Mediengruppen zu je zehn Slots, abrufbar per **Strg+1** bis **Strg+9** und **Strg+0**, **F12** / **Umschalt+F12** schalten zum nächsten / vorherigen Slot
 * Medienansicht für Bilder und Videos, links auf voller Bildschirmhöhe – Videos im Endlos-Loop
 * Automatische Fensterminimierung nach einstellbarem Inaktivitäts-Zeitraum
 * Speichern von Fenstergröße, -position und Maximierungsstatus
@@ -53,6 +53,8 @@ Alle in dieser Software verwendeten Markennamen und Bezeichnungen sind eingetrag
 
 Zehn benennbare Sätze zu je zehn Makros, etwa für verschiedene Figuren oder Szenarien. Bei eingeschalteten F-Tasten für Makros wechseln `Strg+Umschalt+F1` bis `Strg+Umschalt+F10` direkt zu Profil 1 bis 10. Das „aktive“ Profil ist das, das im Tray-Menü gerade ausgewählt ist. Im Menü erscheinen nur benutzte Profile; *Neues Profil* wechselt zum ersten leeren, fragt gleich nach dem Namen und öffnet danach das Makro-Menü.
 
+**Mediengruppe koppeln:** *Makros → \[aktives Profil] → Mediengruppe* ordnet dem Profil eine Mediengruppe zu. Wechselst du zu diesem Profil (per Menü oder `Strg+Umschalt+F`-Taste), wird die Gruppe mit aktiv. Mehrere Profile dürfen dieselbe Gruppe nutzen; ein Gruppenwechsel ändert das Profil nicht.
+
 Der erste Eintrag im Makro-Menü trägt den Namen des aktiven Profils und klappt zu den übrigen auf.
 
 * **Wechseln:** *Makros → \[aktives Profil]* → Linksklick auf ein anderes Profil
@@ -80,6 +82,7 @@ Makrotext darf folgende Platzhalter enthalten, die unmittelbar vor dem Senden au
 |`{day}`|Voller Wochentagsname, deutsch (z. B. „Montag")|
 |`{username}`|Windows-Benutzername|
 |`{clipboard}`|Aktueller Text aus der Zwischenablage|
+|`{slot:N}`|Nichts – nach dem Senden zeigt das Medienfenster Slot N (1–10) der aktiven Mediengruppe. Besteht das Makro nur daraus, wird nur der Slot gezeigt.|
 
 Der Eingabedialog ist mehrzeilig und in der Größe veränderbar: `Enter` erzeugt einen Zeilenumbruch, **`Strg+Enter` sendet**, `Esc` bricht ab.
 
@@ -104,7 +107,7 @@ Tastenkürzel im Medienfenster:
 |`0`|100 % (Bilder)|
 |`Strg+F`|Einpassen (Bilder)|
 |`F11`|Pause / Wiedergabe (Videos)|
-|`F12`|Nächster belegter Slot der Gruppe (auch im Hauptfenster)|
+|`F12` / `Umschalt+F12`|Nächster / vorheriger belegter Slot der Gruppe (auch im Hauptfenster)|
 |`Strg+Plus` / `Strg+Minus`|Geschwindigkeit in 0,25er-Stufen, 0,25× bis 1,75× (Videos, auch im Hauptfenster)|
 |`Strg+Rücktaste`|Geschwindigkeit 1× (Videos, auch im Hauptfenster)|
 |`Strg+P`|Anheften (immer im Vordergrund)|
@@ -118,11 +121,11 @@ Es gibt fünf Mediengruppen, etwa für verschiedene Geschichten oder Figuren. Je
 Der erste Eintrag im Medien-Menü trägt den Namen der aktiven Gruppe und klappt zu den übrigen auf – wie bei den Makro-Profilen. Leere Gruppen sind ausgeblendet; *Neue Gruppe* wechselt zur ersten freien, fragt gleich nach dem Namen und öffnet danach das Medien-Menü mit der neuen Gruppe. Umgeschaltet wird nur über das Tray-Menü.
 
 * **Abspielen:** Linksklick auf einen Slot im Menü *Medien* oder `Strg+1` bis `Strg+9` (Slot 1–9) bzw. `Strg+0` (Slot 10) der aktiven Gruppe. Das gilt auch aus dem Medienfenster heraus.
-* **Weiterschalten:** `F12` zeigt den nächsten belegten Slot – in der Gruppe, aus der das gerade gezeigte Medium stammt, nach Slot 10 wieder ab Slot 1, Bilder eingeschlossen. Ist etwas anderes offen (z. B. über `Strg+Ö`), beginnt `F12` beim ersten belegten Slot der aktiven Gruppe. Ohne Medienfenster passiert nichts.
-* **Bearbeiten:** Rechtsklick auf einen Slot. Eine leere Adresse leert den Slot.
+* **Weiterschalten:** `F12` zeigt den nächsten, `Umschalt+F12` den vorherigen belegten Slot – in der Gruppe, aus der das gerade gezeigte Medium stammt, ringsum (nach Slot 10 wieder Slot 1), Bilder eingeschlossen. Ist etwas anderes offen (z. B. über `Strg+Ö`), beginnt `F12` beim ersten, `Umschalt+F12` beim letzten belegten Slot der aktiven Gruppe. Ohne Medienfenster passiert nichts. Der Fenstertitel zeigt Gruppe und Slot, z. B. „Meine Story · 3: Strand“.
+* **Rechtsklick auf einen Slot:** kleines Menü mit *Bearbeiten…*, *Nach oben*, *Nach unten* und *Leeren*. Danach öffnet sich das Medien-Menü wieder, nach *Bearbeiten…* auch bei Abbrechen. Die Datei eines geleerten Slots bleibt liegen, bis *Werkzeuge → Medien aufräumen…* sie entfernt.
 * **Umbenennen:** *Medien → \[aktive Gruppe] → Aktive Gruppe umbenennen*. Der Gruppenordner zieht mit um.
 * **Links als Dateien sichern:** *Medien → Links als Dateien sichern…* listet die Slots der aktiven Gruppe, die auf Links zeigen. Die ausgewählten werden über die Grok-Anmeldung heruntergeladen und im Gruppenordner abgelegt; der Slot zeigt danach auf die Datei, Haltepunkte bleiben erhalten. Das klappt nur bei direkten Bild- oder Videolinks.
-* **Import/Export:** *Medien → Gruppe importieren/exportieren*. Der Export schreibt die aktive Gruppe als ZIP (höchste Kompression) mit Namen, Slots und allen lokalen Dateien – eine Gruppe lässt sich so als eine Datei sichern und wiederherstellen. Der Import ersetzt die Slots der aktiven Gruppe und legt die Dateien in ihrem Ordner ab. Exportdateien bis Wrok 1.9 (`.json`, ohne Dateien) lassen sich weiterhin importieren.
+* **Import/Export:** *Medien → Gruppe importieren/exportieren*. *Gruppe exportieren* schreibt die aktive Gruppe als ZIP (höchste Kompression) mit Namen, Slots und allen lokalen Dateien, *Alle Gruppen exportieren* alle fünf in eine Datei – ideal als Datensicherung. *Importieren* erkennt selbst, was die Datei enthält: Eine Gruppe ersetzt die aktive Gruppe, eine Gesamtsicherung alle Gruppen; die Dateien landen jeweils im Gruppenordner. Exportdateien bis Wrok 1.9 (`.json`, ohne Dateien) lassen sich weiterhin importieren.
 
 ### Medienschutz
 
@@ -130,7 +133,7 @@ Bilder und Videos liegen gemeinsam in `%LOCALAPPDATA%\\Wrok\\media`. *Werkzeuge 
 
 Unter *Einstellungen → Medienschutz*:
 
-* **Medienordner sperren, solange Wrok minimiert ist** (Standard: an) — Schutz gegen Neugierige. Solange Wrok minimiert ist oder nicht läuft, lässt sich der Ordner im Explorer nicht öffnen. Das ist keine Verschlüsselung.
+* **Medienordner sperren, solange Wrok minimiert ist** (Standard: an) — Schutz gegen Neugierige. Solange Wrok minimiert ist oder nicht läuft, lässt sich der Ordner im Explorer nicht öffnen. Das ist keine Verschlüsselung. Beim Deinstallieren hebt Wrok die Sperre auf. Wurde bei der Windows-Abfrage (UAC) ein *anderes* Administratorkonto eingegeben oder hat ein weiterer Windows-Benutzer Wrok genutzt, bleibt dessen Ordner gesperrt; dann hilft `icacls "%LOCALAPPDATA%\Wrok\media" /remove:d "%USERNAME%"` in einer Eingabeaufforderung des betroffenen Benutzers.
 * **Medienordner verschlüsseln (EFS)** — Windows-Dateiverschlüsselung, an das Windows-Konto gebunden. Schützt gegen andere Konten und ausgebaute Festplatten, nicht aber gegen jemanden an der entsperrten Sitzung. Nicht verfügbar unter Windows Home.
 * **Browserdaten verschlüsseln (EFS)** — verschlüsselt den Browser-Zwischenspeicher, in dem Grok-Medien landen. Wirkt ab dem nächsten Start.
 * **EFS-Schlüssel sichern…** — startet den Windows-Assistenten. Ohne Sicherung sind verschlüsselte Dateien z. B. nach einer Windows-Neuinstallation verloren.
@@ -182,9 +185,9 @@ Wrok sieht beim Start (höchstens einmal täglich) nach, ob auf GitHub eine neue
 It works entirely without API access and offers the following features:
 
 * Up to ten freely assignable macros per profile, reachable via **F1** to **F10** (can be switched on in the tray menu)
-* Media menu with five media groups of ten slots each, playable via **Ctrl+1** to **Ctrl+9** and **Ctrl+0**, **F12** moves on to the next slot
+* Media menu with five media groups of ten slots each, playable via **Ctrl+1** to **Ctrl+9** and **Ctrl+0**, **F12** / **Shift+F12** move to the next / previous slot
 * Video stop points: add a list such as `[5, 35, 1:41]` after the video address; playback pauses at each time, **F11** continues to the next one
-* Macro variables: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`
+* Macro variables: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`
 * Boss key **Ctrl + Spacebar** (instant minimize/restore)
 * Panic switch **Ctrl + Shift + Spacebar** quits Wrok immediately, without a prompt
 * Media viewer for images and videos, left-aligned at full screen height – videos loop endlessly
@@ -218,6 +221,8 @@ All brand names and designations used in this software are registered trademarks
 
 Ten named sets of ten macros each, for different characters or scenarios. With F-keys for macros switched on, `Ctrl+Shift+F1` to `Ctrl+Shift+F10` switch directly to profile 1 to 10. The "active" profile is the one currently selected in the tray menu. The menu only lists used profiles; *Neues Profil* switches to the first empty one, asks for its name right away and then opens the macro menu.
 
+**Link a media group:** *Makros → \[active profile] → Mediengruppe* assigns a media group to the profile. Switching to this profile (via the menu or a `Ctrl+Shift+F` key) makes that group active too. Several profiles may share a group; switching the group does not change the profile.
+
 The first entry of the macro menu carries the active profile's name and expands to the others.
 
 * **Switch:** *Makros → \[active profile]* → left-click another profile.
@@ -248,6 +253,7 @@ The input dialog is multi-line and resizable: `Enter` inserts a line break, **`C
 | `{day}` | Full weekday name, in German (e.g. "Montag"), regardless of UI language |
 | `{username}` | Windows user name |
 | `{clipboard}` | Current clipboard text |
+| `{slot:N}` | Nothing – after sending, the media window shows slot N (1–10) of the active media group. If the macro consists only of it, only the slot is shown. |
 
 Example: `Hallo Schlingeline, es ist jetzt {time} und {input: Text}`
 
@@ -269,7 +275,7 @@ Keyboard shortcuts inside the viewer:
 |`0`|100 % (images)|
 |`Ctrl+F`|Fit to window (images)|
 |`F11`|Pause / play (videos)|
-|`F12`|Next filled slot of the group (also in the main window)|
+|`F12` / `Shift+F12`|Next / previous filled slot of the group (also in the main window)|
 |`Ctrl+Plus` / `Ctrl+Minus`|Speed in steps of 0.25, 0.25× to 1.75× (videos, also in the main window)|
 |`Ctrl+Backspace`|Speed 1× (videos, also in the main window)|
 |`Ctrl+P`|Pin (always on top)|
@@ -283,11 +289,11 @@ There are five media groups, e.g. for different stories or characters. Each grou
 The first entry of the media menu shows the name of the active group and expands to the others – just like the macro profiles. Empty groups are hidden; *Neue Gruppe* switches to the first free one, asks for its name right away and then opens the media menu with the new group. Groups are switched in the tray menu only.
 
 * **Play:** Left-click a slot in the *Media* menu or press `Ctrl+1` to `Ctrl+9` (slots 1–9) or `Ctrl+0` (slot 10) of the active group. This also works from the media window.
-* **Next:** `F12` shows the next filled slot – in the group the current medium comes from, starting over at slot 1 after slot 10, images included. If something else is open (e.g. via `Ctrl+Ö`), `F12` starts with the first filled slot of the active group. Without a media window nothing happens.
-* **Edit:** Right-click a slot. An empty address clears the slot.
+* **Next/previous:** `F12` shows the next, `Shift+F12` the previous filled slot – in the group the current medium comes from, wrapping around, images included. If something else is open (e.g. via `Ctrl+Ö`), `F12` starts with the first, `Shift+F12` with the last filled slot of the active group. Without a media window nothing happens. The window title shows group and slot, e.g. "My story · 3: Beach".
+* **Right-click a slot:** small menu with *Edit…*, *Move up*, *Move down* and *Clear*. Afterwards the media menu opens again, after *Edit…* even when cancelled. The file of a cleared slot stays until *Werkzeuge → Medien aufräumen…* removes it.
 * **Rename:** *Medien → \[active group] → Aktive Gruppe umbenennen*. The group folder is renamed along with it.
 * **Save links as files:** *Medien → Links als Dateien sichern…* lists the slots of the active group that point to links. The selected ones are downloaded through your Grok sign-in and stored in the group folder; the slot then points to the file, stop points are kept. This only works for direct image or video links.
-* **Import/Export:** *Medien → Gruppe importieren/exportieren*. Export writes the active group as a ZIP (maximum compression) with its name, slots and all local files – a group can be backed up and restored as a single file. Import replaces the slots of the active group and puts the files into its folder. Export files up to Wrok 1.9 (`.json`, without files) can still be imported.
+* **Import/Export:** *Medien → Gruppe importieren/exportieren*. *Export group* writes the active group as a ZIP (maximum compression) with its name, slots and all local files, *Export all groups* all five into one file – ideal as a backup. *Import* detects what the file contains: a single group replaces the active group, a full backup replaces all groups; the files go into the group folders. Export files up to Wrok 1.9 (`.json`, without files) can still be imported.
 
 ### Media protection
 
@@ -295,7 +301,7 @@ Images and videos are kept together in `%LOCALAPPDATA%\\Wrok\\media`. *Werkzeuge
 
 Under *Einstellungen → Medienschutz*:
 
-* **Lock media folder while Wrok is minimized** (default: on) — protection against curious eyes. While Wrok is minimized or not running, the folder cannot be opened in Explorer. This is not encryption.
+* **Lock media folder while Wrok is minimized** (default: on) — protection against curious eyes. While Wrok is minimized or not running, the folder cannot be opened in Explorer. This is not encryption. Uninstalling Wrok removes the lock. If a *different* administrator account was entered at the Windows prompt (UAC), or another Windows user used Wrok, that folder stays locked; run `icacls "%LOCALAPPDATA%\Wrok\media" /remove:d "%USERNAME%"` in a command prompt of the affected user.
 * **Encrypt media folder (EFS)** — Windows file encryption, tied to your Windows account. Protects against other accounts and removed drives, but not against someone at your unlocked session. Not available on Windows Home.
 * **Encrypt browser data (EFS)** — encrypts the browser cache where Grok media ends up. Takes effect on the next start.
 * **Back up EFS key…** — starts the Windows wizard. Without a backup, encrypted files are lost e.g. after reinstalling Windows.

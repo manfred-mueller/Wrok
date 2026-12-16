@@ -2,7 +2,7 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "Wrok"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "2.1.0"
 #define MyAppExeName MyAppName + ".exe"
 #define MyAppPublisher "NASS e.K."
 #define MyAppURL "https://www.nass-ek.de"
@@ -43,6 +43,12 @@ DisableProgramGroupPage=yes
 ; Explizit: Installation fuer alle Benutzer nach Program Files.
 ; Muss zu "Scope: machine" im WinGet-Manifest passen.
 PrivilegesRequired=admin
+; Einziger Zugriff auf Benutzerordner: [UninstallRun] hebt die Sperre des Medienordners
+; auf ({localappdata}, {username}). Das trifft den Benutzer, der deinstalliert – bei UAC
+; mit eigenem Admin-Konto und bei WinGet genau den richtigen. Nur wenn bei UAC ein ANDERES
+; Admin-Konto eingegeben wird, laeuft icacls ins Leere (harmlos; Abhilfe steht im README).
+; Deshalb die Inno-Warnung "UsedUserAreasWarning" hier bewusst abgeschaltet.
+UsedUserAreasWarning=no
 ; Interaktiv: eine laufende Instanz wird ueber [Code] (CloseRunningWrokIfNeeded)
 ; nach Rueckfrage aktiv beendet - siehe dort, ersetzt die fruehere AppMutex-Direktive,
 ; die nur passiv gewartet, aber nichts geschlossen hat.

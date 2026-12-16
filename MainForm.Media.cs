@@ -105,6 +105,7 @@ namespace Wrok
         internal void ShowImageViewer(Bitmap bmp, string sourceUrl)
         {
             _currentSlot = null;   // nicht aus einem Slot (F12 beginnt dann bei Slot 1)
+            (_mediaViewer as VideoViewerForm)?.SetSourceLabel(null);
             try
             {
                 string path = SaveViewImage(bmp);
@@ -131,6 +132,7 @@ namespace Wrok
             _currentSlot = null;   // PlayVideoSlot setzt ihn danach wieder
 
             var viewer = EnsureMediaViewer();
+            viewer.SetSourceLabel(null);   // PlayVideoSlot setzt Gruppe und Slot danach
 
             // Ein Bild (z. B. aus einem Video-Slot) wird im selben Fenster als Bild gezeigt.
             // Die Größe kennt das Fenster erst nach dem Laden. Haltepunkte-Anhang abtrennen,
@@ -188,8 +190,8 @@ namespace Wrok
             viewer.VideoSlotRequested += slot =>
                 BeginInvoke((System.Windows.Forms.MethodInvoker)(() => PlayVideoSlot(slot - 1)));
 
-            viewer.NextMediaRequested += () =>
-                BeginInvoke((System.Windows.Forms.MethodInvoker)PlayNextMedia);
+            viewer.MediaStepRequested += direction =>
+                BeginInvoke((System.Windows.Forms.MethodInvoker)(() => PlayNextMedia(direction)));
 
             viewer.VideoSizeKnown += size =>
             {
