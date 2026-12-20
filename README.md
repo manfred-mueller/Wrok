@@ -20,7 +20,7 @@ winget install --id NASS.Wrok
 Er arbeitet komplett ohne API-Zugriff und bietet folgende Funktionen:
 
 * Bis zu zehn frei belegbare Makros je Profil, erreichbar über **F1** bis **F10** (im Tray-Menü einschaltbar)
-* Makro-Variablen: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`
+* Makro-Variablen: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`, `{slot:G/N}`
 * Boss-Taste **Strg + Leertaste** (sofortiges Minimieren/Wiederherstellen)
 * Panikschalter **Strg + Umschalt + Leertaste** beendet Wrok sofort, ohne Nachfrage
 * Medien-Menü mit fünf Mediengruppen zu je zehn Slots, abrufbar per **Strg+1** bis **Strg+9** und **Strg+0**, **F12** / **Umschalt+F12** schalten zum nächsten / vorherigen Slot
@@ -83,6 +83,7 @@ Makrotext darf folgende Platzhalter enthalten, die unmittelbar vor dem Senden au
 |`{username}`|Windows-Benutzername|
 |`{clipboard}`|Aktueller Text aus der Zwischenablage|
 |`{slot:N}`|Nichts – nach dem Senden zeigt das Medienfenster Slot N (1–10) der aktiven Mediengruppe. Besteht das Makro nur daraus, wird nur der Slot gezeigt.|
+|`{slot:G/N}`|Wie `{slot:N}`, aber Slot N aus Gruppe G (1–5), z. B. `{slot:2/3}`. So kann das Makro einer Figur Medien aus einer anderen Gruppe zeigen. Die aktive Gruppe bleibt; `F12` blättert danach in Gruppe G.|
 
 Der Eingabedialog ist mehrzeilig und in der Größe veränderbar: `Enter` erzeugt einen Zeilenumbruch, **`Strg+Enter` sendet**, `Esc` bricht ab.
 
@@ -188,7 +189,7 @@ It works entirely without API access and offers the following features:
 * Up to ten freely assignable macros per profile, reachable via **F1** to **F10** (can be switched on in the tray menu)
 * Media menu with five media groups of ten slots each, playable via **Ctrl+1** to **Ctrl+9** and **Ctrl+0**, **F12** / **Shift+F12** move to the next / previous slot
 * Video stop points: add a list such as `[5, 35, 1:41]` after the video address; playback pauses at each time, **F11** continues to the next one
-* Macro variables: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`
+* Macro variables: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`, `{slot:G/N}`
 * Boss key **Ctrl + Spacebar** (instant minimize/restore)
 * Panic switch **Ctrl + Shift + Spacebar** quits Wrok immediately, without a prompt
 * Media viewer for images, videos and audio, left-aligned at full screen height – videos loop endlessly
@@ -255,6 +256,7 @@ The input dialog is multi-line and resizable: `Enter` inserts a line break, **`C
 | `{username}` | Windows user name |
 | `{clipboard}` | Current clipboard text |
 | `{slot:N}` | Nothing – after sending, the media window shows slot N (1–10) of the active media group. If the macro consists only of it, only the slot is shown. |
+| `{slot:G/N}` | Like `{slot:N}`, but slot N of group G (1–5), e.g. `{slot:2/3}`. A character's macro can thus show media from another group. The active group stays; `F12` then pages through group G. |
 
 Example: `Hallo Schlingeline, es ist jetzt {time} und {input: Text}`
 

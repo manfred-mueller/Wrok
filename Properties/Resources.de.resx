@@ -339,7 +339,7 @@ Tipp: In Grok mit Rechtsklick auf ein Bild „Bildadresse kopieren“ wählen un
     <value>Eingabe:</value>
   </data>
   <data name="MacroVariablesHint" xml:space="preserve">
-    <value>Variablen: {input} {date} {time} {day} {username} {clipboard} {slot:N}</value>
+    <value>Variablen: {input} {date} {time} {day} {username} {clipboard} {slot:N} {slot:G/N}</value>
   </data>
   <data name="ClearBrowsingData" xml:space="preserve">
     <value>Daten löschen</value>
@@ -582,6 +582,10 @@ Makro-Variablen
   {username}: Windows-Benutzername, {clipboard}: Text aus der Zwischenablage.
 - {slot:3}: zeigt nach dem Senden Slot 3 der aktiven Mediengruppe im Medienfenster und
   wird selbst nicht mitgesendet. Besteht das Makro nur aus {slot:N}, wird nur der Slot gezeigt.
+- {slot:2/3}: dasselbe für Slot 3 aus Gruppe 2 – so kann das Makro einer Figur Medien aus
+  einer anderen Gruppe zeigen. Die aktive Gruppe bleibt; F12 blättert danach in Gruppe 2.
+- Mitten im Satz bleibt kein doppeltes Leerzeichen zurück; eine Zeile nur mit dem
+  Platzhalter fällt ganz weg.
 
 Medienansicht
 - Bilder, Videos und Audio öffnen sich in einem eigenen Fenster, links auf voller Bildschirmhöhe;

@@ -541,28 +541,58 @@ namespace Wrok
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase |
                 System.Text.RegularExpressions.RegexOptions.Compiled);
 
-        // {slot:3} – zeigt beim Senden Slot 3 der aktiven Mediengruppe (1 bis 10).
+        // {slot:3} – zeigt beim Senden Slot 3 der aktiven Mediengruppe (1 bis 10);
+        // {slot:2/3} – Slot 3 aus Gruppe 2 (1 bis 5), ohne die aktive Gruppe zu wechseln.
+        // Gruppe 1 = optionale Gruppe, Gruppe 2 = Slot.
         private static readonly System.Text.RegularExpressions.Regex SlotTokenRegex =
-            new(@"\{slot:\s*(\d{1,2})\s*\}",
+            new(@"\{slot:\s*(?:(\d)\s*/\s*)?(\d{1,2})\s*\}",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase |
+                System.Text.RegularExpressions.RegexOptions.Compiled);
+
+        // Zum Entfernen werden die Platzhalter erst durch eine Marke (\u0001) ersetzt:
+        // Zeilen, die nur daraus bestehen, fallen ganz weg; sonst bleibt höchstens ein
+        // Leerzeichen – das nach dem Platzhalter, damit „Tür{slot:3} und" → „Tür und",
+        // „die Tür {slot:3} und" → „die Tür und" und „Ende {slot:3}." → „Ende.".
+        private const string SlotMark = "\u0001";
+        private static readonly System.Text.RegularExpressions.Regex SlotOnlyLineRegex =
+            new(@"(?m)^[ \u0001]*\u0001[ \u0001]*(\r?\n|$)",
+                System.Text.RegularExpressions.RegexOptions.Compiled);
+        private static readonly System.Text.RegularExpressions.Regex SlotGapRegex =
+            new(@" *\u0001[ \u0001]*",
                 System.Text.RegularExpressions.RegexOptions.Compiled);
 
         /// <summary>
         /// Löst Variablen und {input}-Platzhalter auf und sendet den Text ins WebView.
         /// Bricht ab (sendet nichts), wenn der Nutzer eine {input}-Abfrage abbricht.
-        /// {slot:N} wird aus dem Text entfernt; nach dem Senden zeigt das Medienfenster
-        /// Slot N der aktiven Mediengruppe (bei mehreren Angaben der erste). Bleibt
-        /// außer {slot:N} kein Text übrig, wird nur der Slot gezeigt.
+        /// {slot:N} und {slot:G/N} werden aus dem Text entfernt; nach dem Senden zeigt das
+        /// Medienfenster Slot N der aktiven Mediengruppe bzw. der Gruppe G (bei mehreren
+        /// Angaben die erste). Die aktive Gruppe bleibt dabei unverändert. Ungültige
+        /// Nummern werden ignoriert. Bleibt außer dem Platzhalter kein Text übrig, wird
+        /// nur der Slot gezeigt.
         /// </summary>
         private async Task SendMacroTextAsync(string rawText, bool pressEnter)
         {
             if (_webViewManager == null || string.IsNullOrWhiteSpace(rawText)) return;
 
-            int slot = -1;
+            int slot = -1, slotGroup = -1;   // slotGroup -1 = aktive Gruppe
             var slotMatch = SlotTokenRegex.Match(rawText);
-            if (slotMatch.Success && int.TryParse(slotMatch.Groups[1].Value, out int n) && n >= 1 && n <= VideoSlotStore.SlotCount)
+            if (slotMatch.Success && int.TryParse(slotMatch.Groups[2].Value, out int n) && n >= 1 && n <= VideoSlotStore.SlotCount)
+            {
                 slot = n - 1;
-            rawText = SlotTokenRegex.Replace(rawText, string.Empty);
+                if (slotMatch.Groups[1].Success)
+                {
+                    if (int.TryParse(slotMatch.Groups[1].Value, out int g) && g >= 1 && g <= VideoSlotStore.GroupCount)
+                        slotGroup = g - 1;
+                    else
+                        slot = -1;   // ungültige Gruppe: nichts zeigen
+                }
+            }
+            if (slotMatch.Success)
+            {
+                rawText = SlotTokenRegex.Replace(rawText, SlotMark);
+                rawText = SlotOnlyLineRegex.Replace(rawText, string.Empty);
+                rawText = SlotGapRegex.Replace(rawText, m => m.Value.EndsWith(' ') ? " " : string.Empty);
+            }
 
             string text = MacroManager.ExpandVariables(rawText);
             if (!TryResolveInputs(ref text)) return; // Nutzer hat abgebrochen
@@ -573,7 +603,11 @@ namespace Wrok
             else if (!string.IsNullOrWhiteSpace(text))
                 await _webViewManager.SendTextAsync(text.Trim(), pressEnter);
 
-            if (slot >= 0) PlayVideoSlot(slot);
+            if (slot >= 0)
+            {
+                if (slotGroup >= 0) PlayVideoSlot(slotGroup, slot);
+                else PlayVideoSlot(slot);
+            }
         }
 
         /// <summary>

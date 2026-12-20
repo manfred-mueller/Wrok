@@ -339,7 +339,7 @@ Tip: right-click an image in Grok, choose “Copy image address”, then press C
     <value>Input:</value>
   </data>
   <data name="MacroVariablesHint" xml:space="preserve">
-    <value>Variables: {input} {date} {time} {day} {username} {clipboard} {slot:N}</value>
+    <value>Variables: {input} {date} {time} {day} {username} {clipboard} {slot:N} {slot:G/N}</value>
   </data>
   <data name="ClearBrowsingData" xml:space="preserve">
     <value>Delete data</value>
@@ -579,6 +579,10 @@ Macro variables
   {username}: Windows user name, {clipboard}: text from the clipboard.
 - {slot:3}: after sending, shows slot 3 of the active media group in the media window and is
   not sent itself. If the macro consists only of {slot:N}, only the slot is shown.
+- {slot:2/3}: the same for slot 3 of group 2 – so a character's macro can show media from
+  another group. The active group stays; F12 then pages through group 2.
+- In the middle of a sentence no double space is left behind; a line containing only the
+  placeholder is removed entirely.
 
 Media viewer
 - Images, videos and audio open in their own window, on the left at full screen height; Wrok fills
