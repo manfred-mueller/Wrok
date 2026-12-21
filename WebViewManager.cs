@@ -29,7 +29,7 @@ namespace Wrok
 
         // Versionsnummer des JS-Helpers – erhöhen, sobald __wrokSend oder
         // __wrokEnsureFocus geändert wird.
-        private const int WrokHelperVersion = 17;
+        private const int WrokHelperVersion = 18;
 
         // ------------------------------------------------------------------
         // Felder
@@ -117,6 +117,30 @@ namespace Wrok
                 Log(ex, "InitializeAsync: CoreWebView2-Umgebung konnte nicht erstellt werden");
             }
         }
+
+        /// <summary>
+        /// Richtet eine weitere Ansicht (Tab 2) in der bereits bestehenden Umgebung
+        /// des Hauptfensters ein – gleicher Benutzerordner, gleiche Anmeldung, gleiche
+        /// Einstellungen und derselbe JS-Helper (Makros, F-Tasten, Medien-Tasten).
+        /// </summary>
+        public async Task InitializeWithEnvironmentAsync(CoreWebView2Environment env)
+        {
+            _webView.CoreWebView2InitializationCompleted += OnCoreWebView2InitializationCompleted;
+            try
+            {
+                CoreEnvironment = env;
+                await _webView.EnsureCoreWebView2Async(env);
+                if (_webView.CoreWebView2 != null)
+                    ConfigureCore(_webView.CoreWebView2);
+            }
+            catch (Exception ex)
+            {
+                Log(ex, "InitializeWithEnvironmentAsync fehlgeschlagen");
+            }
+        }
+
+        /// <summary>Die CoreWebView2 dieser Ansicht (null, solange sie nicht bereit ist).</summary>
+        public CoreWebView2? Core => _webView.CoreWebView2;
 
         /// <summary>
         /// Erzeugt den NativeInput-Simulator (muss nach OnHandleCreated aufgerufen werden).
@@ -309,6 +333,14 @@ namespace Wrok
             try { await _webView.CoreWebView2.ExecuteScriptAsync(helperScript); }
             catch (Exception ex) { Log(ex, "Sofortiges Injizieren des Helpers fehlgeschlagen"); }
 
+            // Links, die ein neues Fenster öffnen wollen: Das Hauptfenster entscheidet, ob sie
+            // in den anderen Tab, in den Standardbrowser oder (Anmeldung) wie bisher ins Popup gehen.
+            _webView.CoreWebView2.NewWindowRequested += (s, args) =>
+            {
+                try { _owner.HandleNewWindowRequested(this, args); }
+                catch (Exception ex) { Log(ex, "NewWindowRequested fehlgeschlagen"); }
+            };
+
             _webView.CoreWebView2.WebMessageReceived += (s, args) =>
             {
                 var msg = args.TryGetWebMessageAsString();
@@ -330,6 +362,8 @@ namespace Wrok
                     if (int.TryParse(msg["videoSlot:".Length..], out int slotNo))
                         _owner.PlayVideoSlot(slotNo - 1);
                 }
+                else if (msg == "switchTab")
+                    _owner.SwitchTab();
                 else if (msg == "mediaNext")
                     _owner.PlayNextMedia(1);
                 else if (msg == "mediaPrev")

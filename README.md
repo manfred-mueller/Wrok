@@ -140,6 +140,15 @@ Unter *Einstellungen → Medienschutz*:
 * **Browserdaten verschlüsseln (EFS)** — verschlüsselt den Browser-Zwischenspeicher, in dem Grok-Medien landen. Wirkt ab dem nächsten Start.
 * **EFS-Schlüssel sichern…** — startet den Windows-Assistenten. Ohne Sicherung sind verschlüsselte Dateien z. B. nach einer Windows-Neuinstallation verloren.
 
+### Tabs: Bots und Grok
+
+Sobald du einen Bot öffnest, bekommt das Hauptfenster eine Tab-Leiste. **Tab 1** zeigt Bot-Seiten (`grok.com/bot/…`), **Tab 2** alle anderen grok.com-Seiten. Wrok ordnet jede Seite automatisch zu — Links, die ein neues Fenster öffnen würden, genauso wie normale Seitenwechsel. Ein Bot aus der Seitenleiste landet also immer in Tab 1, „Neuer Chat" und normale Chats in Tab 2.
+
+* Wechseln per Klick oder `Strg+Tab`. Makros, `{input}`, `{slot:…}`, `Strg+Ziffern`, F11 und F12 wirken im sichtbaren Tab.
+* Rechts- oder Doppelklick auf einen Tab: **Tab umbenennen…** (leer = Standardname „Bots" bzw. „Grok").
+* Jeder Tab merkt sich die zuletzt geöffnete Seite; Wrok startet in Tab 1 auf dem zuletzt benutzten Bot.
+* Links zu anderen Webseiten öffnen im Standardbrowser. Anmeldefenster (Google, Apple, X, xAI) bleiben wie bisher.
+
 ### Boss-Taste
 
 `Strg+Leertaste` minimiert das Fenster sofort in den Infobereich; erneutes Drücken holt es zurück.
@@ -309,6 +318,15 @@ Under *Einstellungen → Medienschutz*:
 * **Encrypt media folder (EFS)** — Windows file encryption, tied to your Windows account. Protects against other accounts and removed drives, but not against someone at your unlocked session. Not available on Windows Home.
 * **Encrypt browser data (EFS)** — encrypts the browser cache where Grok media ends up. Takes effect on the next start.
 * **Back up EFS key…** — starts the Windows wizard. Without a backup, encrypted files are lost e.g. after reinstalling Windows.
+
+### Tabs: Bots and Grok
+
+Once you open a bot, the main window gets a tab bar. **Tab 1** shows bot pages (`grok.com/bot/…`), **tab 2** all other grok.com pages. Wrok assigns every page automatically — links that would open a new window as well as ordinary page changes. A bot from the sidebar always ends up in tab 1, "New chat" and normal chats in tab 2.
+
+* Switch by clicking or with `Ctrl+Tab`. Macros, `{input}`, `{slot:…}`, `Ctrl+digits`, F11 and F12 act on the visible tab.
+* Right-click or double-click a tab: **Rename tab…** (empty = default name "Bots" or "Grok").
+* Each tab remembers the last page it showed; Wrok starts tab 1 on the bot you used last.
+* Links to other websites open in your default browser. Sign-in windows (Google, Apple, X, xAI) work as before.
 
 ### Boss key
 

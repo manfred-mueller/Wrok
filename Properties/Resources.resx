@@ -647,6 +647,14 @@ Media protection
   Encrypt browser data (EFS): takes effect on the next start.
   Back up EFS key: without a backup, encrypted files are lost e.g. after reinstalling Windows.
 
+Tabs: Bots and Grok
+- Once you open a bot there are two tabs: tab 1 shows bot pages (grok.com/bot/…), tab 2
+  all other grok.com pages. Wrok assigns every page automatically, also when you switch
+  via the sidebar. Switch by clicking or with Ctrl+Tab.
+- Macros, {input}, {slot:…}, Ctrl+digits, F11 and F12 act on the visible tab.
+- Right-/double-click a tab: rename. Each tab remembers its last page. Other websites open
+  in your default browser.
+
 Boss key and panic switch
 - Ctrl+Space minimizes the window instantly; press again to restore it. An open media window
   is hidden along with it, even when pinned, and returns pinned. The inactivity timer and the
@@ -1048,5 +1056,20 @@ Media slots only accept files from the media folder. Place a copy there now?</va
   </data>
   <data name="VideoSlotClear" xml:space="preserve">
     <value>Clear</value>
+  </data>
+  <data name="TabBotsDefault" xml:space="preserve">
+    <value>Bots</value>
+  </data>
+  <data name="TabGrokDefault" xml:space="preserve">
+    <value>Grok</value>
+  </data>
+  <data name="TabStripHint" xml:space="preserve">
+    <value>Click or Ctrl+Tab switches tabs. Right-click or double-click: rename.</value>
+  </data>
+  <data name="TabRename" xml:space="preserve">
+    <value>Rename tab…</value>
+  </data>
+  <data name="TabName" xml:space="preserve">
+    <value>Tab name (empty = default name):</value>
   </data>
 </root>

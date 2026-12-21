@@ -654,6 +654,14 @@ Medienschutz
   EFS-Schlüssel sichern: ohne Sicherung sind verschlüsselte Dateien z. B. nach einer
   Windows-Neuinstallation verloren.
 
+Tabs: Bots und Grok
+- Sobald du einen Bot öffnest, gibt es zwei Tabs: Tab 1 zeigt Bot-Seiten (grok.com/bot/…),
+  Tab 2 alle anderen grok.com-Seiten. Wrok ordnet jede Seite automatisch zu, auch beim
+  Wechsel über die Seitenleiste. Wechsel per Klick oder Strg+Tab.
+- Makros, {input}, {slot:…}, Strg+Ziffern, F11 und F12 wirken im sichtbaren Tab.
+- Rechts-/Doppelklick auf einen Tab: umbenennen. Jeder Tab merkt sich seine letzte Seite.
+  Andere Webseiten öffnen im Standardbrowser.
+
 Boss-Taste und Panikschalter
 - Strg+Leertaste minimiert das Fenster sofort; erneutes Drücken holt es zurück. Ein offenes
   Medienfenster wird mit ausgeblendet, auch wenn es angeheftet ist, und kehrt samt Anheftung
@@ -1055,5 +1063,20 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
   </data>
   <data name="VideoSlotClear" xml:space="preserve">
     <value>Leeren</value>
+  </data>
+  <data name="TabBotsDefault" xml:space="preserve">
+    <value>Bots</value>
+  </data>
+  <data name="TabGrokDefault" xml:space="preserve">
+    <value>Grok</value>
+  </data>
+  <data name="TabStripHint" xml:space="preserve">
+    <value>Klick oder Strg+Tab wechselt den Tab. Rechts- oder Doppelklick: umbenennen.</value>
+  </data>
+  <data name="TabRename" xml:space="preserve">
+    <value>Tab umbenennen…</value>
+  </data>
+  <data name="TabName" xml:space="preserve">
+    <value>Name des Tabs (leer = Standardname):</value>
   </data>
 </root>

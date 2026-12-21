@@ -268,10 +268,11 @@ namespace Wrok
         /// </summary>
         internal void UpdateBrowserAccelerators()
         {
-            if (_webView?.CoreWebView2 == null) return;
             bool mediaOpen = _mediaViewer is VideoViewerForm { IsDisposed: false };
-            _webView.CoreWebView2.Settings.AreBrowserAcceleratorKeysEnabled =
-                !(Properties.Settings.Default.FKeyMacroOverrideEnabled || mediaOpen);
+            bool enabled = !(Properties.Settings.Default.FKeyMacroOverrideEnabled || mediaOpen);
+            // Gilt für beide Tabs – auch in Tab 2 müssen F11/F12 die Seite erreichen.
+            foreach (var m in AllManagers())
+                if (m.Core != null) m.Core.Settings.AreBrowserAcceleratorKeysEnabled = enabled;
         }
 
         /// <summary>Pausiert bzw. startet das Video im offenen Viewer, ohne den Fokus zu verschieben.</summary>

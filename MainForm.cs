@@ -118,7 +118,7 @@ namespace Wrok
             _inactivity.Start();
             _ = InitializeRateLimitManagerAsync();
 
-            try { _ = LoadUrlAsync(baseUrl, bringToFront: false); }
+            try { _ = LoadUrlAsync(StartUrl(), bringToFront: false); }
             catch (Exception ex) { Log(ex, "Initialer LoadUrlAsync fehlgeschlagen"); }
 
             this.Resize   += (s, e) => { if (this.WindowState != FormWindowState.Normal) SaveWindowSettings(); };
@@ -163,6 +163,9 @@ namespace Wrok
 
             _webViewManager = new WebViewManager(_webView, this, () => _inactivity?.Reset("WebView-Ereignis"));
             await _webViewManager.InitializeAsync();
+
+            // Tab-Leiste (unsichtbar, bis zum ersten Mal ein Bot geöffnet wird) – siehe MainForm.Tabs.cs
+            InitializeTabStrip();
         }
 
         // ------------------------------------------------------------------
@@ -218,6 +221,15 @@ namespace Wrok
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             Keys keyCode = keyData & Keys.KeyCode;
+
+            // Strg+Tab / Strg+Umschalt+Tab = zwischen Tab 1 (Bots) und Tab 2 (Grok) wechseln
+            // (greift, wenn der Fokus nicht in der Webseite liegt; dort übernimmt WrokHelper.js).
+            if (keyCode == Keys.Tab && (keyData & Keys.Control) != 0 && (keyData & Keys.Alt) == 0 &&
+                _tabStrip is { Visible: true })
+            {
+                SwitchTab();
+                return true;
+            }
 
             // Strg+Plus/Minus = Video-Geschwindigkeit, Strg+Rücktaste = 1×,
             // nur solange ein Video offen ist (Strg+0 allein ist Medien-Slot 10)

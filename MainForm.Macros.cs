@@ -417,7 +417,7 @@ namespace Wrok
                 // WebView2 läuft ohne sichtbare Browser-Chrome, daher haben die
                 // übrigen F-Tasten hier ohnehin keine relevante Default-Aktion.
                 if (keyCode == Keys.F5)
-                    try { _webView?.CoreWebView2?.Reload(); } catch { }
+                    try { ActiveManager?.Core?.Reload(); } catch { }
                 return true;
             }
 
@@ -598,10 +598,12 @@ namespace Wrok
             if (!TryResolveInputs(ref text)) return; // Nutzer hat abgebrochen
 
             // Ohne {slot:N} wird wie bisher unverändert gesendet.
+            // Makros gehen immer in den sichtbaren Tab (1 oder 2).
+            var target = ActiveManager ?? _webViewManager;
             if (!slotMatch.Success)
-                await _webViewManager.SendTextAsync(text, pressEnter);
+                await target.SendTextAsync(text, pressEnter);
             else if (!string.IsNullOrWhiteSpace(text))
-                await _webViewManager.SendTextAsync(text.Trim(), pressEnter);
+                await target.SendTextAsync(text.Trim(), pressEnter);
 
             if (slot >= 0)
             {

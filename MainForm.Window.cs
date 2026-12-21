@@ -246,6 +246,7 @@ namespace Wrok
             base.OnHandleCreated(e);
 
             _webViewManager?.CreateInputSimulator();
+            _linkManager?.CreateInputSimulator();
 
             bool ok = RegisterHotKey(this.Handle, HOTKEY_ID, MOD_CONTROL, (uint)Keys.Space);
             if (!ok)
@@ -294,6 +295,7 @@ namespace Wrok
             try { UnregisterHotKey(this.Handle, HOTKEY_ID_KILL); } catch { }
 
             _webViewManager?.DisposeInputSimulator();
+            _linkManager?.DisposeInputSimulator();
             _theme?.StopListening();   // wird in OnHandleCreated wieder angemeldet
 
             // ACHTUNG: Diese Methode laeuft auch bei jeder Neuerzeugung des

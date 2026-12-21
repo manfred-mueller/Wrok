@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.3.0] - 2026-12-21
+
+### Features
+- **Zwei Tabs: Bots und Grok.** Sobald du einen Bot öffnest, bekommt das Hauptfenster eine schlanke Tab-Leiste. Tab 1 zeigt Bot-Seiten (`grok.com/bot/…`), Tab 2 alle anderen grok.com-Seiten. Wrok ordnet jede Seite automatisch zu, bei Links, die ein neues Fenster öffnen würden, ebenso wie bei normalen Seitenwechseln. Ein Bot aus der Seitenleiste landet also immer in Tab 1, „Neuer Chat" und normale Chats in Tab 2.
+- **Makros funktionieren in beiden Tabs.** F1–F10, Strg+F, Tray-Klicks, `{input}`, `{slot:…}`, Strg+Ziffern, F11 und F12 wirken im jeweils sichtbaren Tab.
+- **Wechseln per Klick oder Strg+Tab.** Beide Tabs lassen sich per Rechts- oder Doppelklick umbenennen. Jeder Tab merkt sich seine zuletzt geöffnete Seite; Wrok startet in Tab 1 auf dem zuletzt benutzten Bot.
+- **Links zu anderen Webseiten öffnen im Standardbrowser** statt in einem WebView2-Fenster. Anmeldefenster (Google, Apple, X, xAI) bleiben unverändert.
+
+### Intern
+- JS-Helper Version 18 (Strg+Tab).
+
 ## [2.2.1] - 2026-12-21
 
 ### Features

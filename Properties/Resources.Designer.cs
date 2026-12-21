@@ -941,7 +941,7 @@ namespace Wrok.Properties {
         ///- Settings -&gt; App: inactivity, F-keys for macros (F1-F10), start with Windows,
         ///  remember passwords in the browser, proxy, check for updates.
         ///- Settings -&gt; Media protection: folder lock, encryption (EFS), key backup.
-        ///- Settings -&gt; Grok: opens Grok&apos;s own settin [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
+        ///- Settings -&gt; Grok: opens Grok&apos;s o [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
         /// </summary>
         public static string MacroHelp {
             get {
@@ -1114,7 +1114,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Variables: {input} {date} {time} {day} {username} {clipboard} {slot:N} ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Variables: {input} {date} {time} {day} {username} {clipboard} {slot:N} {slot:G/N} ähnelt.
         /// </summary>
         public static string MacroVariablesHint {
             get {
@@ -1373,7 +1373,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Not saved – not a direct image or video link, or not reachable:
+        ///   Sucht eine lokalisierte Zeichenfolge, die Not saved – not a direct image, video or audio link, or not reachable:
         ///{0} ähnelt.
         /// </summary>
         public static string MediaLinksSaveFailedList {
@@ -2046,6 +2046,51 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Bots ähnelt.
+        /// </summary>
+        public static string TabBotsDefault {
+            get {
+                return ResourceManager.GetString("TabBotsDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Grok ähnelt.
+        /// </summary>
+        public static string TabGrokDefault {
+            get {
+                return ResourceManager.GetString("TabGrokDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Tab name (empty = default name): ähnelt.
+        /// </summary>
+        public static string TabName {
+            get {
+                return ResourceManager.GetString("TabName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Rename tab… ähnelt.
+        /// </summary>
+        public static string TabRename {
+            get {
+                return ResourceManager.GetString("TabRename", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Click or Ctrl+Tab switches tabs. Right-click or double-click: rename. ähnelt.
+        /// </summary>
+        public static string TabStripHint {
+            get {
+                return ResourceManager.GetString("TabStripHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Unknown version ähnelt.
         /// </summary>
         public static string UnknownVersion {
@@ -2057,7 +2102,7 @@ namespace Wrok.Properties {
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Wrok cannot display this file format ({0}).
         ///
-        ///Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO) and videos (MP4, M4V, WebM, MOV, OGV). ähnelt.
+        ///Supported: images (JPG, PNG, BMP, GIF, TIFF, ICO), videos (MP4, M4V, WebM, MOV, OGV) and audio (MP3, M4A, AAC, WAV, OGG, OPUS, FLAC). ähnelt.
         /// </summary>
         public static string UnsupportedMediaFormat {
             get {

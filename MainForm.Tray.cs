@@ -121,7 +121,7 @@ namespace Wrok
             {
                 try
                 {
-                    if (_webView?.CoreWebView2 != null) _webView.CoreWebView2.Reload();
+                    if (ActiveManager?.Core != null) ActiveManager.Core.Reload();
                     else await LoadUrlAsync(baseUrl, bringToFront: false);
                 }
                 catch { }
@@ -180,8 +180,10 @@ namespace Wrok
                 Properties.Settings.Default.FKeyMacroOverrideEnabled = desired;
                 Properties.Settings.Default.Save();
                 UpdateBrowserAccelerators();
-                _ = _webViewManager?.ExecuteScriptAsync(
-                    $"if (window.__wrokSetFKeyEnabled) window.__wrokSetFKeyEnabled({(desired ? "true" : "false")});");
+                foreach (var m in AllManagers())
+                    if (m.Core != null)
+                        _ = m.ExecuteScriptAsync(
+                            $"if (window.__wrokSetFKeyEnabled) window.__wrokSetFKeyEnabled({(desired ? "true" : "false")});");
                 fKeyOverrideItem.Checked = desired;
             };
             appMenu.DropDownItems.Add(fKeyOverrideItem);
@@ -211,8 +213,8 @@ namespace Wrok
                 bool desired = !passwordAutosaveItem.Checked;
                 Properties.Settings.Default.PasswordAutosaveEnabled = desired;
                 Properties.Settings.Default.Save();
-                if (_webView?.CoreWebView2 != null)
-                    _webView.CoreWebView2.Settings.IsPasswordAutosaveEnabled = desired;
+                foreach (var m in AllManagers())
+                    if (m.Core != null) m.Core.Settings.IsPasswordAutosaveEnabled = desired;
                 passwordAutosaveItem.Checked = desired;
             };
             appMenu.DropDownItems.Add(passwordAutosaveItem);

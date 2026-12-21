@@ -62,6 +62,15 @@
         try { window.chrome.webview.postMessage('mediaToggle'); } catch (ex) { }
     }, true);
 
+    // Strg+Tab = zwischen Tab 1 (Bots) und Tab 2 (Grok) wechseln (Host: SwitchTab). Solange es
+    // keine Tab-Leiste gibt, ignoriert der Host die Meldung.
+    window.addEventListener('keydown', function (e) {
+        if (!e.ctrlKey || e.altKey || e.key !== 'Tab') return;
+        e.preventDefault();
+        e.stopPropagation();
+        try { window.chrome.webview.postMessage('switchTab'); } catch (ex) { }
+    }, true);
+
     // F12 = naechstes, Umschalt+F12 = vorheriges Medium der Gruppe (Host: PlayNextMedia). Ohne offenes
     // Medienfenster ignoriert der Host die Meldung; dann sind die Browser-Kuerzel
     // aktiv und F12 oeffnet wie gewohnt die DevTools. Deshalb kein preventDefault.
