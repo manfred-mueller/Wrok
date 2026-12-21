@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.2.1] - 2026-12-20
+## [2.2.1] - 2026-12-21
 
 ### Features
 - **{slot:G/N}: Medien aus einer anderen Gruppe.** `{slot:2/3}` zeigt nach dem Senden Slot 3 aus Gruppe 2, ohne die aktive Gruppe zu wechseln. So kann das Makro einer Figur auf Medien einer anderen Gruppe verweisen; F12 blättert danach in dieser Gruppe weiter. `{slot:3}` bleibt wie bisher die aktive Gruppe.
