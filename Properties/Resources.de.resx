@@ -577,6 +577,9 @@ Makro-Variablen
 - {input} bzw. {input:Deine Frage}: fragt unmittelbar vor dem Senden nach einem Wert.
   Der Dialog ist mehrzeilig: Enter = Zeilenumbruch, Strg+Enter = senden, Esc = abbrechen.
   Abbrechen verwirft den gesamten Sendevorgang.
+  {input:Frage=Vorgabe} füllt den Dialog vor; Strg+Enter übernimmt die Vorgabe.
+  Verschiedene Fragen werden einzeln abgefragt, gleiche nur einmal. Leere Eingaben
+  hinterlassen kein doppeltes Leerzeichen; eine Zeile nur mit dem Platzhalter fällt weg.
 - {date}: Datum (TT.MM.JJJJ), {time}: Uhrzeit (HH:MM),
   {day}: voller deutscher Wochentagsname (z. B. "Montag"),
   {username}: Windows-Benutzername, {clipboard}: Text aus der Zwischenablage.

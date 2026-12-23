@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.1] - 2026-12-23
+
+### Features
+- **Vorgabewert für Eingaben: `{input:Frage=Vorgabe}`.** Der Dialog öffnet mit dem Vorgabewert, markiert; `Strg+Enter` übernimmt ihn, Tippen ersetzt ihn. Beispiel: `{input:Wie viele Minuten?=30}`.
+
+### Änderungen
+- **Leere Eingaben hinterlassen kein doppeltes Leerzeichen mehr.** Aus „für dich {input:…} getragen" wird bei leerer Eingabe „für dich getragen"; steht der Platzhalter allein in einer Zeile, verschwindet die Zeile ganz – wie bei `{slot:N}`.
+- Gleiche Fragen werden weiterhin nur einmal abgefragt, verschiedene einzeln; das steht jetzt auch in README und Handbuch.
+
 ## [2.3.0] - 2026-12-21
 
 ### Features

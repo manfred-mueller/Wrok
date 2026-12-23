@@ -77,6 +77,7 @@ Makrotext darf folgende Platzhalter enthalten, die unmittelbar vor dem Senden au
 |-|-|
 |`{input}`|Wert, nach dem ein Dialog fragt. Abbrechen verwirft den Sendevorgang.|
 |`{input:Frage}`|Dasselbe, aber der Dialog zeigt deine eigene Beschriftung.|
+|`{input:Frage=Vorgabe}`|Dasselbe, der Dialog ist mit „Vorgabe" vorausgefüllt – `Strg+Enter` übernimmt sie.|
 |`{date}`|Aktuelles Datum (`TT.MM.JJJJ`)|
 |`{time}`|Aktuelle Uhrzeit (`HH:MM`)|
 |`{day}`|Voller Wochentagsname, deutsch (z. B. „Montag")|
@@ -87,7 +88,11 @@ Makrotext darf folgende Platzhalter enthalten, die unmittelbar vor dem Senden au
 
 Der Eingabedialog ist mehrzeilig und in der Größe veränderbar: `Enter` erzeugt einen Zeilenumbruch, **`Strg+Enter` sendet**, `Esc` bricht ab.
 
+Verschieden beschriftete Eingaben fragt Wrok nacheinander einzeln ab; gleich beschriftete nur einmal, der Wert steht dann an jeder Stelle. Bleibt eine Eingabe leer, entsteht kein doppeltes Leerzeichen, und eine Zeile, die nur aus dem Platzhalter bestand, fällt weg.
+
 Beispiel: `Hallo Schlingeline, es ist jetzt {time} und {input: Text}`
+
+Mit Vorgabe: `Wir haben {input:Wie viele Minuten?=30} Minuten.`
 
 ### Medienansicht
 
@@ -256,6 +261,7 @@ Macro text may contain the following placeholders, which are resolved right befo
 |-|-|
 |`{input}`|Value you are asked for in a dialog. Cancelling aborts sending.|
 |`{input:Question}`|Same, but the dialog shows your own label.|
+|`{input:Question=Default}`|Same, with the dialog pre-filled with "Default" – `Ctrl+Enter` accepts it.|
 
 The input dialog is multi-line and resizable: `Enter` inserts a line break, **`Ctrl+Enter` sends**, `Esc` aborts.
 
@@ -267,7 +273,11 @@ The input dialog is multi-line and resizable: `Enter` inserts a line break, **`C
 | `{slot:N}` | Nothing – after sending, the media window shows slot N (1–10) of the active media group. If the macro consists only of it, only the slot is shown. |
 | `{slot:G/N}` | Like `{slot:N}`, but slot N of group G (1–5), e.g. `{slot:2/3}`. A character's macro can thus show media from another group. The active group stays; `F12` then pages through group G. |
 
+Inputs with different labels are asked one after another; identical labels are asked once and the value goes into every spot. An empty input leaves no double space, and a line that held only the placeholder is removed.
+
 Example: `Hallo Schlingeline, es ist jetzt {time} und {input: Text}`
+
+With a default: `Wir haben {input:Wie viele Minuten?=30} Minuten.`
 
 ### Media viewer
 

@@ -535,7 +535,7 @@ namespace Wrok
         // Makro senden (zentral: Variablen + {input}-Auflösung)
         // ------------------------------------------------------------------
 
-        // {input} oder {input:Eigene Frage}
+        // {input}, {input:Eigene Frage} oder {input:Eigene Frage=Vorgabe}
         private static readonly System.Text.RegularExpressions.Regex InputTokenRegex =
             new(@"\{input(?::([^}]*))?\}",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase |
@@ -613,31 +613,52 @@ namespace Wrok
         }
 
         /// <summary>
-        /// Ersetzt alle {input}/{input:Label}-Platzhalter durch Nutzereingaben.
-        /// Gleiche Tokens werden nur einmal abgefragt. Gibt false zurück, wenn der
-        /// Nutzer eine Abfrage abbricht (dann soll nichts gesendet werden).
+        /// Ersetzt alle {input}-Platzhalter durch Nutzereingaben. {input:Frage=Vorgabe}
+        /// füllt den Dialog mit „Vorgabe" vor (getrennt am ersten „="). Gleiche Fragen
+        /// werden nur einmal abgefragt; die erste Vorgabe gilt. Leere Eingaben hinterlassen
+        /// kein doppeltes Leerzeichen, und eine Zeile, die nur aus dem Platzhalter bestand,
+        /// fällt ganz weg (wie bei {slot:N}). Gibt false zurück, wenn der Nutzer eine
+        /// Abfrage abbricht (dann soll nichts gesendet werden).
         /// </summary>
         private bool TryResolveInputs(ref string text)
         {
             var matches = InputTokenRegex.Matches(text);
             if (matches.Count == 0) return true;
 
+            static (string Question, string Default) Split(System.Text.RegularExpressions.Match m)
+            {
+                string inner = m.Groups[1].Success ? m.Groups[1].Value : string.Empty;
+                int eq = inner.IndexOf('=');
+                string q = (eq >= 0 ? inner[..eq] : inner).Trim();
+                string d = eq >= 0 ? inner[(eq + 1)..].Trim() : string.Empty;
+                return (q, d);
+            }
+
             var answers = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (System.Text.RegularExpressions.Match m in matches)
             {
-                string token = m.Value;
-                if (answers.ContainsKey(token)) continue;
+                var (question, preset) = Split(m);
+                if (answers.ContainsKey(question)) continue;
 
-                string label = m.Groups[1].Success && !string.IsNullOrWhiteSpace(m.Groups[1].Value)
-                    ? m.Groups[1].Value.Trim()
-                    : Properties.Resources.MacroInputPrompt;
-
-                if (!Dialogs.ShowMultiLineInput(this, label, out string value)) return false;
-                answers[token] = value;
+                string label = question.Length > 0 ? question : Properties.Resources.MacroInputPrompt;
+                if (!Dialogs.ShowMultiLineInput(this, label, out string value, preset)) return false;
+                answers[question] = value;
             }
 
-            foreach (var kv in answers)
-                text = text.Replace(kv.Key, kv.Value);
+            bool anyEmpty = false;
+            text = InputTokenRegex.Replace(text, m =>
+            {
+                string value = answers[Split(m).Question];
+                if (!string.IsNullOrWhiteSpace(value)) return value;
+                anyEmpty = true;
+                return SlotMark;
+            });
+
+            if (anyEmpty)
+            {
+                text = SlotOnlyLineRegex.Replace(text, string.Empty);
+                text = SlotGapRegex.Replace(text, g => g.Value.EndsWith(' ') ? " " : string.Empty);
+            }
             return true;
         }
 

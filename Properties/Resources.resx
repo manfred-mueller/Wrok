@@ -574,6 +574,9 @@ Macro variables
 - {input} or {input:Your question}: asks for a value right before sending.
   The dialog is multi-line: Enter = line break, Ctrl+Enter = send, Esc = cancel.
   Cancelling discards the whole send.
+  {input:Question=Default} pre-fills the dialog; Ctrl+Enter accepts the default.
+  Different questions are asked one by one, identical ones only once. Empty inputs leave
+  no double space; a line holding only the placeholder is removed.
 - {date}: date (DD.MM.YYYY), {time}: time (HH:MM),
   {day}: full weekday name in German (e.g. "Montag"),
   {username}: Windows user name, {clipboard}: text from the clipboard.

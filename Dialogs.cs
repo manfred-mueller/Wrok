@@ -615,7 +615,7 @@ namespace Wrok
         /// Bewusst mehrzeilig: Im Rollenspiel sind die Einwürfe oft längere
         /// Erzählpassagen, die in einem einzeiligen Feld nicht überblickbar wären.
         /// </summary>
-        public static bool ShowMultiLineInput(Form owner, string prompt, out string value)
+        public static bool ShowMultiLineInput(Form owner, string prompt, out string value, string initial = "")
         {
             value = string.Empty;
 
@@ -707,6 +707,8 @@ namespace Wrok
                 }
                 catch (Exception ex) { Trace.WriteLine($"ShowMultiLineInput: Fokus fehlgeschlagen: {ex}"); }
                 tb.Focus();
+                // Vorgabewert markiert: Strg+Enter übernimmt ihn, Tippen ersetzt ihn.
+                if (initial.Length > 0) { tb.Text = initial; tb.SelectAll(); }
             };
 
             // Ohne sichtbaren Owner ohne Owner-Fenster anzeigen, sonst hängt der
