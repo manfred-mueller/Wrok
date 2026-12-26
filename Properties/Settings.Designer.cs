@@ -129,7 +129,7 @@ namespace Wrok.Properties {
                 this["MacrosJson"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
@@ -141,7 +141,7 @@ namespace Wrok.Properties {
                 this["MacroProfilesJson"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("0")]
@@ -153,7 +153,7 @@ namespace Wrok.Properties {
                 this["ActiveMacroProfile"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
@@ -165,7 +165,7 @@ namespace Wrok.Properties {
                 this["PasswordAutosaveEnabled"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
@@ -177,7 +177,7 @@ namespace Wrok.Properties {
                 this["LastImagePath"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
@@ -189,7 +189,7 @@ namespace Wrok.Properties {
                 this["LastImageUrl"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
@@ -201,7 +201,7 @@ namespace Wrok.Properties {
                 this["ProxyEnabled"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
@@ -213,7 +213,7 @@ namespace Wrok.Properties {
                 this["ProxyServer"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("localhost;127.0.0.1")]
@@ -225,7 +225,7 @@ namespace Wrok.Properties {
                 this["ProxyBypassList"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
@@ -237,7 +237,7 @@ namespace Wrok.Properties {
                 this["ProxyAuthEnabled"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
@@ -249,7 +249,7 @@ namespace Wrok.Properties {
                 this["ProxyUsername"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
@@ -261,7 +261,7 @@ namespace Wrok.Properties {
                 this["ProxyPasswordProtected"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
@@ -273,7 +273,7 @@ namespace Wrok.Properties {
                 this["CheckForUpdates"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
@@ -285,43 +285,7 @@ namespace Wrok.Properties {
                 this["LastUpdateCheckUtc"] = value;
             }
         }
-
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string PendingUpdateTag {
-            get {
-                return ((string)(this["PendingUpdateTag"]));
-            }
-            set {
-                this["PendingUpdateTag"] = value;
-            }
-        }
-
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string PendingUpdateReleaseUrl {
-            get {
-                return ((string)(this["PendingUpdateReleaseUrl"]));
-            }
-            set {
-                this["PendingUpdateReleaseUrl"] = value;
-            }
-        }
-
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string PendingUpdateInstallerUrl {
-            get {
-                return ((string)(this["PendingUpdateInstallerUrl"]));
-            }
-            set {
-                this["PendingUpdateInstallerUrl"] = value;
-            }
-        }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
@@ -333,7 +297,43 @@ namespace Wrok.Properties {
                 this["FKeyMacroOverrideEnabled"] = value;
             }
         }
-
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PendingUpdateTag {
+            get {
+                return ((string)(this["PendingUpdateTag"]));
+            }
+            set {
+                this["PendingUpdateTag"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PendingUpdateReleaseUrl {
+            get {
+                return ((string)(this["PendingUpdateReleaseUrl"]));
+            }
+            set {
+                this["PendingUpdateReleaseUrl"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string PendingUpdateInstallerUrl {
+            get {
+                return ((string)(this["PendingUpdateInstallerUrl"]));
+            }
+            set {
+                this["PendingUpdateInstallerUrl"] = value;
+            }
+        }
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
@@ -345,7 +345,7 @@ namespace Wrok.Properties {
                 this["MediaLockEnabled"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
@@ -357,7 +357,7 @@ namespace Wrok.Properties {
                 this["MediaEfsEnabled"] = value;
             }
         }
-
+        
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
@@ -367,6 +367,18 @@ namespace Wrok.Properties {
             }
             set {
                 this["WebViewDataEfsEnabled"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool MicrophoneBlocked {
+            get {
+                return ((bool)(this["MicrophoneBlocked"]));
+            }
+            set {
+                this["MicrophoneBlocked"] = value;
             }
         }
     }
