@@ -301,7 +301,7 @@ Continue?</value>
     <value>Download and install Wrok {0} now? The app will restart automatically once the update is installed.</value>
   </data>
   <data name="UpdateDownloading" xml:space="preserve">
-    <value>Downloading update…</value>
+    <value>Downloading…</value>
   </data>
   <data name="UpdateInstallFailed" xml:space="preserve">
     <value>The update could not be downloaded or installed. Please try again later or install it manually from the release page.</value>
@@ -538,7 +538,7 @@ Tray menu
 - Macros: choose the active profile, send and edit macros, macro import/export.
 - Media: choose a media group, play and edit slots, save links as files, import/export group.
 - Settings -&gt; App: inactivity, F-keys for macros (F1-F10), start with Windows,
-  remember passwords in the browser, proxy, check for updates.
+  remember passwords in the browser, block microphone, proxy, check for updates.
 - Settings -&gt; Media protection: folder lock, encryption (EFS), key backup.
 - Settings -&gt; Grok: opens Grok's own settings page.
 - Tools: rate limits, restore deleted chats, manage files, open media folder,
@@ -1074,5 +1074,11 @@ Media slots only accept files from the media folder. Place a copy there now?</va
   </data>
   <data name="TabName" xml:space="preserve">
     <value>Tab name (empty = default name):</value>
+  </data>
+  <data name="MicrophoneBlockMenuItem" xml:space="preserve">
+    <value>Block microphone</value>
+  </data>
+  <data name="MicrophoneBlockHint" xml:space="preserve">
+    <value>Grok gets no access to the microphone – e.g. voice mode no longer starts when headphones connect. Other programs are not affected.</value>
   </data>
 </root>

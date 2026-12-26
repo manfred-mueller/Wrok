@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.3.2] - 2026-12-26
+
+### Features
+- **Mikrofon sperren.** Neuer Schalter im Tray-Menü unter Einstellungen → App. Ist er an, lehnt Wrok jeden Mikrofonzugriff von grok.com ab – in beiden Tabs, ohne Rückfrage. Hilfreich, wenn Grok z. B. beim Verbinden von Bluetooth-Kopfhörern den Sprachmodus startet. Andere Programme behalten ihr Mikrofon.
+
 ## [2.3.1] - 2026-12-23
 
 ### Features

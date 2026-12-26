@@ -219,6 +219,26 @@ namespace Wrok
             };
             appMenu.DropDownItems.Add(passwordAutosaveItem);
 
+            // Mikrofon für grok.com sperren (siehe WebViewManager.ConfigureCore) – wirkt
+            // sofort für jede neue Anfrage, in beiden Tabs.
+            var micBlockItem = new ToolStripMenuItem(Properties.Resources.MicrophoneBlockMenuItem)
+            {
+                CheckOnClick = false,
+                Checked      = Properties.Settings.Default.MicrophoneBlocked,
+                ToolTipText  = Properties.Resources.MicrophoneBlockHint
+            };
+            micBlockItem.Click += (s, e) =>
+            {
+                bool desired = !micBlockItem.Checked;
+                Properties.Settings.Default.MicrophoneBlocked = desired;
+                Properties.Settings.Default.Save();
+                // Das Profil ist für beide Tabs dasselbe – einmal setzen genügt.
+                var core = AllManagers().Select(m => m.Core).FirstOrDefault(c => c != null);
+                if (core != null) _ = WebViewManager.ApplyMicrophoneBlockAsync(core, desired);
+                micBlockItem.Checked = desired;
+            };
+            appMenu.DropDownItems.Add(micBlockItem);
+
             var proxyItem = new ToolStripMenuItem(Properties.Resources.ProxyMenuItem);
             proxyItem.Click += (s, e) => ShowProxyDialog();
             appMenu.DropDownItems.Add(proxyItem);

@@ -301,7 +301,7 @@ Fortfahren?</value>
     <value>Wrok {0} jetzt herunterladen und installieren? Die App startet danach automatisch neu.</value>
   </data>
   <data name="UpdateDownloading" xml:space="preserve">
-    <value>Update wird heruntergeladen…</value>
+    <value>Herunterladen…</value>
   </data>
   <data name="UpdateInstallFailed" xml:space="preserve">
     <value>Das Update konnte nicht heruntergeladen oder installiert werden. Bitte später erneut versuchen oder manuell von der Release-Seite installieren.</value>
@@ -539,7 +539,7 @@ Tray-Menü
 - Medien: Mediengruppe wählen, Slots abspielen und bearbeiten, Links als Dateien sichern,
   Gruppe importieren/exportieren.
 - Einstellungen -&gt; App: Inaktivität, F-Tasten für Makros (F1-F10), Mit Windows starten,
-  Passwörter im Browser merken, Proxy, Nach Updates suchen.
+  Passwörter im Browser merken, Mikrofon sperren, Proxy, Nach Updates suchen.
 - Einstellungen -&gt; Medienschutz: Ordnersperre, Verschlüsselung (EFS), Schlüsselsicherung.
 - Einstellungen -&gt; Grok: öffnet Groks eigene Einstellungsseite.
 - Werkzeuge: Rate Limits, Gelöschte Chats wiederherstellen, Dateien verwalten,
@@ -1081,5 +1081,11 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
   </data>
   <data name="TabName" xml:space="preserve">
     <value>Name des Tabs (leer = Standardname):</value>
+  </data>
+  <data name="MicrophoneBlockMenuItem" xml:space="preserve">
+    <value>Mikrofon sperren</value>
+  </data>
+  <data name="MicrophoneBlockHint" xml:space="preserve">
+    <value>Grok bekommt keinen Zugriff aufs Mikrofon – der Sprachmodus startet z. B. nicht mehr beim Verbinden von Kopfhörern. Andere Programme sind nicht betroffen.</value>
   </data>
 </root>

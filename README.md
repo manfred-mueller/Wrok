@@ -43,7 +43,7 @@ Alle in dieser Software verwendeten Markennamen und Bezeichnungen sind eingetrag
 
 * **Makros** — aktives Profil wählen, Makros senden und bearbeiten, *Makros Import/Export*
 * **Medien** — Mediengruppe wählen, Slots abspielen und bearbeiten, Links als Dateien sichern, Gruppe importieren/exportieren
-* **Einstellungen → App** — Inaktivität, F-Tasten für Makros, Mit Windows starten, Passwörter im Browser merken, Proxy, Nach Updates suchen
+* **Einstellungen → App** — Inaktivität, F-Tasten für Makros, Mit Windows starten, Passwörter im Browser merken, Mikrofon sperren (Grok bekommt kein Mikrofon, z. B. damit der Sprachmodus beim Verbinden von Kopfhörern nicht anspringt), Proxy, Nach Updates suchen
 * **Einstellungen → Medienschutz** — Ordnersperre, Verschlüsselung (EFS), Schlüsselsicherung
 * **Einstellungen → Grok** — öffnet Groks eigene Einstellungsseite
 * **Werkzeuge** — Rate Limits, Gelöschte Chats wiederherstellen, Dateien verwalten, Medienordner öffnen, Medien exportieren, Medien aufräumen, Daten löschen
@@ -227,7 +227,7 @@ All brand names and designations used in this software are registered trademarks
 
 * **Makros** — choose the active profile, send and edit macros, *Makros Import/Export*
 * **Medien** — choose a media group, play and edit slots, save links as files, import/export group
-* **Einstellungen → App** — inactivity, F-keys for macros, start with Windows, remember passwords in the browser, proxy, check for updates
+* **Einstellungen → App** — inactivity, F-keys for macros, start with Windows, remember passwords in the browser, block microphone (Grok gets no microphone, e.g. so voice mode doesn't start when headphones connect), proxy, check for updates
 * **Einstellungen → Medienschutz** — folder lock, encryption (EFS), key backup
 * **Einstellungen → Grok** — opens Grok's own settings page
 * **Werkzeuge** — rate limits, restore deleted chats, manage files, open media folder, export media, clean up media, delete data

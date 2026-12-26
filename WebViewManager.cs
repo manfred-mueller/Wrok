@@ -608,6 +608,21 @@ namespace Wrok
                 timeout);
         }
 
+        /// <summary>
+        /// Hinterlegt die Mikrofon-Entscheidung für grok.com im (gemeinsamen) Profil:
+        /// gesperrt = ablehnen, sonst wieder „nachfragen" (Standard).
+        /// </summary>
+        internal static async Task ApplyMicrophoneBlockAsync(CoreWebView2 core, bool blocked)
+        {
+            try
+            {
+                var state = blocked ? CoreWebView2PermissionState.Deny : CoreWebView2PermissionState.Default;
+                foreach (var origin in new[] { "https://grok.com", "https://www.grok.com" })
+                    await core.Profile.SetPermissionStateAsync(CoreWebView2PermissionKind.Microphone, origin, state);
+            }
+            catch (Exception ex) { Log(ex, "Mikrofon-Freigabe im Profil setzen fehlgeschlagen"); }
+        }
+
         private static void ConfigureCore(CoreWebView2 core)
         {
             core.Settings.UserAgent =
@@ -630,6 +645,20 @@ namespace Wrok
             // Ordner), nicht für das Edge-Profil des Nutzers. Wirkt sofort, auch
             // nachträglich – siehe MainForm-Tray-Toggle "Passwörter im Browser merken".
             core.Settings.IsPasswordAutosaveEnabled = Properties.Settings.Default.PasswordAutosaveEnabled;
+
+            // Mikrofon sperren (Tray: „Mikrofon sperren"): grok.com startet z. B. beim
+            // Verbinden von Bluetooth-Kopfhörern den Sprachmodus. Jede Anfrage wird dann
+            // abgelehnt – ohne Rückfrage-Dialog. Zusätzlich wird die Entscheidung im Profil
+            // hinterlegt, damit auch eine früher erteilte Freigabe nicht mehr greift.
+            core.PermissionRequested += (s, e) =>
+            {
+                if (e.PermissionKind != CoreWebView2PermissionKind.Microphone ||
+                    !Properties.Settings.Default.MicrophoneBlocked) return;
+                e.State   = CoreWebView2PermissionState.Deny;
+                e.Handled = true;
+                Trace.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [WebViewManager] Mikrofon-Anfrage abgelehnt: {e.Uri}");
+            };
+            _ = ApplyMicrophoneBlockAsync(core, Properties.Settings.Default.MicrophoneBlocked);
 
             // NUR Dokument-Anfragen, nicht "All".
             //

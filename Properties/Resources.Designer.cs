@@ -939,9 +939,9 @@ namespace Wrok.Properties {
         ///- Macros: choose the active profile, send and edit macros, macro import/export.
         ///- Media: choose a media group, play and edit slots, save links as files, import/export group.
         ///- Settings -&gt; App: inactivity, F-keys for macros (F1-F10), start with Windows,
-        ///  remember passwords in the browser, proxy, check for updates.
+        ///  remember passwords in the browser, block microphone, proxy, check for updates.
         ///- Settings -&gt; Media protection: folder lock, encryption (EFS), key backup.
-        ///- Settings -&gt; Grok: opens Grok&apos;s o [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
+        ///- Settings -&gt; Gr [Rest der Zeichenfolge wurde abgeschnitten]&quot;; ähnelt.
         /// </summary>
         public static string MacroHelp {
             get {
@@ -1497,6 +1497,24 @@ namespace Wrok.Properties {
         public static string MenuTools {
             get {
                 return ResourceManager.GetString("MenuTools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Grok gets no access to the microphone – e.g. voice mode no longer starts when headphones connect. Other programs are not affected. ähnelt.
+        /// </summary>
+        public static string MicrophoneBlockHint {
+            get {
+                return ResourceManager.GetString("MicrophoneBlockHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Block microphone ähnelt.
+        /// </summary>
+        public static string MicrophoneBlockMenuItem {
+            get {
+                return ResourceManager.GetString("MicrophoneBlockMenuItem", resourceCulture);
             }
         }
         
@@ -2147,7 +2165,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Downloading update… ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Downloading… ähnelt.
         /// </summary>
         public static string UpdateDownloading {
             get {
