@@ -631,6 +631,8 @@ Mediengruppen
 - Neue Gruppe: wechselt zur ersten leeren Gruppe, fragt gleich nach dem Namen und öffnet
   danach das Medien-Menü zum Befüllen.
 - Abspielen: Linksklick auf einen Slot oder Strg+1 bis Strg+9, Strg+0 für Slot 10.
+  Aus einer anderen Gruppe: Strg+Umschalt halten, Gruppe (1-5) und Slot (1-9, 0 = 10)
+  nacheinander drücken, z. B. 2 und 3 = Slot 3 aus Gruppe 2. Die aktive Gruppe bleibt.
   Rechtsklick auf einen Slot: Bearbeiten, Nach oben, Nach unten, Leeren.
 - F12 zeigt den nächsten, Umschalt+F12 den vorherigen belegten Slot der Gruppe, aus der das
   gezeigte Medium stammt – ringsum, Bilder eingeschlossen. Kommt das Medium nicht aus einem

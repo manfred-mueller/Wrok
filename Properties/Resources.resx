@@ -626,6 +626,8 @@ Media groups
 - New group: switches to the first empty group, asks for its name right away and then opens
   the media menu so you can fill it.
 - Play: left-click a slot or press Ctrl+1 to Ctrl+9, Ctrl+0 for slot 10.
+  From another group: hold Ctrl+Shift and press group (1-5) then slot (1-9, 0 = 10),
+  e.g. 2 then 3 = slot 3 of group 2. The active group stays.
   Right-click a slot: Edit, Move up, Move down, Clear.
 - F12 shows the next, Shift+F12 the previous filled slot of the group the current medium
   comes from – wrapping around, images included. If the medium is not from a slot, F12 starts

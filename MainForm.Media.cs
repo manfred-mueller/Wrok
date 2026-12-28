@@ -191,6 +191,9 @@ namespace Wrok
             viewer.VideoSlotRequested += slot =>
                 BeginInvoke((System.Windows.Forms.MethodInvoker)(() => PlayVideoSlot(slot - 1)));
 
+            viewer.GroupSlotRequested += (group, slot) =>
+                BeginInvoke((System.Windows.Forms.MethodInvoker)(() => PlayVideoSlot(group - 1, slot - 1)));
+
             viewer.MediaStepRequested += direction =>
                 BeginInvoke((System.Windows.Forms.MethodInvoker)(() => PlayNextMedia(direction)));
 

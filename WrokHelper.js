@@ -42,6 +42,33 @@
 
     // Strg+F11 = Vollbild, Strg+F12 = DevTools. Unabhaengig von der Makro-
     // Checkbox. Ohne Strg: F11 = Video Pause/Fortsetzen, F12 = naechstes Medium.
+    // Strg+Umschalt + zwei Ziffern = Gruppe (1-5), dann Slot (1-9, 0 = 10): Slot aus einer
+    // beliebigen Mediengruppe, ohne die aktive Gruppe zu wechseln (Host: groupSlot:G/N).
+    // e.code statt e.key: Mit Umschalt liefern die Ziffern je nach Layout Sonderzeichen.
+    var gsGroup = 0, gsTime = 0;
+    function groupSlotKey(e, send) {
+      if (!e.ctrlKey || !e.shiftKey || e.altKey) return false;
+      var m = /^Digit(\d)$/.exec(e.code || '');
+      if (!m) return false;
+      e.preventDefault();
+      e.stopPropagation();
+      var d = +m[1], now = Date.now();
+      if (gsGroup && now - gsTime <= 1500) {
+        var g = gsGroup; gsGroup = 0;
+        send('groupSlot:' + g + '/' + (d === 0 ? 10 : d));
+      } else {
+        gsGroup = (d >= 1 && d <= 5) ? d : 0;
+        gsTime = now;
+      }
+      return true;
+    }
+    window.addEventListener('keyup', function (e) {
+      if (e.key === 'Control' || e.key === 'Shift') gsGroup = 0;
+    }, true);
+    window.addEventListener('keydown', function (e) {
+        groupSlotKey(e, function (m) { try { window.chrome.webview.postMessage(m); } catch (ex) { } });
+    }, true);
+
     // Strg+1 bis Strg+9 = Video-Slot 1-9, Strg+0 = Slot 10 (Host: PlayVideoSlot).
     window.addEventListener('keydown', function (e) {
         if (!e.ctrlKey || e.altKey || e.shiftKey) return;

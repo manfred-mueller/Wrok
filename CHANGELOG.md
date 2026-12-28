@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.3.3] - 2026-12-28
+
+### Features
+- **Slots aus jeder Gruppe per Tastatur: Strg+Umschalt + Gruppe + Slot.** Strg+Umschalt halten, dann zwei Ziffern drücken – erst die Gruppe (1–5), dann den Slot (1–9, 0 = 10). `2` `3` zeigt Slot 3 aus Gruppe 2, `5` `0` Slot 10 aus Gruppe 5. Die aktive Gruppe bleibt; F12 blättert danach in der gewählten Gruppe weiter – wie bei `{slot:G/N}`. Funktioniert im Hauptfenster (beide Tabs) und im Medienfenster.
+
+### Intern
+- JS-Helper Version 19.
+
 ## [2.3.2] - 2026-12-26
 
 ### Features

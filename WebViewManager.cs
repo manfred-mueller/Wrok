@@ -29,7 +29,7 @@ namespace Wrok
 
         // Versionsnummer des JS-Helpers – erhöhen, sobald __wrokSend oder
         // __wrokEnsureFocus geändert wird.
-        private const int WrokHelperVersion = 18;
+        private const int WrokHelperVersion = 19;
 
         // ------------------------------------------------------------------
         // Felder
@@ -362,6 +362,11 @@ namespace Wrok
                     if (int.TryParse(msg["videoSlot:".Length..], out int slotNo))
                         _owner.PlayVideoSlot(slotNo - 1);
                 }
+                else if (msg != null && msg.StartsWith("groupSlot:", StringComparison.Ordinal))
+                {
+                    if (TryParseGroupSlot(msg["groupSlot:".Length..], out int g, out int n))
+                        _owner.PlayVideoSlot(g - 1, n - 1);
+                }
                 else if (msg == "switchTab")
                     _owner.SwitchTab();
                 else if (msg == "mediaNext")
@@ -621,6 +626,16 @@ namespace Wrok
                     await core.Profile.SetPermissionStateAsync(CoreWebView2PermissionKind.Microphone, origin, state);
             }
             catch (Exception ex) { Log(ex, "Mikrofon-Freigabe im Profil setzen fehlgeschlagen"); }
+        }
+
+        /// <summary>„G/N" aus Strg+Umschalt+Gruppe+Slot: Gruppe 1–5, Slot 1–10.</summary>
+        internal static bool TryParseGroupSlot(string s, out int group, out int slot)
+        {
+            group = slot = 0;
+            var parts = s.Split('/');
+            return parts.Length == 2 &&
+                   int.TryParse(parts[0], out group) && group >= 1 && group <= VideoSlotStore.GroupCount &&
+                   int.TryParse(parts[1], out slot)  && slot  >= 1 && slot  <= VideoSlotStore.SlotCount;
         }
 
         private static void ConfigureCore(CoreWebView2 core)

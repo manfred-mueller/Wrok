@@ -80,6 +80,29 @@ namespace Wrok
   var v = document.getElementById('v');
   var noop = function () {};
   function post(m) { try { window.chrome.webview.postMessage(m); } catch (e) {} }
+  // Strg+Umschalt + zwei Ziffern = Gruppe (1-5), dann Slot (1-9, 0 = 10): Slot aus einer
+  // beliebigen Mediengruppe, ohne die aktive Gruppe zu wechseln (Host: groupSlot:G/N).
+  // e.code statt e.key: Mit Umschalt liefern die Ziffern je nach Layout Sonderzeichen.
+  var gsGroup = 0, gsTime = 0;
+  function groupSlotKey(e, send) {
+    if (!e.ctrlKey || !e.shiftKey || e.altKey) return false;
+    var m = /^Digit(\d)$/.exec(e.code || '');
+    if (!m) return false;
+    e.preventDefault();
+    e.stopPropagation();
+    var d = +m[1], now = Date.now();
+    if (gsGroup && now - gsTime <= 1500) {
+      var g = gsGroup; gsGroup = 0;
+      send('groupSlot:' + g + '/' + (d === 0 ? 10 : d));
+    } else {
+      gsGroup = (d >= 1 && d <= 5) ? d : 0;
+      gsTime = now;
+    }
+    return true;
+  }
+  document.addEventListener('keyup', function (e) {
+    if (e.key === 'Control' || e.key === 'Shift') gsGroup = 0;
+  }, true);
   // Geschwindigkeit: Startwert aus dem Slot ([0.5x]), danach per Strg+Plus/Minus in
   // 0,25er-Stufen, Strg+Rücktaste = 1x. defaultPlaybackRate mitsetzen - beim Laden der Quelle
   // setzt der Browser sonst zurück. Jede Änderung wird kurz eingeblendet und dem Host
@@ -164,6 +187,7 @@ namespace Wrok
       if (e.key === '-' || k === 109 || k === 189) { e.preventDefault(); window.wrokSpeedStep(-1); return; }
       if (k === 8) { e.preventDefault(); window.wrokSpeedStep(0); return; }
     }
+    if (groupSlotKey(e, post)) return;
     if (e.ctrlKey && !e.altKey && !e.shiftKey && e.keyCode >= 48 && e.keyCode <= 57) {
       e.preventDefault();
       post('videoSlot:' + (e.keyCode === 48 ? 10 : e.keyCode - 48));
@@ -189,6 +213,29 @@ namespace Wrok
   var s = 1, tx = 0, ty = 0, fit = true, nw = 0, nh = 0, drag = null;
   var MIN = 0.05, MAX = 16, STEP = 1.15;
   function post(m) { try { window.chrome.webview.postMessage(m); } catch (e) {} }
+  // Strg+Umschalt + zwei Ziffern = Gruppe (1-5), dann Slot (1-9, 0 = 10): Slot aus einer
+  // beliebigen Mediengruppe, ohne die aktive Gruppe zu wechseln (Host: groupSlot:G/N).
+  // e.code statt e.key: Mit Umschalt liefern die Ziffern je nach Layout Sonderzeichen.
+  var gsGroup = 0, gsTime = 0;
+  function groupSlotKey(e, send) {
+    if (!e.ctrlKey || !e.shiftKey || e.altKey) return false;
+    var m = /^Digit(\d)$/.exec(e.code || '');
+    if (!m) return false;
+    e.preventDefault();
+    e.stopPropagation();
+    var d = +m[1], now = Date.now();
+    if (gsGroup && now - gsTime <= 1500) {
+      var g = gsGroup; gsGroup = 0;
+      send('groupSlot:' + g + '/' + (d === 0 ? 10 : d));
+    } else {
+      gsGroup = (d >= 1 && d <= 5) ? d : 0;
+      gsTime = now;
+    }
+    return true;
+  }
+  document.addEventListener('keyup', function (e) {
+    if (e.key === 'Control' || e.key === 'Shift') gsGroup = 0;
+  }, true);
   function apply() { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; }
   function fitView() {
     if (!nw) return;
@@ -234,6 +281,7 @@ namespace Wrok
     if (e.ctrlKey && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); post('pin'); return; }
     if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); fitView(); return; }
     if (e.key === 'F12' && !e.ctrlKey && !e.altKey) { e.preventDefault(); post(e.shiftKey ? 'mediaPrev' : 'mediaNext'); return; }
+    if (groupSlotKey(e, post)) return;
     if (e.ctrlKey && !e.altKey && !e.shiftKey && e.keyCode >= 48 && e.keyCode <= 57) {
       e.preventDefault();
       post('videoSlot:' + (e.keyCode === 48 ? 10 : e.keyCode - 48));
@@ -272,6 +320,13 @@ namespace Wrok
 
         /// <summary>Wird gemeldet, wenn Strg+1 bis Strg+9 (1 bis 9) oder Strg+0 (10) im Fenster gedrückt wird.</summary>
         public event Action<int>? VideoSlotRequested;
+
+        /// <summary>Strg+Umschalt+Gruppe+Slot: Gruppe 1–5, Slot 1–10.</summary>
+        public event Action<int, int>? GroupSlotRequested;
+
+        // Erste Ziffer von Strg+Umschalt+Gruppe+Slot, solange das Fenster selbst den Fokus hat.
+        private int _gsGroup;
+        private DateTime _gsTime;
 
         /// <summary>
         /// Wird gemeldet, wenn F12 (+1, nächstes Medium) oder Umschalt+F12 (-1,
@@ -421,6 +476,13 @@ namespace Wrok
             if (msg == "mediaNext" || msg == "mediaPrev")
             {
                 MediaStepRequested?.Invoke(msg == "mediaPrev" ? -1 : 1);
+                return;
+            }
+
+            if (msg.StartsWith("groupSlot:", StringComparison.Ordinal))
+            {
+                if (WebViewManager.TryParseGroupSlot(msg["groupSlot:".Length..], out int g, out int n))
+                    GroupSlotRequested?.Invoke(g, n);
                 return;
             }
 
@@ -587,6 +649,23 @@ namespace Wrok
 
         private void OnKeyDown(object? sender, KeyEventArgs e)
         {
+            if (e.Control && e.Shift && !e.Alt && e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9)
+            {
+                e.SuppressKeyPress = true;
+                int d = (int)e.KeyCode - (int)Keys.D0;
+                if (_gsGroup != 0 && (DateTime.UtcNow - _gsTime).TotalMilliseconds <= 1500)
+                {
+                    int g = _gsGroup; _gsGroup = 0;
+                    GroupSlotRequested?.Invoke(g, d == 0 ? 10 : d);
+                }
+                else
+                {
+                    _gsGroup = d is >= 1 and <= 5 ? d : 0;
+                    _gsTime  = DateTime.UtcNow;
+                }
+                return;
+            }
+
             if (e.Control && !e.Shift && !e.Alt && e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9)
             {
                 e.SuppressKeyPress = true;
