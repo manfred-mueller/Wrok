@@ -23,7 +23,7 @@ Er arbeitet komplett ohne API-Zugriff und bietet folgende Funktionen:
 * Makro-Variablen: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`, `{slot:G/N}`
 * Boss-Taste **Strg + Leertaste** (sofortiges Minimieren/Wiederherstellen)
 * Panikschalter **Strg + Umschalt + Leertaste** beendet Wrok sofort, ohne Nachfrage
-* Medien-Menü mit fünf Mediengruppen zu je zehn Slots, abrufbar per **Strg+1** bis **Strg+9** und **Strg+0**, **F12** / **Umschalt+F12** schalten zum nächsten / vorherigen Slot
+* Medien-Menü mit zehn Mediengruppen zu je zehn Slots, abrufbar per **Strg+1** bis **Strg+9** und **Strg+0**, **F12** / **Umschalt+F12** schalten zum nächsten / vorherigen Slot
 * Medienansicht für Bilder, Videos und Audio, links auf voller Bildschirmhöhe – Videos im Endlos-Loop
 * Automatische Fensterminimierung nach einstellbarem Inaktivitäts-Zeitraum
 * Speichern von Fenstergröße, -position und Maximierungsstatus
@@ -84,7 +84,7 @@ Makrotext darf folgende Platzhalter enthalten, die unmittelbar vor dem Senden au
 |`{username}`|Windows-Benutzername|
 |`{clipboard}`|Aktueller Text aus der Zwischenablage|
 |`{slot:N}`|Nichts – nach dem Senden zeigt das Medienfenster Slot N (1–10) der aktiven Mediengruppe. Besteht das Makro nur daraus, wird nur der Slot gezeigt.|
-|`{slot:G/N}`|Wie `{slot:N}`, aber Slot N aus Gruppe G (1–5), z. B. `{slot:2/3}`. So kann das Makro einer Figur Medien aus einer anderen Gruppe zeigen. Die aktive Gruppe bleibt; `F12` blättert danach in Gruppe G.|
+|`{slot:G/N}`|Wie `{slot:N}`, aber Slot N aus Gruppe G (1–10), z. B. `{slot:2/3}`. So kann das Makro einer Figur Medien aus einer anderen Gruppe zeigen. Die aktive Gruppe bleibt; `F12` blättert danach in Gruppe G.|
 
 Der Eingabedialog ist mehrzeilig und in der Größe veränderbar: `Enter` erzeugt einen Zeilenumbruch, **`Strg+Enter` sendet**, `Esc` bricht ab.
 
@@ -123,17 +123,18 @@ Ziehen mit der linken Maustaste verschiebt ein Bild.
 
 ### Medien-Menü
 
-Es gibt fünf Mediengruppen, etwa für verschiedene Geschichten oder Figuren. Jede Gruppe hat zehn Slots mit Namen und Adresse. Die Adresse kann ein Link oder eine lokale Datei sein, Video oder Bild. Lokale Dateien liegen im Ordner der Gruppe innerhalb des geschützten Medienordners (siehe *Medienschutz*); der Ordner trägt den Namen der Gruppe. Liegt eine Datei woanders, bietet Wrok an, sie dorthin zu kopieren. Liegt dieselbe Datei dort schon, wird sie wiederverwendet. Dateien, die kein Slot mehr verwendet, entfernt *Werkzeuge → Medien aufräumen…* (siehe *Medienschutz*).
+Es gibt zehn Mediengruppen, etwa für verschiedene Geschichten oder Figuren. Jede Gruppe hat zehn Slots mit Namen und Adresse. Die Adresse kann ein Link oder eine lokale Datei sein, Video oder Bild. Lokale Dateien liegen im Ordner der Gruppe innerhalb des geschützten Medienordners (siehe *Medienschutz*); der Ordner trägt den Namen der Gruppe. Liegt eine Datei woanders, bietet Wrok an, sie dorthin zu kopieren. Liegt dieselbe Datei dort schon, wird sie wiederverwendet. Dateien, die kein Slot mehr verwendet, entfernt *Werkzeuge → Medien aufräumen…* (siehe *Medienschutz*).
 
 Der erste Eintrag im Medien-Menü trägt den Namen der aktiven Gruppe und klappt zu den übrigen auf – wie bei den Makro-Profilen. Leere Gruppen sind ausgeblendet; *Neue Gruppe* wechselt zur ersten freien, fragt gleich nach dem Namen und öffnet danach das Medien-Menü mit der neuen Gruppe. Umgeschaltet wird nur über das Tray-Menü.
 
 * **Abspielen:** Linksklick auf einen Slot im Menü *Medien* oder `Strg+1` bis `Strg+9` (Slot 1–9) bzw. `Strg+0` (Slot 10) der aktiven Gruppe. Das gilt auch aus dem Medienfenster heraus.
-* **Slot aus einer anderen Gruppe:** `Strg+Umschalt` halten und zwei Ziffern drücken – erst die Gruppe (1–5), dann den Slot (1–9, 0 = 10). `2` `3` zeigt Slot 3 aus Gruppe 2. Die aktive Gruppe bleibt; `F12` blättert danach in dieser Gruppe weiter.
+* **Slot aus einer anderen Gruppe:** `Strg+Umschalt` halten und zwei Ziffern drücken – erst die Gruppe (1–9, 0 = 10), dann den Slot (1–9, 0 = 10). `2` `3` zeigt Slot 3 aus Gruppe 2, `0` `5` Slot 5 aus Gruppe 10. Die aktive Gruppe bleibt; `F12` blättert danach in dieser Gruppe weiter. Die zweite Ziffer darf auch ohne Umschalt kommen (innerhalb von 1,5 Sekunden), die Ziffern im Nummernblock zählen ebenfalls.
+  *Hinweis:* Windows reserviert `Strg+Umschalt+0` für den Wechsel des Tastaturlayouts und gibt es nicht an Programme weiter. Für Slot 10 deshalb nach der Gruppe Umschalt loslassen und `Strg+0` drücken, für Gruppe 10 die `0` im Nummernblock nehmen. Oder unter *Einstellungen → Zeit und Sprache → Eingabe → Erweiterte Tastatureinstellungen → Abkürzungstasten für Eingabesprachen → Tastenfolge ändern* beide Kürzel auf „Nicht zugewiesen“ setzen.
 * **Weiterschalten:** `F12` zeigt den nächsten, `Umschalt+F12` den vorherigen belegten Slot – in der Gruppe, aus der das gerade gezeigte Medium stammt, ringsum (nach Slot 10 wieder Slot 1), Bilder eingeschlossen. Ist etwas anderes offen (z. B. über `Strg+Ö`), beginnt `F12` beim ersten, `Umschalt+F12` beim letzten belegten Slot der aktiven Gruppe. Ohne Medienfenster passiert nichts. Der Fenstertitel zeigt Gruppe und Slot, z. B. „Meine Story · 3: Strand“.
 * **Rechtsklick auf einen Slot:** kleines Menü mit *Bearbeiten…*, *Nach oben*, *Nach unten* und *Leeren*. Danach öffnet sich das Medien-Menü wieder, nach *Bearbeiten…* auch bei Abbrechen. Die Datei eines geleerten Slots bleibt liegen, bis *Werkzeuge → Medien aufräumen…* sie entfernt.
 * **Umbenennen:** *Medien → \[aktive Gruppe] → Aktive Gruppe umbenennen*. Der Gruppenordner zieht mit um.
 * **Links als Dateien sichern:** *Medien → Links als Dateien sichern…* listet die Slots der aktiven Gruppe, die auf Links zeigen. Die ausgewählten werden über die Grok-Anmeldung heruntergeladen und im Gruppenordner abgelegt; der Slot zeigt danach auf die Datei, Haltepunkte bleiben erhalten. Das klappt nur bei direkten Bild- oder Videolinks.
-* **Import/Export:** *Medien → Gruppe importieren/exportieren*. *Gruppe exportieren* schreibt die aktive Gruppe als ZIP (höchste Kompression) mit Namen, Slots und allen lokalen Dateien, *Alle Gruppen exportieren* alle fünf in eine Datei – ideal als Datensicherung. *Importieren* erkennt selbst, was die Datei enthält: Eine Gruppe ersetzt die aktive Gruppe, eine Gesamtsicherung alle Gruppen; die Dateien landen jeweils im Gruppenordner. Exportdateien bis Wrok 1.9 (`.json`, ohne Dateien) lassen sich weiterhin importieren.
+* **Import/Export:** *Medien → Gruppe importieren/exportieren*. *Gruppe exportieren* schreibt die aktive Gruppe als ZIP (höchste Kompression) mit Namen, Slots und allen lokalen Dateien, *Alle Gruppen exportieren* alle zehn in eine Datei – ideal als Datensicherung. *Importieren* erkennt selbst, was die Datei enthält: Bei einer einzelnen Gruppe fragt Wrok, ob sie **in eine neue Gruppe** (erste freie, mit dem Namen aus der Sicherung; Wrok wechselt dorthin) oder **in die aktive Gruppe** (ersetzt deren Slots) soll. Eine Gesamtsicherung ersetzt alle Gruppen; die Dateien landen jeweils im Gruppenordner. Exportdateien bis Wrok 1.9 (`.json`, ohne Dateien) lassen sich weiterhin importieren.
 
 ### Medienschutz
 
@@ -202,7 +203,7 @@ Wrok sieht beim Start (höchstens einmal täglich) nach, ob auf GitHub eine neue
 It works entirely without API access and offers the following features:
 
 * Up to ten freely assignable macros per profile, reachable via **F1** to **F10** (can be switched on in the tray menu)
-* Media menu with five media groups of ten slots each, playable via **Ctrl+1** to **Ctrl+9** and **Ctrl+0**, **F12** / **Shift+F12** move to the next / previous slot
+* Media menu with ten media groups of ten slots each, playable via **Ctrl+1** to **Ctrl+9** and **Ctrl+0**, **F12** / **Shift+F12** move to the next / previous slot
 * Video stop points: add a list such as `[5, 35, 1:41]` after the video address; playback pauses at each time, **F11** continues to the next one
 * Macro variables: `{input}`, `{date}`, `{time}`, `{day}`, `{username}`, `{clipboard}`, `{slot:N}`, `{slot:G/N}`
 * Boss key **Ctrl + Spacebar** (instant minimize/restore)
@@ -272,7 +273,7 @@ The input dialog is multi-line and resizable: `Enter` inserts a line break, **`C
 | `{username}` | Windows user name |
 | `{clipboard}` | Current clipboard text |
 | `{slot:N}` | Nothing – after sending, the media window shows slot N (1–10) of the active media group. If the macro consists only of it, only the slot is shown. |
-| `{slot:G/N}` | Like `{slot:N}`, but slot N of group G (1–5), e.g. `{slot:2/3}`. A character's macro can thus show media from another group. The active group stays; `F12` then pages through group G. |
+| `{slot:G/N}` | Like `{slot:N}`, but slot N of group G (1–10), e.g. `{slot:2/3}`. A character's macro can thus show media from another group. The active group stays; `F12` then pages through group G. |
 
 Inputs with different labels are asked one after another; identical labels are asked once and the value goes into every spot. An empty input leaves no double space, and a line that held only the placeholder is removed.
 
@@ -308,17 +309,18 @@ Drag with the left mouse button to pan an image.
 
 ### Media menu
 
-There are five media groups, e.g. for different stories or characters. Each group has ten slots with a name and an address. The address can be a link or a local file, video or image. Local files are kept in the group's folder inside the protected media folder (see *Media protection*); the folder is named after the group. If a file is elsewhere, Wrok offers to copy it there. If the same file is already there, it is reused. Files no slot uses any more are removed with *Werkzeuge → Medien aufräumen…* (see *Media protection*).
+There are ten media groups, e.g. for different stories or characters. Each group has ten slots with a name and an address. The address can be a link or a local file, video or image. Local files are kept in the group's folder inside the protected media folder (see *Media protection*); the folder is named after the group. If a file is elsewhere, Wrok offers to copy it there. If the same file is already there, it is reused. Files no slot uses any more are removed with *Werkzeuge → Medien aufräumen…* (see *Media protection*).
 
 The first entry of the media menu shows the name of the active group and expands to the others – just like the macro profiles. Empty groups are hidden; *Neue Gruppe* switches to the first free one, asks for its name right away and then opens the media menu with the new group. Groups are switched in the tray menu only.
 
 * **Play:** Left-click a slot in the *Media* menu or press `Ctrl+1` to `Ctrl+9` (slots 1–9) or `Ctrl+0` (slot 10) of the active group. This also works from the media window.
-* **Slot from another group:** hold `Ctrl+Shift` and press two digits – first the group (1–5), then the slot (1–9, 0 = 10). `2` `3` shows slot 3 of group 2. The active group stays; `F12` then pages through that group.
+* **Slot from another group:** hold `Ctrl+Shift` and press two digits – first the group (1–9, 0 = 10), then the slot (1–9, 0 = 10). `2` `3` shows slot 3 of group 2, `0` `5` slot 5 of group 10. The active group stays; `F12` then pages through that group. The second digit may also come without Shift (within 1.5 seconds); numpad digits count too.
+  *Note:* Windows reserves `Ctrl+Shift+0` for switching the keyboard layout and does not pass it on to programs. For slot 10, release Shift after the group and press `Ctrl+0`; for group 10 use the numpad `0`. Or set both shortcuts to "Not assigned" under *Settings → Time & language → Typing → Advanced keyboard settings → Input language hot keys → Change key sequence*.
 * **Next/previous:** `F12` shows the next, `Shift+F12` the previous filled slot – in the group the current medium comes from, wrapping around, images included. If something else is open (e.g. via `Ctrl+Ö`), `F12` starts with the first, `Shift+F12` with the last filled slot of the active group. Without a media window nothing happens. The window title shows group and slot, e.g. "My story · 3: Beach".
 * **Right-click a slot:** small menu with *Edit…*, *Move up*, *Move down* and *Clear*. Afterwards the media menu opens again, after *Edit…* even when cancelled. The file of a cleared slot stays until *Werkzeuge → Medien aufräumen…* removes it.
 * **Rename:** *Medien → \[active group] → Aktive Gruppe umbenennen*. The group folder is renamed along with it.
 * **Save links as files:** *Medien → Links als Dateien sichern…* lists the slots of the active group that point to links. The selected ones are downloaded through your Grok sign-in and stored in the group folder; the slot then points to the file, stop points are kept. This only works for direct image or video links.
-* **Import/Export:** *Medien → Gruppe importieren/exportieren*. *Export group* writes the active group as a ZIP (maximum compression) with its name, slots and all local files, *Export all groups* all five into one file – ideal as a backup. *Import* detects what the file contains: a single group replaces the active group, a full backup replaces all groups; the files go into the group folders. Export files up to Wrok 1.9 (`.json`, without files) can still be imported.
+* **Import/Export:** *Medien → Gruppe importieren/exportieren*. *Export group* writes the active group as a ZIP (maximum compression) with its name, slots and all local files, *Export all groups* all ten into one file – ideal as a backup. *Import* detects what the file contains: for a single group Wrok asks whether it goes **into a new group** (the first free one, with the name from the backup; Wrok switches to it) or **into the active group** (replacing its slots). A full backup replaces all groups; the files go into the group folders. Export files up to Wrok 1.9 (`.json`, without files) can still be imported.
 
 ### Media protection
 

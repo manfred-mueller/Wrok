@@ -626,8 +626,10 @@ Media groups
 - New group: switches to the first empty group, asks for its name right away and then opens
   the media menu so you can fill it.
 - Play: left-click a slot or press Ctrl+1 to Ctrl+9, Ctrl+0 for slot 10.
-  From another group: hold Ctrl+Shift and press group (1-5) then slot (1-9, 0 = 10),
+  From another group: hold Ctrl+Shift and press group (1-9, 0 = 10) then slot (1-9, 0 = 10),
   e.g. 2 then 3 = slot 3 of group 2. The active group stays.
+  The second digit also works without Shift. Windows intercepts Ctrl+Shift+0: for slot 10
+  press Ctrl+0 after the group, for group 10 use the numpad 0.
   Right-click a slot: Edit, Move up, Move down, Clear.
 - F12 shows the next, Shift+F12 the previous filled slot of the group the current medium
   comes from – wrapping around, images included. If the medium is not from a slot, F12 starts
@@ -637,8 +639,9 @@ Media groups
 - "Save links as files" downloads selected image and video links of the active group through
   your Grok sign-in and stores them in the group folder. Stop points are kept.
 - "Import/export group": "Export group" backs up the active group including its files as a
-  ZIP, "Export all groups" all five in one file. "Import" detects what the file contains and
-  replaces the active group or all groups. Export files up to Wrok 1.9 (.json) can still be
+  ZIP, "Export all groups" all ten in one file. "Import" detects what the file contains and
+  for a single group asks "Into new group" (first free one, Wrok switches to it) or
+  "Into active group" (replaces its slots). A full backup replaces all groups. Export files up to Wrok 1.9 (.json) can still be
   imported.
 
 Media protection
@@ -1048,7 +1051,7 @@ Media slots only accept files from the media folder. Place a copy there now?</va
     <value>Export all groups (ZIP)…</value>
   </data>
   <data name="MediaAllGroupsImportConfirm" xml:space="preserve">
-    <value>This file is a backup of all groups. All five media groups will be replaced. Continue?</value>
+    <value>This file is a backup of all groups. All media groups will be replaced. Continue?</value>
   </data>
   <data name="VideoSlotEdit" xml:space="preserve">
     <value>Edit…</value>
@@ -1082,5 +1085,17 @@ Media slots only accept files from the media folder. Place a copy there now?</va
   </data>
   <data name="MicrophoneBlockHint" xml:space="preserve">
     <value>Grok gets no access to the microphone – e.g. voice mode no longer starts when headphones connect. Other programs are not affected.</value>
+  </data>
+  <data name="MediaImportTargetQuestion" xml:space="preserve">
+    <value>Where should the group be imported?</value>
+  </data>
+  <data name="MediaImportTargetHint" xml:space="preserve">
+    <value>"Into new group" adds another group and switches to it. "Into active group" replaces the slots of "{0}".</value>
+  </data>
+  <data name="MediaImportIntoNew" xml:space="preserve">
+    <value>Into new group</value>
+  </data>
+  <data name="MediaImportIntoActive" xml:space="preserve">
+    <value>Into active group ({0})</value>
   </data>
 </root>

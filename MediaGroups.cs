@@ -27,7 +27,7 @@ namespace Wrok
     internal static class VideoSlotStore
     {
         public const int SlotCount  = 10;
-        public const int GroupCount = 5;
+        public const int GroupCount = 10;
 
         private const int FileFormatVersion   = 2;
         private const int ArchiveFormatVersion = 1;

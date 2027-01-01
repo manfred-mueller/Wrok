@@ -1150,7 +1150,7 @@ namespace Wrok.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die This file is a backup of all groups. All five media groups will be replaced. Continue? ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die This file is a backup of all groups. All media groups will be replaced. Continue? ähnelt.
         /// </summary>
         public static string MediaAllGroupsImportConfirm {
             get {
@@ -1351,6 +1351,42 @@ namespace Wrok.Properties {
         public static string MediaGroupZipFilter {
             get {
                 return ResourceManager.GetString("MediaGroupZipFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Into active group ({0}) ähnelt.
+        /// </summary>
+        public static string MediaImportIntoActive {
+            get {
+                return ResourceManager.GetString("MediaImportIntoActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Into new group ähnelt.
+        /// </summary>
+        public static string MediaImportIntoNew {
+            get {
+                return ResourceManager.GetString("MediaImportIntoNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die &quot;Into new group&quot; adds another group and switches to it. &quot;Into active group&quot; replaces the slots of &quot;{0}&quot;. ähnelt.
+        /// </summary>
+        public static string MediaImportTargetHint {
+            get {
+                return ResourceManager.GetString("MediaImportTargetHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Where should the group be imported? ähnelt.
+        /// </summary>
+        public static string MediaImportTargetQuestion {
+            get {
+                return ResourceManager.GetString("MediaImportTargetQuestion", resourceCulture);
             }
         }
         

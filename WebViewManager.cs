@@ -29,7 +29,7 @@ namespace Wrok
 
         // Versionsnummer des JS-Helpers – erhöhen, sobald __wrokSend oder
         // __wrokEnsureFocus geändert wird.
-        private const int WrokHelperVersion = 19;
+        private const int WrokHelperVersion = 22;
 
         // ------------------------------------------------------------------
         // Felder
@@ -628,7 +628,7 @@ namespace Wrok
             catch (Exception ex) { Log(ex, "Mikrofon-Freigabe im Profil setzen fehlgeschlagen"); }
         }
 
-        /// <summary>„G/N" aus Strg+Umschalt+Gruppe+Slot: Gruppe 1–5, Slot 1–10.</summary>
+        /// <summary>„G/N" aus Strg+Umschalt+Gruppe+Slot: Gruppe 1–10, Slot 1–10.</summary>
         internal static bool TryParseGroupSlot(string s, out int group, out int slot)
         {
             group = slot = 0;
@@ -808,12 +808,17 @@ namespace Wrok
             var clickScript = @"
 (function(){
   try {
+    // Eingabefeld schon leer: Die Nachricht ist bereits gesendet (z. B. durch __wrokSend).
+    // Dann NICHT noch einmal klicken – an der Stelle sitzt jetzt Groks Sprachmodus-Knopf.
+    if (window.__wrokComposerHasText && !window.__wrokComposerHasText()) return true;
+    var isVoice = window.__wrokIsVoiceButton || function(){ return false; };
     var sel = 'button[type=submit], button[aria-label*=""send"" i], button[aria-label*=""submit"" i], button[aria-label*=""absenden"" i], button[class*=""send"" i], [role=button][aria-label*=""send"" i]';
-    var btn = document.querySelector(sel);
+    var btn = window.__wrokFindSendButton ? window.__wrokFindSendButton() : document.querySelector(sel);
     if (!btn) {
       var candidates = Array.from(document.querySelectorAll('button, [role=button]'));
       for (var i=0;i<candidates.length;i++){
         try {
+          if (isVoice(candidates[i])) continue;
           var txt = ((candidates[i].innerText || candidates[i].getAttribute('aria-label') || candidates[i].title) + '').toLowerCase();
           if (txt.indexOf('absend') !== -1 || txt.indexOf('send') !== -1 || txt.indexOf('submit') !== -1) { btn = candidates[i]; break; }
         } catch(e){}

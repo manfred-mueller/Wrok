@@ -6,7 +6,7 @@ namespace Wrok
     public partial class MainForm
     {
         // ------------------------------------------------------------------
-        // Medien-Menü: fünf Gruppen mit je zehn Schnellwahl-Slots
+        // Medien-Menü: zehn Gruppen mit je zehn Schnellwahl-Slots
         // (Speicher, Gruppenordner, Export/Import: siehe MediaGroups.cs)
         // ------------------------------------------------------------------
 
@@ -178,6 +178,28 @@ namespace Wrok
             }
         }
 
+        /// <summary>
+        /// Fragt, ob eine einzelne Gruppe die aktive Gruppe ersetzen oder in die freie Gruppe
+        /// <paramref name="free"/> gehen soll. Liefert die Zielgruppe oder -1 (Abbrechen).
+        /// </summary>
+        private int AskImportTarget(int active, int free)
+        {
+            var btnNew    = new TaskDialogButton(Properties.Resources.MediaImportIntoNew);
+            var btnActive = new TaskDialogButton(string.Format(Properties.Resources.MediaImportIntoActive,
+                                                               VideoSlotStore.GroupLabel(active)));
+            var page = new TaskDialogPage
+            {
+                Caption       = Properties.Resources.VideosMenu,
+                Heading       = Properties.Resources.MediaImportTargetQuestion,
+                Text          = string.Format(Properties.Resources.MediaImportTargetHint, VideoSlotStore.GroupLabel(active)),
+                Icon          = TaskDialogIcon.Information,
+                Buttons       = { btnNew, btnActive, TaskDialogButton.Cancel },
+                DefaultButton = btnNew
+            };
+            var result = Dialogs.IsUsableOwner(this) ? TaskDialog.ShowDialog(this, page) : TaskDialog.ShowDialog(page);
+            return result == btnNew ? free : result == btnActive ? active : -1;
+        }
+
         private async void ImportVideoSlots()
         {
             int group = VideoSlotStore.ActiveGroup;
@@ -200,11 +222,26 @@ namespace Wrok
                 return;
             }
 
-            string confirm = kind == VideoSlotStore.ArchiveKind.AllGroups
-                ? Properties.Resources.MediaAllGroupsImportConfirm
-                : string.Format(Properties.Resources.VideosImportConfirm, VideoSlotStore.GroupLabel(group));
-            if (MessageBox.Show(this, confirm, Properties.Resources.VideosMenu,
-                                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            // Eine einzelne Gruppe kann die aktive ersetzen oder in eine freie Gruppe gehen –
+            // das fragen wir, sofern die aktive Gruppe belegt ist und noch eine frei ist.
+            bool intoNew = false;
+            int free = kind != VideoSlotStore.ArchiveKind.AllGroups && VideoSlotStore.IsGroupUsed(group)
+                ? VideoSlotStore.FirstUnusedGroup(group) : -1;
+            if (free >= 0)
+            {
+                int target = AskImportTarget(group, free);
+                if (target < 0) return;
+                intoNew = target != group;
+                group   = target;
+            }
+            else
+            {
+                string confirm = kind == VideoSlotStore.ArchiveKind.AllGroups
+                    ? Properties.Resources.MediaAllGroupsImportConfirm
+                    : string.Format(Properties.Resources.VideosImportConfirm, VideoSlotStore.GroupLabel(group));
+                if (MessageBox.Show(this, confirm, Properties.Resources.VideosMenu,
+                                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            }
 
             try
             {
@@ -236,6 +273,8 @@ namespace Wrok
                     text = string.Format(Properties.Resources.MediaGroupImportDone, files);
                 }
 
+                // In eine neue Gruppe importiert: gleich dorthin wechseln.
+                if (intoNew) VideoSlotStore.SetActiveGroup(group);
                 RefreshVideosMenu();
                 MessageBox.Show(this, text, Properties.Resources.VideosMenu, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }

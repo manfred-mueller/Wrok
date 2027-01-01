@@ -631,8 +631,10 @@ Mediengruppen
 - Neue Gruppe: wechselt zur ersten leeren Gruppe, fragt gleich nach dem Namen und öffnet
   danach das Medien-Menü zum Befüllen.
 - Abspielen: Linksklick auf einen Slot oder Strg+1 bis Strg+9, Strg+0 für Slot 10.
-  Aus einer anderen Gruppe: Strg+Umschalt halten, Gruppe (1-5) und Slot (1-9, 0 = 10)
+  Aus einer anderen Gruppe: Strg+Umschalt halten, Gruppe (1-9, 0 = 10) und Slot (1-9, 0 = 10)
   nacheinander drücken, z. B. 2 und 3 = Slot 3 aus Gruppe 2. Die aktive Gruppe bleibt.
+  Die zweite Ziffer geht auch ohne Umschalt. Windows fängt Strg+Umschalt+0 ab: Slot 10
+  deshalb mit Strg+0 nach der Gruppe, Gruppe 10 mit der 0 im Nummernblock.
   Rechtsklick auf einen Slot: Bearbeiten, Nach oben, Nach unten, Leeren.
 - F12 zeigt den nächsten, Umschalt+F12 den vorherigen belegten Slot der Gruppe, aus der das
   gezeigte Medium stammt – ringsum, Bilder eingeschlossen. Kommt das Medium nicht aus einem
@@ -643,8 +645,10 @@ Mediengruppen
 - "Links als Dateien sichern" lädt ausgewählte Bild- und Videolinks der aktiven Gruppe über
   die Grok-Anmeldung herunter und legt sie im Gruppenordner ab. Haltepunkte bleiben erhalten.
 - "Gruppe importieren/exportieren": "Gruppe exportieren" sichert die aktive Gruppe samt
-  Dateien als ZIP, "Alle Gruppen exportieren" alle fünf in einer Datei. "Importieren" erkennt
-  selbst, was die Datei enthält, und ersetzt die aktive Gruppe bzw. alle Gruppen.
+  Dateien als ZIP, "Alle Gruppen exportieren" alle zehn in einer Datei. "Importieren" erkennt
+  selbst, was die Datei enthält. Bei einer einzelnen Gruppe fragt Wrok: "In neue Gruppe"
+  (erste freie, Wrok wechselt dorthin) oder "In aktive Gruppe" (ersetzt deren Slots).
+  Eine Gesamtsicherung ersetzt alle Gruppen.
   Exportdateien bis Wrok 1.9 (.json) lassen sich weiterhin importieren.
 
 Medienschutz
@@ -1055,7 +1059,7 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
     <value>Alle Gruppen exportieren (ZIP)…</value>
   </data>
   <data name="MediaAllGroupsImportConfirm" xml:space="preserve">
-    <value>Die Datei ist eine Sicherung aller Gruppen. Alle fünf Mediengruppen werden ersetzt. Fortfahren?</value>
+    <value>Die Datei ist eine Sicherung aller Gruppen. Alle Mediengruppen werden ersetzt. Fortfahren?</value>
   </data>
   <data name="VideoSlotEdit" xml:space="preserve">
     <value>Bearbeiten…</value>
@@ -1089,5 +1093,17 @@ Medien-Slots akzeptieren nur Dateien aus dem Medienordner. Jetzt eine Kopie dort
   </data>
   <data name="MicrophoneBlockHint" xml:space="preserve">
     <value>Grok bekommt keinen Zugriff aufs Mikrofon – der Sprachmodus startet z. B. nicht mehr beim Verbinden von Kopfhörern. Andere Programme sind nicht betroffen.</value>
+  </data>
+  <data name="MediaImportTargetQuestion" xml:space="preserve">
+    <value>Wohin soll die Gruppe importiert werden?</value>
+  </data>
+  <data name="MediaImportTargetHint" xml:space="preserve">
+    <value>„In neue Gruppe“ legt eine weitere Gruppe an und wechselt dorthin. „In aktive Gruppe“ ersetzt die Slots von „{0}“.</value>
+  </data>
+  <data name="MediaImportIntoNew" xml:space="preserve">
+    <value>In neue Gruppe</value>
+  </data>
+  <data name="MediaImportIntoActive" xml:space="preserve">
+    <value>In aktive Gruppe ({0})</value>
   </data>
 </root>

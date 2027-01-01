@@ -80,29 +80,33 @@ namespace Wrok
   var v = document.getElementById('v');
   var noop = function () {};
   function post(m) { try { window.chrome.webview.postMessage(m); } catch (e) {} }
-  // Strg+Umschalt + zwei Ziffern = Gruppe (1-5), dann Slot (1-9, 0 = 10): Slot aus einer
+  // Strg+Umschalt + zwei Ziffern = Gruppe (1-9, 0 = 10), dann Slot (1-9, 0 = 10): Slot aus einer
   // beliebigen Mediengruppe, ohne die aktive Gruppe zu wechseln (Host: groupSlot:G/N).
   // e.code statt e.key: Mit Umschalt liefern die Ziffern je nach Layout Sonderzeichen.
+  // Auch die Ziffern im Nummernblock zählen.
   var gsGroup = 0, gsTime = 0;
   function groupSlotKey(e, send) {
-    if (!e.ctrlKey || !e.shiftKey || e.altKey) return false;
-    var m = /^Digit(\d)$/.exec(e.code || '');
+    if (e.altKey) return false;
+    var m = /^(?:Digit|Numpad)(\d)$/.exec(e.code || '');
     if (!m) return false;
-    e.preventDefault();
-    e.stopPropagation();
     var d = +m[1], now = Date.now();
+    // Zweite Ziffer: auch ohne Umschalt (oder ganz ohne Strg), solange sie rechtzeitig kommt.
+    // Windows reserviert Strg+Umschalt+0 für den Tastaturlayout-Wechsel - so geht Slot 10 trotzdem.
     if (gsGroup && now - gsTime <= 1500) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
       var g = gsGroup; gsGroup = 0;
       send('groupSlot:' + g + '/' + (d === 0 ? 10 : d));
-    } else {
-      gsGroup = (d >= 1 && d <= 5) ? d : 0;
-      gsTime = now;
+      return true;
     }
+    gsGroup = 0;
+    if (!e.ctrlKey || !e.shiftKey) return false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    gsGroup = d === 0 ? 10 : d;   // Gruppe 1-9, 0 = Gruppe 10
+    gsTime = now;
     return true;
   }
-  document.addEventListener('keyup', function (e) {
-    if (e.key === 'Control' || e.key === 'Shift') gsGroup = 0;
-  }, true);
   // Geschwindigkeit: Startwert aus dem Slot ([0.5x]), danach per Strg+Plus/Minus in
   // 0,25er-Stufen, Strg+Rücktaste = 1x. defaultPlaybackRate mitsetzen - beim Laden der Quelle
   // setzt der Browser sonst zurück. Jede Änderung wird kurz eingeblendet und dem Host
@@ -213,29 +217,33 @@ namespace Wrok
   var s = 1, tx = 0, ty = 0, fit = true, nw = 0, nh = 0, drag = null;
   var MIN = 0.05, MAX = 16, STEP = 1.15;
   function post(m) { try { window.chrome.webview.postMessage(m); } catch (e) {} }
-  // Strg+Umschalt + zwei Ziffern = Gruppe (1-5), dann Slot (1-9, 0 = 10): Slot aus einer
+  // Strg+Umschalt + zwei Ziffern = Gruppe (1-9, 0 = 10), dann Slot (1-9, 0 = 10): Slot aus einer
   // beliebigen Mediengruppe, ohne die aktive Gruppe zu wechseln (Host: groupSlot:G/N).
   // e.code statt e.key: Mit Umschalt liefern die Ziffern je nach Layout Sonderzeichen.
+  // Auch die Ziffern im Nummernblock zählen.
   var gsGroup = 0, gsTime = 0;
   function groupSlotKey(e, send) {
-    if (!e.ctrlKey || !e.shiftKey || e.altKey) return false;
-    var m = /^Digit(\d)$/.exec(e.code || '');
+    if (e.altKey) return false;
+    var m = /^(?:Digit|Numpad)(\d)$/.exec(e.code || '');
     if (!m) return false;
-    e.preventDefault();
-    e.stopPropagation();
     var d = +m[1], now = Date.now();
+    // Zweite Ziffer: auch ohne Umschalt (oder ganz ohne Strg), solange sie rechtzeitig kommt.
+    // Windows reserviert Strg+Umschalt+0 für den Tastaturlayout-Wechsel - so geht Slot 10 trotzdem.
     if (gsGroup && now - gsTime <= 1500) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
       var g = gsGroup; gsGroup = 0;
       send('groupSlot:' + g + '/' + (d === 0 ? 10 : d));
-    } else {
-      gsGroup = (d >= 1 && d <= 5) ? d : 0;
-      gsTime = now;
+      return true;
     }
+    gsGroup = 0;
+    if (!e.ctrlKey || !e.shiftKey) return false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    gsGroup = d === 0 ? 10 : d;   // Gruppe 1-9, 0 = Gruppe 10
+    gsTime = now;
     return true;
   }
-  document.addEventListener('keyup', function (e) {
-    if (e.key === 'Control' || e.key === 'Shift') gsGroup = 0;
-  }, true);
   function apply() { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; }
   function fitView() {
     if (!nw) return;
@@ -321,7 +329,7 @@ namespace Wrok
         /// <summary>Wird gemeldet, wenn Strg+1 bis Strg+9 (1 bis 9) oder Strg+0 (10) im Fenster gedrückt wird.</summary>
         public event Action<int>? VideoSlotRequested;
 
-        /// <summary>Strg+Umschalt+Gruppe+Slot: Gruppe 1–5, Slot 1–10.</summary>
+        /// <summary>Strg+Umschalt+Gruppe+Slot: Gruppe 1–10, Slot 1–10.</summary>
         public event Action<int, int>? GroupSlotRequested;
 
         // Erste Ziffer von Strg+Umschalt+Gruppe+Slot, solange das Fenster selbst den Fokus hat.
@@ -370,6 +378,14 @@ namespace Wrok
 
         public bool IsVideo => _kind == MediaKind.Video;
         private bool IsImage => _kind == MediaKind.Image;
+
+        /// <summary>
+        /// Das Medienfenster nimmt dem Hauptfenster beim Öffnen und Wiederherstellen nie den
+        /// Fokus. Ein Fokuswechsel mitten in Groks Antwort lässt grok.com sonst nach dem
+        /// Mikrofon fragen. F11, F12 und die Geschwindigkeitstasten wirken ohnehin aus dem
+        /// Hauptfenster; ein Klick ins Medienfenster aktiviert es wie gewohnt.
+        /// </summary>
+        protected override bool ShowWithoutActivation => true;
 
         public VideoViewerForm(CoreWebView2Environment? env)
         {
@@ -649,21 +665,27 @@ namespace Wrok
 
         private void OnKeyDown(object? sender, KeyEventArgs e)
         {
-            if (e.Control && e.Shift && !e.Alt && e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9)
+            // Strg+Umschalt+Gruppe+Slot. Die zweite Ziffer darf auch ohne Umschalt (oder ganz
+            // ohne Strg) kommen – Windows reserviert Strg+Umschalt+0 für den Layout-Wechsel.
+            int digit = e.KeyCode is >= Keys.D0 and <= Keys.D9 ? e.KeyCode - Keys.D0
+                      : e.KeyCode is >= Keys.NumPad0 and <= Keys.NumPad9 ? e.KeyCode - Keys.NumPad0 : -1;
+            if (digit >= 0 && !e.Alt)
             {
-                e.SuppressKeyPress = true;
-                int d = (int)e.KeyCode - (int)Keys.D0;
                 if (_gsGroup != 0 && (DateTime.UtcNow - _gsTime).TotalMilliseconds <= 1500)
                 {
+                    e.SuppressKeyPress = true;
                     int g = _gsGroup; _gsGroup = 0;
-                    GroupSlotRequested?.Invoke(g, d == 0 ? 10 : d);
+                    GroupSlotRequested?.Invoke(g, digit == 0 ? 10 : digit);
+                    return;
                 }
-                else
+                _gsGroup = 0;
+                if (e.Control && e.Shift)
                 {
-                    _gsGroup = d is >= 1 and <= 5 ? d : 0;
+                    e.SuppressKeyPress = true;
+                    _gsGroup = digit == 0 ? 10 : digit;   // Gruppe 1–9, 0 = Gruppe 10
                     _gsTime  = DateTime.UtcNow;
+                    return;
                 }
-                return;
             }
 
             if (e.Control && !e.Shift && !e.Alt && e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9)

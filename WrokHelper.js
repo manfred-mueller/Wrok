@@ -42,29 +42,33 @@
 
     // Strg+F11 = Vollbild, Strg+F12 = DevTools. Unabhaengig von der Makro-
     // Checkbox. Ohne Strg: F11 = Video Pause/Fortsetzen, F12 = naechstes Medium.
-    // Strg+Umschalt + zwei Ziffern = Gruppe (1-5), dann Slot (1-9, 0 = 10): Slot aus einer
+    // Strg+Umschalt + zwei Ziffern = Gruppe (1-9, 0 = 10), dann Slot (1-9, 0 = 10): Slot aus einer
     // beliebigen Mediengruppe, ohne die aktive Gruppe zu wechseln (Host: groupSlot:G/N).
     // e.code statt e.key: Mit Umschalt liefern die Ziffern je nach Layout Sonderzeichen.
+    // Auch die Ziffern im Nummernblock zaehlen.
     var gsGroup = 0, gsTime = 0;
     function groupSlotKey(e, send) {
-      if (!e.ctrlKey || !e.shiftKey || e.altKey) return false;
-      var m = /^Digit(\d)$/.exec(e.code || '');
+      if (e.altKey) return false;
+      var m = /^(?:Digit|Numpad)(\d)$/.exec(e.code || '');
       if (!m) return false;
-      e.preventDefault();
-      e.stopPropagation();
       var d = +m[1], now = Date.now();
+      // Zweite Ziffer: auch ohne Umschalt (oder ganz ohne Strg), solange sie rechtzeitig kommt.
+      // Windows reserviert Strg+Umschalt+0 fuer den Tastaturlayout-Wechsel - so geht Slot 10 trotzdem.
       if (gsGroup && now - gsTime <= 1500) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
         var g = gsGroup; gsGroup = 0;
         send('groupSlot:' + g + '/' + (d === 0 ? 10 : d));
-      } else {
-        gsGroup = (d >= 1 && d <= 5) ? d : 0;
-        gsTime = now;
+        return true;
       }
+      gsGroup = 0;
+      if (!e.ctrlKey || !e.shiftKey) return false;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      gsGroup = d === 0 ? 10 : d;   // Gruppe 1-9, 0 = Gruppe 10
+      gsTime = now;
       return true;
     }
-    window.addEventListener('keyup', function (e) {
-      if (e.key === 'Control' || e.key === 'Shift') gsGroup = 0;
-    }, true);
     window.addEventListener('keydown', function (e) {
         groupSlotKey(e, function (m) { try { window.chrome.webview.postMessage(m); } catch (ex) { } });
     }, true);
@@ -239,6 +243,36 @@
     // __wrokSend
     // -----------------------------------------------------------------------
 
+    // Senden-Knopf finden - aber nie den Sprachmodus-Knopf. Den zeigt Grok an derselben
+    // Stelle, sobald das Eingabefeld leer ist (also direkt nach dem Senden). Ein Klick
+    // darauf oeffnet den Sprachmodus und fragt nach dem Mikrofon.
+    var VOICE_RX = /voice|sprach|mikro|micro|audio|dictat|diktier/i;
+    function isVoiceButton(b) {
+        try {
+            var t = (b.getAttribute('aria-label') || '') + ' ' + (b.title || '') + ' ' + (b.innerText || '');
+            return VOICE_RX.test(t);
+        } catch (e) { return false; }
+    }
+    window.__wrokFindSendButton = function () {
+        var list = document.querySelectorAll('button[type=submit], button[aria-label*="send" i], button[aria-label*="submit" i], button[aria-label*="absenden" i], button[class*="send" i], [role=button][aria-label*="send" i]');
+        for (var i = 0; i < list.length; i++)
+            if (!isVoiceButton(list[i])) return list[i];
+        return null;
+    };
+    window.__wrokIsVoiceButton = isVoiceButton;
+
+    // Steht noch Text im Eingabefeld? Wenn nicht, ist die Nachricht schon raus.
+    window.__wrokComposerHasText = function () {
+        try {
+            var el = document.activeElement;
+            if (!el || el === document.body || !(el.isContentEditable || 'value' in el))
+                el = document.querySelector('textarea, [contenteditable="true"], [contenteditable=""], input[type=text], [role=textbox]');
+            if (!el) return true;   // unbekannt: wie bisher verfahren
+            var v = (typeof el.value === 'string') ? el.value : (el.innerText || '');
+            return v.replace(/\s+/g, '').length > 0;
+        } catch (e) { return true; }
+    };
+
     window.__wrokSend = function (text, pressEnter) {
         try {
             if (typeof text !== 'string') text = String(text || '');
@@ -290,7 +324,7 @@
                 sel.addRange(r2);
                 try { target.dispatchEvent(new InputEvent('input', { bubbles: true })); } catch (e) { }
                 if (pressEnter) {
-                    var btn = document.querySelector('button[type=submit], button[aria-label*="send" i], button[class*="send" i], [role=button][aria-label*="send" i]');
+                    var btn = window.__wrokFindSendButton();
                     if (btn) { try { btn.click(); } catch (e) { } }
                     else {
                         try { target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true })); } catch (e) { }
@@ -328,7 +362,7 @@
             try { target.dispatchEvent(new InputEvent('input', { bubbles: true })); } catch (e) { }
 
             if (pressEnter) {
-                var btn2 = document.querySelector('button[type=submit], button[aria-label*="send" i], button[class*="send" i], [role=button][aria-label*="send" i]');
+                var btn2 = window.__wrokFindSendButton();
                 if (btn2) { try { btn2.click(); } catch (e) { } }
                 else {
                     try { range.insertNode(document.createElement('br')); } catch (e) { }

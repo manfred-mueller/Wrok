@@ -542,10 +542,10 @@ namespace Wrok
                 System.Text.RegularExpressions.RegexOptions.Compiled);
 
         // {slot:3} – zeigt beim Senden Slot 3 der aktiven Mediengruppe (1 bis 10);
-        // {slot:2/3} – Slot 3 aus Gruppe 2 (1 bis 5), ohne die aktive Gruppe zu wechseln.
+        // {slot:2/3} – Slot 3 aus Gruppe 2 (1 bis 10), ohne die aktive Gruppe zu wechseln.
         // Gruppe 1 = optionale Gruppe, Gruppe 2 = Slot.
         private static readonly System.Text.RegularExpressions.Regex SlotTokenRegex =
-            new(@"\{slot:\s*(?:(\d)\s*/\s*)?(\d{1,2})\s*\}",
+            new(@"\{slot:\s*(?:(\d{1,2})\s*/\s*)?(\d{1,2})\s*\}",
                 System.Text.RegularExpressions.RegexOptions.IgnoreCase |
                 System.Text.RegularExpressions.RegexOptions.Compiled);
 

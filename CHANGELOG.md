@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.4.0] - 2026-12-28
+
+### Features
+- **Zehn statt fünf Mediengruppen** – also 100 Slots. Bestehende Gruppen und Slots bleiben unverändert; im Medien-Menü erscheinen wie bisher nur benutzte Gruppen.
+- **Gruppe 10 per Tastatur und im Makro:** `Strg+Umschalt` + `0` + Slot wählt Gruppe 10 (wie Strg+0 für Slot 10), z. B. `0` `5` = Slot 5 aus Gruppe 10. `{slot:G/N}` nimmt Gruppen 1–10 an, z. B. `{slot:10/5}`.
+- **Strg+Umschalt+Gruppe+Slot großzügiger:** Die zweite Ziffer darf auch ohne Umschalt kommen, die Ziffern im Nummernblock zählen ebenfalls. Windows fängt `Strg+Umschalt+0` für den Tastaturlayout-Wechsel ab; Slot 10 geht so per `Strg+0` nach der Gruppe, Gruppe 10 per `0` im Nummernblock.
+- **Import in eine neue Gruppe.** Beim Import einer einzelnen Gruppe fragt Wrok jetzt: „In neue Gruppe" legt sie in der ersten freien Gruppe an (mit dem Namen aus der Sicherung) und wechselt dorthin, „In aktive Gruppe" ersetzt wie bisher die aktive Gruppe. Ist die aktive Gruppe leer oder keine Gruppe mehr frei, bleibt es bei der bisherigen Rückfrage.
+
+### Änderungen
+- **Kein versehentlicher Sprachmodus mehr beim Senden von Makros.** Nach dem Einfügen klickte Wrok zur Sicherheit ein zweites Mal auf „Senden". War die Nachricht da schon raus, saß an dieser Stelle Groks Sprachmodus-Knopf – besonders oft, während im Medienfenster ein Video lief. Grok öffnete dann das Sprachmenü und zeigte bei gesperrtem Mikrofon „Dein Mikrofon ist blockiert". Wrok klickt jetzt nur noch, solange Text im Eingabefeld steht, und nie auf einen Sprach- oder Mikrofon-Knopf.
+- **Das Medienfenster nimmt dem Hauptfenster nie mehr den Fokus.** Bisher wanderte der Fokus beim Öffnen kurz ins Medienfenster und zurück. Bei Makros mit `{slot:…}` fragte Grok dadurch mitten in der Antwort nach dem Mikrofon und zeigte bei gesperrtem Mikrofon den Hinweis „Dein Mikrofon ist blockiert“. Ein Klick ins Medienfenster aktiviert es wie gewohnt.
+- Eine Sicherung „Alle Gruppen" enthält jetzt zehn Gruppen. Ältere Sicherungen mit fünf Gruppen lassen sich weiter importieren (Gruppen 6–10 werden dabei geleert); eine neue Sicherung lässt sich in Versionen vor 2.4 nur mit den ersten fünf Gruppen einlesen.
+
+### Intern
+- JS-Helper Version 22.
+
 ## [2.3.3] - 2026-12-28
 
 ### Features

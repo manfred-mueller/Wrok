@@ -206,12 +206,10 @@ namespace Wrok
 
             // Vorläufig hochkant anordnen; sobald die Abmessungen da sind, korrigieren.
             ArrangeSideBySide(viewer, (int)(WorkArea.Height * 9.0 / 16.0));
+            // Öffnet sich ohne Fokus (VideoViewerForm.ShowWithoutActivation): Das Hauptfenster
+            // behält ihn durchgehend. Früher wanderte er kurz ins Medienfenster und zurück –
+            // das ließ grok.com mitten in der Antwort nach dem Mikrofon fragen.
             viewer.Show();
-
-            // Das neue Fenster bekommt beim Öffnen den Fokus. Das Hauptfenster holt ihn
-            // zurück, damit F11/F12 und Strg+0 bis Strg+9 dort wie gewohnt wirken.
-            if (Visible && WindowState != FormWindowState.Minimized)
-                Activate();
 
             return viewer;
         }
